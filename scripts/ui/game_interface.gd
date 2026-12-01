@@ -66,6 +66,7 @@ var combat_controls: Label
 var assist_toggle: CheckButton
 var work_meter: ProgressBar
 var work_subtitle: Label
+var layout_frames := 0
 
 func _ready() -> void:
 	root=Control.new(); root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); root.mouse_filter=Control.MOUSE_FILTER_IGNORE; add_child(root)
@@ -237,12 +238,17 @@ func update_hud(campaign:TangheCampaign,save_msg:String="")->void:
 func text(title:String,body:String,annotation:String="",instant:bool=false)->void:
 	speaker.text=title;speech.text=body;current_text=body;hint.text=annotation
 	characters=0;speech.visible_characters=-1 if instant else 0;typing=not instant;reading_box.scroll_vertical=0
+	# Wrapped labels recompute their minimum height after container sorting.
+	# Reapply the bounded panel once those deferred sizes have settled.
+	layout_frames=3
 
 func reveal()->bool:
 	if not typing:return false
 	typing=false;speech.visible_characters=-1;return true
 
 func _process(delta:float)->void:
+	if layout_frames>0:
+		_layout();layout_frames-=1
 	if typing and dialogue.visible and not is_menu and not journal_open:
 		characters+=delta*48;speech.visible_characters=int(characters)
 		if characters>=current_text.length():typing=false;speech.visible_characters=-1

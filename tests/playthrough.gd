@@ -110,9 +110,28 @@ func choose(number:int)->void:
 	while game.campaign.state["phase"]=="dialogue" and guard<150:
 		guard+=1;await record()
 		if not game.ui.controls.is_empty() and game.ui.controls[0].text.begins_with("追问"):
+			for frame in range(4):await process_frame
 			var rect:Rect2=game.ui.controls[0].get_global_rect()
-			var ev:=InputEventMouseButton.new();ev.button_index=MOUSE_BUTTON_LEFT;ev.position=rect.get_center();ev.pressed=true;Input.parse_input_event(ev);await process_frame
-			ev=InputEventMouseButton.new();ev.button_index=MOUSE_BUTTON_LEFT;ev.position=rect.get_center();ev.pressed=false;Input.parse_input_event(ev);await process_frame
+			var logical:Vector2=game.get_viewport().get_visible_rect().size
+			var headless:bool=DisplayServer.get_name()=="headless"
+			var input_size:Vector2=logical if headless else Vector2(game.get_window().size)
+			var point:Vector2=rect.get_center()*input_size/logical
+			if not Rect2(Vector2.ZERO,input_size).has_point(point):failures.append("Visible probe lies outside the actual window");return
+			var motion:=InputEventMouseMotion.new();motion.position=point
+			if headless:game.get_viewport().push_input(motion,true)
+			else:Input.parse_input_event(motion)
+			await process_frame
+			var ev:=InputEventMouseButton.new();ev.button_index=MOUSE_BUTTON_LEFT;ev.position=point;ev.pressed=true
+			if headless:game.get_viewport().push_input(ev,true)
+			else:Input.parse_input_event(ev)
+			await process_frame
+			ev=InputEventMouseButton.new();ev.button_index=MOUSE_BUTTON_LEFT;ev.position=point;ev.pressed=false
+			if headless:game.get_viewport().push_input(ev,true)
+			else:Input.parse_input_event(ev)
+			await process_frame
+			var asked_key:="%s:%d" % [game.campaign.current_act()["id"],int(game.campaign.state["line"])]
+			observations.append({"proof":"probe-input","method":"viewport-mouse" if headless else "window-mouse","key":asked_key,"logicalPosition":rect.get_center(),"windowPosition":point,"triggered":asked_key in game.campaign.state["asked"]})
+			if asked_key not in game.campaign.state["asked"]:failures.append("Visible probe did not respond to the normal mouse click: "+asked_key);return
 			await wait_performance()
 		await press(KEY_ENTER)
 	await screenshot("act-%s-choice" % game.campaign.state["act_index"])

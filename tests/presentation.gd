@@ -27,6 +27,10 @@ func run()->void:
 	check("choice cannot be settled twice",game.campaign.state["choices"]==choices)
 	game.campaign.reset();game.campaign.state["phase"]="dialogue";game.campaign.state["line"]=4
 	game.world.build(game.campaign.current_act(),game.campaign);game._render()
+	for frame in range(4):await process_frame
+	var viewport_rect:=Rect2(Vector2.ZERO,game.get_viewport().get_visible_rect().size)
+	check("dialogue settles inside the viewport",viewport_rect.encloses(game.ui.dialogue.get_global_rect()))
+	check("probe remains visible after wrapped text settles",viewport_rect.encloses(game.ui.controls[0].get_global_rect()))
 	check("emperor has real head/arm morphs",game.world.people["emperor"].performance_ready and not game.world.people["emperor"].performance_meshes.is_empty())
 	var question:String=game.campaign.current_line()["probe"]
 	game._probe()
