@@ -112,7 +112,7 @@ CSV 共 62 项条目，其中 P0 有 27 项。条目可能是一套模块、多�
 | R02 | [皇帝电影构图](../../assets/yongchang/visuals/emperor_cinematic.png)、[人物方向](../../assets/yongchang/visuals/emperor.png) | 脸部方向、坐姿气氛；服制、冠帽、椅子样式待校核 |
 | R03 | [老兵电影构图](../../assets/yongchang/visuals/veteran_cinematic.png)、[人物方向](../../assets/yongchang/visuals/veteran.png) | 疲态、布料层次、行囊；不是骨架、衣服结构或背视图 |
 | R04 | [汤和人物方向](../../assets/yongchang/visuals/tang.png) | 主角气质起点；非可信肖像复原，也非多视图 |
-| R05 | [当前庭院](../../export/yongchang-act01-0.1.0/screenshots/court.jpg)、[当前会见厅](../../export/yongchang-act01-0.1.0/screenshots/hall.jpg) | 对照空间、交互位置和现有问题；不照搬低精度造型 |
+| R05 | [老兵在正式雨廊中的修订版图板](references/model-review/corridor-recheck.jpg) | 对照角色与场景的关系；不是五幕最终验收。旧庭院／会见厅截图位于历史导出包，未随本分支交付；空间位置另见 R07，不照搬低精度造型 |
 | R06 | `assets/yongchang/materials/` 内墙灰、石板、灰木纹三组 Diffuse / OpenGL Normal | 材质测试起点；出处见 [素材署名](ASSET_CREDITS.md)，不能假定全部新资产拥有同一许可 |
 | R07 | [第一幕空间与锚点图](references/act01-layout.svg) | 从现工程抽取的近似平面与交互位置；非历史测绘，不含建筑立面细节 |
 

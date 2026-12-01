@@ -1,4 +1,4 @@
-# 《守望·永昌》第一幕素材来源
+# 《守望·永昌》五幕素材来源
 
 - 程序与工程：望秦社 / QIN.EXE contributors；源码许可证见 licenses/SOURCE-MIT.txt。
 - 引擎：Godot Engine 4.5.1，MIT；许可及第三方声明随包附在 licenses/。
@@ -20,4 +20,4 @@
 - YC-C04 候见老兵使用 MakeHuman 的 hm08 人体、老年男性形变、默认骨架及权重、皮肤、眼睛和眉毛。MakeHuman 系统资产以 CC0 1.0 提供，可改作并随游戏分发。布巾、衣袍、鞋、行囊与背带、布纹、胡须几何及五段表演由本项目制作。人体材料和资产许可见 https://github.com/makehumancommunity/makehuman 和 https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html 。
 
 AI 生成素材的使用仍受相应服务条款约束；源码 MIT 许可不替代第三方素材的条款。
-本包为第一幕本地试玩样章。历史题材画面与虚构对白不构成文物或人物的史实复原。
+五幕其他角色沿用同一 MakeHuman 人体与绑定体系。各身份的服装、头饰、道具、建筑、植被、场景布置和动作由本项目制作。石木表面采用上述 Poly Haven 贴图，其他程序材质见 tools/yongchang/model_surfaces.py。场景、服饰和对白均有艺术化处理。
