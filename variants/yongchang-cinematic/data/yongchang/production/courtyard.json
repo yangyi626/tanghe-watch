@@ -1,0 +1,14 @@
+{
+  "name": "act01-courtyard-reference",
+  "kind": "image",
+  "purpose": "First-act architectural and lighting reference, title background; approve visually before video.",
+  "output": "assets/yongchang/visuals/palace_rain.png",
+  "payload": {
+    "model": "MiniMax-H3-Image",
+    "prompt": "Cinematic production design still for a serious historical narrative game, Nanjing Ming dynasty palace circa 1388, a restrained intimate side courtyard at blue-hour rain, historically inspired Chinese timber architecture, dark grey ceramic tiled roofs with subtly lifted eaves, vermilion lacquer columns weathered at the base, intricate warm dark wooden window lattice, limestone paving wet from fine rain with very subtle warm lantern reflections, open covered colonnades on both sides, a single warmly lit audience hall at the far end, a small courtyard tree silhouetted on the right, distant mountains barely visible through mist. Eye level 1.7m looking straight from the entrance to the hall through the courtyard, 28mm lens, believable architectural proportions, spacious traversable courtyard, thoughtful hand-crafted art direction, tactile wood, terracotta and stone, cold rainy air and a few small warm amber lights. Architecture occupies the right two thirds, left third quiet dark space suitable for a title overlay. Photorealistic high quality game cinematic, restrained color palette of charcoal jade grey and muted red, film grain, physically plausible indirect light, no bloom overload, no fantasy palace, no gold-plated giant imperial throne, no Qing dynasty decorations, no neon, no holographic interfaces, no text, no writing, no watermark, no people. Not a toy, not low poly, not cartoon, not an isometric miniature. A place lived in, quiet and emotionally charged.",
+    "size": "2720x1536",
+    "n": 1,
+    "output_format": "png",
+    "response_format": "url"
+  }
+}

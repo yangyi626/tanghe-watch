@@ -1,0 +1,13 @@
+{
+  "name": "act01-voice-veteran_departure",
+  "kind": "voice",
+  "purpose": "First-act spoken dialogue, veteran",
+  "output": "assets/yongchang/voice/veteran_departure.mp3",
+  "reference": "mm-71a9c4abee8943f99cb005b3e96b9826",
+  "created_at": "2026-11-30T19:35:23.208485+00:00",
+  "status": "succeeded",
+  "model": "speech-2.8-hd",
+  "cost_risk": "Authorized image/voice generation",
+  "sha256": "211ea0afb67d094dcc93c7d967cbf4c6d64a706bf5df7f307f24a1808f6bad74",
+  "bytes": 52404
+}

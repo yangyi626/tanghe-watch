@@ -1,0 +1,17 @@
+# Keep editable and runtime binary assets byte-for-byte in Git.
+*.bin binary
+*.glb binary
+*.blend binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.wav binary
+*.ogg binary
+*.m4a binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
+# Preserve the source inventory's existing line endings.
+*.csv -text whitespace=cr-at-eol

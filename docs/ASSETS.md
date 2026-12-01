@@ -1,5 +1,13 @@
 # 素材与代码来源
 
+## 本分支独立迁入工程
+
+`yongchang-cinematic-desktop` 分支另含 `variants/yongchang-cinematic/`，来源为 [QIN.EXE](https://github.com/yangyi626/QIN.EXE) 的 `shouwang-yongchang` 制作工作区；作者署名保留为望秦社 / QIN.EXE contributors。它没有替换下表中的原工程资产。
+
+子工程源码保留 [原 MIT 许可](../variants/yongchang-cinematic/LICENSE)，中文字体保留其 OFL 文本，Poly Haven 材质保留 CC0 来源，生成图片、语音与音乐的服务来源和记录见 [子工程素材说明](../variants/yongchang-cinematic/docs/shouwang-yongchang/ASSET_CREDITS.md)。生成素材的服务条款与代码 MIT 许可分别适用。源 Blender 文件、GLB/GLTF 与贴图随该分支交付；不复制私有账本或凭据。[快照与技术差异](branches/YONGCHANG_CINEMATIC.md) 说明来源提交及未提交资产的范围。
+
+## 原工程
+
 游戏离线运行。以下资产已随源码接入，不需要玩家登录 Tripo 或提供 API Key。
 
 | 资产 | 来源 / 版本 | 使用位置 |

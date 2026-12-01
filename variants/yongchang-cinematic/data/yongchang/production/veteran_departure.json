@@ -1,0 +1,24 @@
+{
+  "name": "act01-voice-veteran_departure",
+  "kind": "voice",
+  "purpose": "First-act spoken dialogue, veteran",
+  "output": "assets/yongchang/voice/veteran_departure.mp3",
+  "payload": {
+    "model": "speech-2.8-hd",
+    "text": "将军，咱们往哪儿走？",
+    "stream": false,
+    "language_boost": "Chinese",
+    "voice_setting": {
+      "voice_id": "Chinese (Mandarin)_Humorous_Elder",
+      "speed": 0.88,
+      "vol": 1,
+      "pitch": -2
+    },
+    "audio_setting": {
+      "sample_rate": 32000,
+      "bitrate": 128000,
+      "format": "mp3",
+      "channel": 1
+    }
+  }
+}

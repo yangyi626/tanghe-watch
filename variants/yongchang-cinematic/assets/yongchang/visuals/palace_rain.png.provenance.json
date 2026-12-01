@@ -1,0 +1,13 @@
+{
+  "name": "act01-courtyard-reference",
+  "kind": "image",
+  "purpose": "First-act architectural and lighting reference, title background; approve visually before video.",
+  "output": "assets/yongchang/visuals/palace_rain.png",
+  "reference": "mm-c03b0acf72104e8fbe2d218249edc1c4",
+  "created_at": "2026-11-30T19:27:30.863732+00:00",
+  "status": "succeeded",
+  "model": "MiniMax-H3-Image",
+  "cost_risk": "Authorized image/voice generation",
+  "sha256": "bff4058191bdfe72b6bd85ea7e9499ad4a9d1c095983196fc4e5fef68593ba90",
+  "bytes": 8484772
+}

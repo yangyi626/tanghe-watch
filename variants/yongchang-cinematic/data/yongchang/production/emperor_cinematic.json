@@ -1,0 +1,17 @@
+{
+  "name": "act01-emperor-cinematic-v1",
+  "kind": "image_edit",
+  "purpose": "First-act emperor full-frame dialogue shot; preserve commissioned character identity and replace the cutout close-up.",
+  "output": "assets/yongchang/visuals/emperor_cinematic.png",
+  "references": [
+    "assets/yongchang/visuals/emperor.png"
+  ],
+  "payload": {
+    "model": "MiniMax-H3-Image",
+    "prompt": "Historical-scene production still for the narrative game 守望·永昌, early Ming Nanjing palace on a rainy evening. Photorealistic live-action period cinema, natural skin texture, restrained teal-grey shadows and soft amber lantern light, fine subtle film grain, believable anatomy, historically inspired Ming clothing and timber architecture. Wide 16:9 composition for a full screen dialogue shot: keep the left 55 percent quiet and dark for readable overlaid dialogue, place the character in the right third. No writing, lettering, captions, interface, watermarks, modern objects, Qing costume or fantasy props. Picture 1 is the identity and costume reference. Preserve this exact fictionalized Zhu Yuanzhang, broad weathered face, black winged gauze cap, short greying beard and deep ochre round-collar dragon-weave silk robe. Recompose him seated behind a dark Ming timber desk in an intimate audience hall, three-quarter medium view, his face on the right third, looking at an old friend standing at camera left. His expression is restrained, tired and searching. One celadon tea cup and a folded petition on the desk. Background extends naturally across the whole image with dark vermilion pillars, wooden lattice, a softly lit mountain silk screen at far right, dim vacant hall at left. Warm lantern sidelight and cool rainy window fill, cinematic 65mm lens. No imposing golden throne or crown. The emotional subject is friendship under the weight of imperial power.",
+    "size": "2720x1536",
+    "n": 1,
+    "output_format": "png",
+    "response_format": "url"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "source": "https://polyhaven.com/a/wood_planks_grey",
+  "license": "CC0",
+  "maps": {
+    "Diffuse": "wood_planks_grey_Diffuse.jpg",
+    "nor_gl": "wood_planks_grey_nor_gl.jpg"
+  }
+}

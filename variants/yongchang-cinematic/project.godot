@@ -1,0 +1,28 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+
+config_version=5
+
+[application]
+
+config/name="守望·永昌"
+config/description="汤和 · 永昌堡 · 一段关于守住的故事。第一幕体验样章。"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="tanghe-watch-cinematic"
+run/main_scene="res://scenes/yongchang/act01.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1440
+window/size/viewport_height=810
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.0431373, 0.0509804, 0.0627451, 1)
+anti_aliasing/quality/msaa_3d=2

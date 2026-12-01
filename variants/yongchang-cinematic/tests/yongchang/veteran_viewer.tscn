@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://tests/yongchang/veteran_studio.tscn" id="studio"]
+[ext_resource type="Script" path="res://tests/yongchang/veteran_viewer.gd" id="viewer"]
+
+[node name="VeteranViewer" instance=ExtResource("studio")]
+script = ExtResource("viewer")

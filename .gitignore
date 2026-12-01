@@ -13,6 +13,10 @@
 # Local testing artifacts
 *.log
 __pycache__/
+.local/
+**/export/
+*.blend1
+*.blend2
 
 # OS files
 .DS_Store
