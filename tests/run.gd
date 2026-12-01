@@ -158,6 +158,9 @@ func test_scene()->void:
 	await process_frame
 	check("friendship tableau seats Tang He",scene.world.actor.seated)
 	check("friendship visitor remains one figure",scene.world.people.has("visitor_arrival") and not scene.world.people.has("last_friend"))
+	final.state["ending"]="retire"
+	scene.campaign.state=final.state.duplicate(true);scene._render()
+	check("retirement frames the actual chronicle",scene.world.target_look.z==-5)
 	var test_path:String=service.save_path;scene.queue_free();await create_timer(0.2).timeout;await process_frame
 	for suffix in ["",".bak",".tmp"]:DirAccess.remove_absolute(test_path+suffix)
 	DirAccess.remove_absolute(test_path.get_base_dir());service.save_path=old

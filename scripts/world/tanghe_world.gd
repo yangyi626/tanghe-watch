@@ -341,6 +341,18 @@ func ending(id: String) -> void:
 		if id == "alone":
 			target_camera = Vector3(3.5, 2.0, -1); target_look = Vector3(0,1,-6)
 			player.position=Vector3(0,0,-6);actor.visible=true
+		elif id=="retire":
+			# A physical chronicle closes this route; names outside it stay in the journal.
+			var helper:=TangheGeometry.new(dynamic)
+			helper.box(Vector3(0,0.8,-5),Vector3(2.3,0.16,1.5),"594734")
+			for side in [-1,1]:helper.box(Vector3(side*0.54,0.91,-5),Vector3(1.04,0.05,1.35),"c7b68d")
+			var heading:=helper.label("汤 和\n海 防 纪 事",Vector3(-0.52,0.96,-5),34,"463e32")
+			heading.rotation_degrees.x=-90
+			var page:=helper.box(Vector3(0.53,0.96,-5),Vector3(1.03,0.025,1.33),"d6c7a0")
+			var turn:=page.create_tween().set_loops()
+			turn.tween_property(page,"rotation:z",-PI,1.8).set_trans(Tween.TRANS_SINE)
+			turn.tween_interval(1.0);turn.tween_property(page,"rotation:z",0.0,0.01)
+			target_camera=Vector3(1.9,2.8,-1.6);target_look=Vector3(0,0.9,-5)
 	else:
 		target_camera = Vector3(4,2.1,-1); target_look = Vector3(0,1.2,-6)
 		if people.has("visitor_arrival"):
