@@ -8,6 +8,10 @@
 
 五幕包含探索、人物交谈、破绽追问、线索与金色选项、跨幕支援、长按守城、旧物回忆及四种结局。角色、配乐、环境音和战场静帧随项目交付，游玩无需登录、API Key 或网络服务。
 
+下载 [v1.0.0-rc.1 开发候选版](https://github.com/yangyi626/tanghe-watch/releases/tag/v1.0.0-rc.1)：[Windows 试玩包](https://github.com/yangyi626/tanghe-watch/releases/download/v1.0.0-rc.1/TangheWatch-windows.zip)、[Web 试玩包](https://github.com/yangyi626/tanghe-watch/releases/download/v1.0.0-rc.1/TangheWatch-web.zip)、[独立 3D 资产包](https://github.com/yangyi626/tanghe-watch/releases/download/v1.0.0-rc.1/TangheWatch-3D-assets.zip)。运行方法、录像和验证范围见 [候选版交付记录](docs/RELEASE.md)。
+
+![汤和与朱元璋的宫门对话](docs/screenshots/palace.png)
+
 ## 启动
 
 使用 [Godot 4.5.1 Standard](https://godotengine.org/download/archive/4.5.1-stable/)（无需 .NET）。导入 `project.godot`，按 **F5**，或运行：
