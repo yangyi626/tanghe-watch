@@ -1,0 +1,31 @@
+{
+  "runtimeSource": "e844c75e7a7551176e01a1ffab01ca7728123e51",
+  "video": {
+    "path": "palace-mainline-e844c75.mp4",
+    "sha256": "99802d02ec8bdec1974484f74707ea2c2bbdc07f766ed67c2bf18692f1c66e45",
+    "bytes": 8413038,
+    "durationSeconds": 49,
+    "fps": 24,
+    "resolution": [
+      1152,
+      720
+    ],
+    "audio": "actual game mix, AAC48k stereo"
+  },
+  "actualInputs": {
+    "asked": [
+      "palace:4",
+      "palace:6"
+    ],
+    "choice": "wait",
+    "silenceSeconds": 2.0,
+    "completedVoiceClips": 9,
+    "requests": 15
+  },
+  "scope": "Native Godot InputEvent keyboard/mouse operation after normal loading of an unedited checkpoint captured from a fresh mainline route. Some dialogue is skipped; this is a scene sample, not a full traversal or realtime hardware benchmark.",
+  "remaining": [
+    "film-grade character precision and full facial acting",
+    "target GPU and physical Windows",
+    "independent human pacing and artistic review"
+  ]
+}
