@@ -27,6 +27,20 @@ var pose_progress := 0.0
 var gaze_down := 0.0
 var weapon: Node3D
 var pose_driver: TanghePoseDriver
+var carried_object: Node3D
+var waist_blade: Node3D
+var offer_weight := 0.0
+var bow_weight := 0.0
+var performance_ready := false
+var performance_meshes: Array[MeshInstance3D] = []
+var performance_gaze := 0.0
+var performance_offer := 0.0
+var performance_bow := 0.0
+var model_bounds := AABB()
+var staged_moving := false
+var standing_meshes: Dictionary = {}
+var work_weight := 0.0
+var work_target := 0.0
 
 func build(kind: String) -> void:
 	role = kind
@@ -57,7 +71,7 @@ func build(kind: String) -> void:
 		if skeleton != null:
 			for index in range(skeleton.get_bone_count()):
 				var bone := skeleton.get_bone_name(index).to_lower().trim_suffix("_2").trim_suffix("_1")
-				for suffix in ["leftarm", "rightarm", "leftforearm", "rightforearm", "lefthand", "righthand", "leftupleg", "rightupleg", "head", "spine"]:
+				for suffix in ["hips","leftarm", "rightarm", "leftforearm", "rightforearm", "lefthand", "righthand", "leftupleg", "rightupleg", "leftleg","rightleg","leftfoot","rightfoot","lefttoebase","righttoebase","head", "spine"]:
 					if bone.ends_with(suffix):
 						bone_ids[suffix] = index
 						base_poses[suffix] = skeleton.get_bone_pose_rotation(index)
@@ -143,6 +157,7 @@ func _normalize(node: Node3D) -> void:
 		bounds = local if first else bounds.merge(local)
 		first = false
 	if not first and bounds.size.y > 0:
+		model_bounds = bounds
 		var ratio := (1.12 if role=="child" else 1.60 if role=="grandmother" else 1.82) / bounds.size.y
 		node.scale = Vector3.ONE * ratio
 		node.position = -Vector3(bounds.get_center().x, bounds.position.y, bounds.get_center().z) * ratio
@@ -158,6 +173,19 @@ func _skeleton(node: Node) -> Skeleton3D:
 
 func _process(delta: float) -> void:
 	clock += delta
+	work_weight = move_toward(work_weight,work_target,delta*2.5)
+	if combat_pose=="place_stone" and work_weight<0.001 and work_target==0:clear_combat_pose()
+	if moving and not seated and imported!=null and skeleton==null and not performance_ready:prepare_performance()
+	if performance_ready:
+		performance_gaze = move_toward(performance_gaze,gaze_down,delta*3.0)
+		performance_offer = move_toward(performance_offer,offer_weight,delta*2.0)
+		performance_bow = move_toward(performance_bow,bow_weight,delta*2.0)
+		for mi in performance_meshes:
+			mi.set_blend_shape_value(0,performance_gaze)
+			mi.set_blend_shape_value(1,performance_offer)
+			mi.set_blend_shape_value(2,performance_bow)
+			mi.set_blend_shape_value(3,maxf(0,sin(clock*6.5))*0.8 if moving else 0)
+			mi.set_blend_shape_value(4,maxf(0,-sin(clock*6.5))*0.8 if moving else 0)
 	var stride := sin(clock * 7.5) * (0.38 if moving else 0.015)
 	var nod := sin(clock * 2.1) * 0.025
 	if imported != null:
@@ -166,6 +194,7 @@ func _process(delta: float) -> void:
 			imported.rotation.z=sin(clock*1.65)*0.004
 			imported.rotation.x=sin(clock*1.3)*0.006+(sin(clock*2.2)*0.012 if speaking else 0.0)
 		if animation_player != null:
+			animation_player.speed_scale = 0.55 if staged_moving else 1.6 if combat_pose=="evade" else 1.0
 			var target := "sit" if seated else "walk" if moving else "idle"
 			for name in animation_player.get_animation_list():
 				if str(name).ends_with(target) and active_motion != target:
@@ -195,8 +224,10 @@ func sit_down() -> void:
 	if seated:return
 	seated=true
 	if imported!=null and skeleton==null:
+		performance_ready=false;performance_meshes.clear()
 		# The delivered figure faces +X: fold thighs forward, then shins down.
 		for mi in imported.find_children("*","MeshInstance3D",true,false):
+			standing_meshes[mi.get_instance_id()]=mi.mesh
 			var posed:=ArrayMesh.new()
 			for surface in range(mi.mesh.get_surface_count()):
 				var arrays:Array=mi.mesh.surface_get_arrays(surface)
@@ -221,6 +252,13 @@ func sit_down() -> void:
 				posed.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 				posed.surface_set_material(posed.get_surface_count()-1,mi.mesh.surface_get_material(surface))
 			mi.mesh=posed
+
+func stand_up() -> void:
+	seated=false;active_motion=""
+	if imported!=null and skeleton==null:
+		for mi in imported.find_children("*","MeshInstance3D",true,false):
+			if standing_meshes.has(mi.get_instance_id()):mi.mesh=standing_meshes[mi.get_instance_id()]
+		performance_ready=false;performance_meshes.clear()
 
 func equip_blade() -> void:
 	combat_enabled = true
@@ -261,7 +299,83 @@ func sync_weapon() -> void:
 
 func clear_combat_pose() -> void:
 	combat_enabled = false; combat_pose = "idle"; pose_progress = 0
+	staged_moving = false
+	work_weight=0;work_target=0
 	if weapon != null: weapon.hide()
+	if carried_object != null:carried_object.queue_free();carried_object = null
+
+func sync_carried_object() -> void:
+	if not is_inside_tree() or is_queued_for_deletion() or carried_object == null or skeleton == null:return
+	if not carried_object.is_inside_tree() or not skeleton.is_inside_tree() or not bone_ids.has("righthand") or not bone_ids.has("lefthand"):return
+	var right := skeleton.global_transform * skeleton.get_bone_global_pose(bone_ids["righthand"])
+	var left := skeleton.global_transform * skeleton.get_bone_global_pose(bone_ids["lefthand"])
+	carried_object.global_position = (right.origin + left.origin)*0.5
+	carried_object.global_basis = global_basis.orthonormalized()
+
+func show_waist_blade(value: bool) -> void:
+	if waist_blade == null:
+		waist_blade = Node3D.new();add_child(waist_blade)
+		waist_blade.position = Vector3(-0.30,0.97,0.06);waist_blade.rotation.z = -0.20
+		var g := TangheGeometry.new(waist_blade)
+		g.box(Vector3(0,-0.36,0),Vector3(0.075,0.84,0.07),"383b3b")
+		g.cyl(Vector3(0,0.18,0),0.025,0.025,0.23,"302d29",10)
+		g.box(Vector3(0,0.04,0),Vector3(0.17,0.028,0.065),"b59b63")
+		for y in [-0.05,-0.44,-0.75]:g.box(Vector3(0,y,0),Vector3(0.08,0.025,0.08),"9a875e")
+	waist_blade.visible = value
+
+func prepare_performance() -> void:
+	if performance_ready or imported == null:return
+	performance_ready = true
+	if skeleton != null:return
+	for mi in imported.find_children("*","MeshInstance3D",true,false):
+		var source: Mesh = mi.mesh
+		var posed := ArrayMesh.new();posed.blend_shape_mode = Mesh.BLEND_SHAPE_MODE_NORMALIZED
+		for label in ["gaze","offer","bow","left_step","right_step"]:posed.add_blend_shape(label)
+		var relative: Transform3D = imported.global_transform.affine_inverse()*mi.global_transform
+		for surface in range(source.get_surface_count()):
+			var arrays: Array = source.surface_get_arrays(surface)
+			var shapes: Array[Array] = []
+			for kind in ["gaze","offer","bow","left_step","right_step"]:shapes.append(_performance_shape(arrays,relative,kind))
+			posed.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,shapes)
+			posed.surface_set_material(surface,mi.get_active_material(surface))
+		mi.mesh = posed;performance_meshes.append(mi)
+
+func _performance_shape(source: Array, relative: Transform3D, kind: String) -> Array:
+	var vertices: PackedVector3Array = source[Mesh.ARRAY_VERTEX].duplicate()
+	var normals := PackedVector3Array()
+	if source[Mesh.ARRAY_NORMAL] != null:normals = source[Mesh.ARRAY_NORMAL].duplicate()
+	var height := maxf(0.001,model_bounds.size.y)
+	var inverse := relative.affine_inverse()
+	for i in range(vertices.size()):
+		var p := relative*vertices[i]
+		var y := (p.y-model_bounds.position.y)/height
+		var centre := model_bounds.get_center()
+		var rotation := Basis.IDENTITY
+		var pivot := Vector3(centre.x,model_bounds.position.y+height*0.77,centre.z)
+		if kind == "gaze":rotation = Basis(Vector3.BACK,-0.24*clampf((y-0.77)/0.07,0,1))
+		elif kind == "bow":
+			pivot.y = model_bounds.position.y+height*0.53
+			rotation = Basis(Vector3.BACK,-0.18*clampf((y-0.52)/0.13,0,1))
+		elif kind in ["left_step","right_step"]:
+			var side := 1.0 if p.z>centre.z else -1.0
+			var forward := (kind=="right_step" and side>0) or (kind=="left_step" and side<0)
+			var mask := clampf((0.51-y)/0.10,0,1)
+			pivot = Vector3(centre.x,model_bounds.position.y+height*0.51,centre.z+side*height*0.11)
+			rotation = Basis(Vector3.BACK,(0.28 if forward else -0.20)*mask)
+		else:
+			var side := 1.0 if p.z>centre.z else -1.0
+			var mask := clampf((absf(p.z-centre.z)/height-0.11)/0.13,0,1)*clampf((y-0.48)/0.09,0,1)*(1.0-clampf((y-0.80)/0.05,0,1))
+			pivot = Vector3(centre.x,model_bounds.position.y+height*0.74,centre.z+side*height*0.16)
+			rotation = Basis(Vector3.UP,side*1.05*mask)
+			p.y += height*0.055*mask
+		p = pivot+rotation*(p-pivot)
+		vertices[i] = inverse*p
+		if normals.size()==vertices.size():normals[i] = (inverse.basis*rotation*relative.basis*normals[i]).normalized()
+	var shape: Array = [];shape.resize(Mesh.ARRAY_MAX)
+	shape[Mesh.ARRAY_VERTEX] = vertices
+	if not normals.is_empty():shape[Mesh.ARRAY_NORMAL] = normals
+	if source[Mesh.ARRAY_TANGENT] != null:shape[Mesh.ARRAY_TANGENT] = source[Mesh.ARRAY_TANGENT].duplicate()
+	return shape
 
 func _exit_tree()->void:
 	if animation_player!=null:animation_player.stop()

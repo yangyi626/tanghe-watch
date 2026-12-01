@@ -9,6 +9,8 @@ var muted := false
 var volume := 0.65
 var scene_id := ""
 var silent_backend := false
+var speech_active := false
+var dramatic_silence := false
 
 func _ready() -> void:
 	silent_backend = DisplayServer.get_name() == "headless"
@@ -36,13 +38,14 @@ func cue(id: String, scale_db: float = 0.0) -> void:
 		if not player.playing:
 			player.stream = load("res://assets/audio/" + id + ".wav")
 			player.volume_db = linear_to_db(volume) + scale_db
+			player.set_meta("scale_db",scale_db)
 			player.play(); break
 
 func apply_volume() -> void:
 	var value := 0.0 if muted else volume
-	music.volume_db = linear_to_db(value * 0.55)
-	ambience.volume_db = linear_to_db(value * 0.75)
-	for player in effects: player.volume_db = linear_to_db(value)
+	music.volume_db = linear_to_db(value * 0.55 * (0.15 if dramatic_silence else 0.35 if speech_active else 1.0))
+	ambience.volume_db = linear_to_db(value * (0.45 if dramatic_silence else 0.75))
+	for player in effects: player.volume_db = linear_to_db(value)+float(player.get_meta("scale_db",0.0))
 
 func paused(value: bool) -> void:
 	music.stream_paused = value; ambience.stream_paused = value

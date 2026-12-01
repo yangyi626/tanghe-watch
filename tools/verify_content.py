@@ -38,6 +38,14 @@ for p in (ROOT/'assets/models').glob('*.glb'):
 rig=(ROOT/'assets/models/tanghe_rig.glb').read_bytes();n,_=struct.unpack_from('<II',rig,12);g=json.loads(rig[20:20+n])
 check({'idle','walk','sit'}<={x['name'] for x in g['animations']},'missing delivered motions')
 check(bool(g.get('skins')),'missing character rig')
-for name in ['palace.ogg','road.ogg','village.ogg','watch.ogg','sea_wind.ogg','room.ogg','step.wav','bell.wav','impact.wav','cloth.wav']:
+for name in ['palace.ogg','road.ogg','village.ogg','watch.ogg','sea_wind.ogg','room.ogg','step.wav','bell.wav','impact.wav','cloth.wav','blade_swing.wav','blade_parry.wav','body_hit.wav','wood_hit.wav','stone_drop.wav','step_soft.wav']:
     check((ROOT/'assets/audio'/name).stat().st_size>1000,'missing audio '+name)
+voices=json.loads((ROOT/'assets/audio/voices/manifest.json').read_text())
+check(voices['schema']==1 and not voices['missingClips'] and len(voices['clips'])==voices['plannedClips'],'voice batch incomplete')
+for key,clip in voices['clips'].items():
+    check(key==hashlib.sha256((clip['speaker']+'\n'+clip['text']).encode()).hexdigest()[:24],'voice identity mismatch')
+    check(clip['file'].startswith('res://assets/audio/voices/'),'voice path outside shipped directory')
+    p=(ROOT/clip['file'].removeprefix('res://')).resolve()
+    check(p.is_relative_to(ROOT) and p.is_file() and p.stat().st_size==clip['bytes'],'voice asset missing')
+    check(hashlib.sha256(p.read_bytes()).hexdigest()==clip['sha256'],'voice asset fingerprint changed')
 print(f'TangHe content: {checks} checks passed; frozen source documents unchanged.')

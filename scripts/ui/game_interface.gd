@@ -64,6 +64,8 @@ var ally_status: Label
 var rescue_bar: ProgressBar
 var combat_controls: Label
 var assist_toggle: CheckButton
+var work_meter: ProgressBar
+var work_subtitle: Label
 
 func _ready() -> void:
 	root=Control.new(); root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); root.mouse_filter=Control.MOUSE_FILTER_IGNORE; add_child(root)
@@ -119,6 +121,10 @@ func _ready() -> void:
 	combat_panel.hide()
 	combat_task=_label("",18);combat_task.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;combat_task.add_theme_font_override("font",story_font);root.add_child(combat_task);combat_task.hide()
 	combat_controls=_label("",14);combat_controls.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;combat_controls.modulate=Color("abb5b7");root.add_child(combat_controls);combat_controls.hide()
+	work_meter=ProgressBar.new();work_meter.show_percentage=false;work_meter.custom_minimum_size=Vector2(240,7);root.add_child(work_meter);work_meter.hide()
+	work_subtitle=_label("",18);work_subtitle.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;work_subtitle.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	work_subtitle.add_theme_constant_override("outline_size",3);work_subtitle.add_theme_color_override("font_outline_color",Color(0.02,0.035,0.05,0.95))
+	root.add_child(work_subtitle);work_subtitle.hide()
 	scrim=ColorRect.new();scrim.color=Color(0.02,0.035,0.05,0.46);scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);root.add_child(scrim)
 	menu_shade=_shade("shader_type canvas_item;void fragment(){float a=(1.0-smoothstep(0.25,0.78,UV.x))*0.88;COLOR=vec4(0.012,0.024,0.037,a);}")
 	menu=_panel();menu.add_theme_stylebox_override("panel",StyleBoxEmpty.new());root.add_child(menu)
@@ -206,10 +212,14 @@ func _layout()->void:
 	combat_task.position=Vector2(margin,30);combat_task.size=Vector2(v.x-margin*2,35)
 	combat_controls.position=Vector2(margin,v.y-42);combat_controls.size=Vector2(v.x-margin*2,28)
 	if current_phase=="combat":toast_label.position.y=v.y-95
+	work_meter.position=Vector2((v.x-240)/2,v.y-62);work_meter.size=Vector2(240,7)
+	var subtitle_width:=minf(width,880)
+	work_subtitle.position=Vector2((v.x-subtitle_width)/2,v.y-202);work_subtitle.size=Vector2(subtitle_width,90)
 
 func show_menu(has_save:bool,message:String="")->void:
 	is_menu=true;scrim.show();menu.show();continue_button.disabled=not has_save;dialogue.hide();hold_panel.hide();return_button.hide();toast_label.hide()
 	combat_panel.hide();combat_task.hide();combat_controls.hide()
+	work_meter.hide();work_subtitle.hide()
 	dialogue_shade.hide();menu_shade.show();scene_hud.hide();scene_header.hide();scrim.color=Color(0.02,0.035,0.05,0.10)
 	if not message.is_empty():menu_message.text=message
 	if has_save:continue_button.grab_focus()
@@ -240,16 +250,18 @@ func _process(delta:float)->void:
 func show_note(title:String,body:String,button_text:String="继续")->void:
 	current_phase="note";dialogue.show();hold_panel.hide();return_button.hide();clear_actions();page.text=""
 	combat_panel.hide();combat_task.hide();combat_controls.hide()
+	work_meter.hide();work_subtitle.hide()
 	dialogue_shade.show()
 	text(title,body);add_button(actions,button_text,func():close_requested.emit());_layout()
 
 func show_campaign(campaign:TangheCampaign)->void:
 	current_phase=campaign.state["phase"];clear_actions();hold_panel.hide();return_button.hide();dialogue.show();page.text=""
-	combat_panel.hide();combat_task.hide();combat_controls.hide();inventory.show()
-	dialogue_shade.visible=current_phase not in ["explore","combat"]
+	combat_panel.hide();combat_task.hide();combat_controls.hide();work_meter.hide();work_subtitle.hide();inventory.show()
+	dialogue_shade.visible=current_phase not in ["explore","combat","work"]
 	objective.visible=current_phase=="explore"
 	if current_phase!="hold":battle_still.hide()
 	match current_phase:
+		"work":dialogue.hide();combat_task.show();work_meter.show()
 		"explore":dialogue.hide()
 		"reading","dialogue":
 			var line:=campaign.current_line();text(line["speaker"],line["text"],line.get("hint",""))
@@ -316,6 +328,14 @@ func show_combat_failure(reason: String) -> void:
 	add_button(actions,"回到守点  Enter",func():primary_requested.emit(),true)
 	add_button(actions,"歇一会儿  Esc",func():menu_requested.emit())
 	_layout()
+
+func update_work(work: TangheCommunityWork, position: Vector2) -> void:
+	combat_task.text=work.title()
+	work_meter.value=work.progress*100
+	toast_label.text=work.caption()+ ("  ·  按住 E" if position.distance_to(work.goal())<work.reach_radius() else "  ·  WASD 走近")
+
+func show_work_speech(speaker_name: String, body: String) -> void:
+	work_subtitle.text=speaker_name+"\n"+body;work_subtitle.show()
 
 func show_journal(entries:Array,title:String="行记 · 留下的话")->void:
 	journal_open=true;scrim.color=Color(0.02,0.035,0.05,0.65);scrim.show();journal_panel.show()

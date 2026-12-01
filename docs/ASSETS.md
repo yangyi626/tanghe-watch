@@ -16,7 +16,8 @@
 | TangHe Story Serif | [Noto Serif SC](https://github.com/notofonts/noto-cjk/tree/main/Serif) Regular 的字符子集；以 `tools/subset_story_font.py` 制作并更名 | 标题、章名、人物姓名与建筑匾额；[SIL OFL 1.1](../assets/fonts/NotoSerifCJK-OFL.txt) |
 | 建筑、服饰变体、道具、植被、船只、水面和箭矢 | 本项目的 `character.gd`、`geometry.gd`、`tanghe_world.gd` 原创程序化资产 | 五幕场景与条件人物 |
 | `assets/battle/coast.png`、`impact.png`、`dawn.png` | 本项目三维场景渲染，含同一组已登记模型；由 `tools/render_battle.gd` 复现 | 守城静帧与 Tween。它们是三维渲染静帧，不冒称另一次在线图片生成 |
-| `assets/audio/` 中配乐和音效 | `tools/synthesize_audio.py` 原创合成，固定种子与音高；无外部录音采样 | 宫廷低弦、官道/村落笛声主题、战鼓、风浪、室内环境、脚步、衣料、冲击与提示 |
+| `assets/audio/` 中配乐和音效（不含 `voices/`） | `tools/synthesize_audio.py` 与 `tools/synthesize_combat_audio.py` 原创合成，固定种子与音高；无外部录音采样 | 宫廷低弦、笛声主题、战鼓、风浪、脚步、衣料；钢刃碰撞、挥刀、身体受击、木料受损和石料落地分别播放 |
+| `assets/audio/voices/` 中 157 段中文对白 | Microsoft Edge read-aloud，由 `edge-tts` 7.4.2 生成；文本、声音、语速、音高、时长和 SHA-256 见 `manifest.json`，制作方法见 `tools/synthesize_voice.py` | 每段按实际说话者与原文身份查找；准备好的 OGG 随源码和包交付，无运行时服务请求。属于文字转语音，不冒称真人演员表演 |
 | Noto Sans CJK SC 字体 | [Noto CJK](https://github.com/notofonts/noto-cjk)，原文件未修改 | 随包中文；[SIL OFL 1.1](../assets/fonts/NotoSansCJK-OFL.txt) |
 | 网格、材质、碰撞等基础辅助函数的模式 | [QIN.EXE](https://github.com/yangyi626/QIN.EXE)，`palace_world.gd`；分支组织参考 `rain_audience_core.gd` | 保留[原 MIT 声明](licenses/QIN-EXE-MIT.txt)，叙事核心独立实现 |
 | 攻防时序、命中反馈与有界碎屑池的参考 | [Small Magic](https://git.patch.gg/blendi/small-magic) v2.2.1，© 2026 Patch | 原码保存在 `feat/small-magic-combat` 分支；Godot 粒子实现进入主线，保留[MIT 声明](licenses/Small-Magic-MIT.txt) |
@@ -36,8 +37,10 @@
 
 本项目原创代码、程序化资产与合成音频使用根目录 [MIT](../LICENSE)。QIN.EXE 的原声明和字体的 OFL 随包保留。Tripo 生成模型的使用适用账号与服务条款（[Tripo 官网](https://www.tripo3d.ai/)）；本仓库不把服务生成资产自动改称 MIT，也不以代码许可替代其适用条款。所有生成内容为本作委托创建，未导入公共图库或他人工作区的模型。
 
+上述原创合成音频指本项目用数学信号制作的配乐和音效。中文对白由外部语音服务生成，其适用条款与代码许可分开；不将这些服务输出自动声明为 MIT。[edge-tts](https://github.com/rany2/edge-tts) 仅为制作工具依赖，未随游戏打包它的运行代码。
+
 无素材任务授权 URL、OAuth 回调、上传签名、密钥或私有操作记录进入仓库。原始任务、失败记录和未公开的原始交付由作者私有开发账本保留。
 
 视觉返工中的三个人物分别强调宦官的窄黑帽与酒红衣、老婆婆的灰发与背柴轮廓、青年村民的灰蓝粗布衣与自然成人比例。均为本作独立委托生成；沿用同一解码流程，无在线游玩依赖。专门少年模型请求被并发额度拒绝，恢复结果仅为 `admitting`、执行未确认，没有算作已交付资产或重新提交。
 
-额外尝试为朱元璋绑定骨骼时遭遇并发额度拒绝，恢复查询仅确认原记录仍处于 `admitting`，执行未确认，未重复提交，也未把该任务算成已交付骨骼。结尾使用原有已完成朱元璋模型与本地髋膝姿态变形，不依赖这项未确认任务。
+额外尝试为朱元璋绑定骨骼的原记录在 2026-12-01 重新查询时已为 `expire`，没有模型交付；保留此前的拒绝记录，不把它算成已交付骨骼。当前演出使用原有模型、本地头部/手臂变形和结尾髋膝姿态，尚未具备完整面部或手指表演。

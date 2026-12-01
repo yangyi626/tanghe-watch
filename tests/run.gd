@@ -25,7 +25,15 @@ func route(first:String,second:String,third:String,gate:String,clues:bool=true,s
 	if clues:c.collect("sandals")
 	decision(c);check("road "+second,c.choose(second));c.advance()
 	if clues:c.collect("inscribed_stone")
-	decision(c);check("village "+third,c.choose(third));c.advance()
+	decision(c);check("village "+third,c.choose(third))
+	if c.state["phase"]=="work":
+		check("promise alone cannot advance",not c.advance())
+		var work:=TangheCommunityWork.new();work.configure(third)
+		for i in range(400):
+			work.advance(1.0/60.0,work.goal(),true)
+			if work.status=="complete":break
+		check("physical work completes story commitment",c.finish_community_work(work))
+	c.advance()
 	if clues:c.collect("wall_name")
 	decision(c);check("gate "+gate,c.choose(gate))
 	if settle:
@@ -183,6 +191,11 @@ func test_scene()->void:
 	check("real inputs win the production encounter",scene.campaign.state["phase"]=="result" and scene.campaign.state["combat_report"].get("rescues",0)==1)
 	check("result visible",scene.ui.dialogue.visible and "天亮" in scene.ui.speaker.text)
 	check("watch camera frames the actual aftermath",scene.world.combat_stage!=null and scene.world.combat_stage.dawn_time>=0)
+	var aftermath:Dictionary=scene.campaign.state.duplicate(true)
+	var barrier_hp:float=scene.encounter.barrier_health
+	check("finished encounter save restores",scene.campaign.restore(JSON.parse_string(JSON.stringify(aftermath))))
+	scene.world.build(scene.campaign.current_act(),scene.campaign);scene.encounter=null;scene._render()
+	check("reload restores actual damaged barrier and daylight",scene.world.combat_stage!=null and scene.encounter.recovered and scene.encounter.barrier_health==barrier_hp and scene.world.sun.light_energy>=1)
 	var final:=route("show_edict","bring_along","listen","north")
 	final.advance();decision(final);final.choose("lights")
 	scene.campaign.state=final.state.duplicate(true);scene.world.build(scene.campaign.current_act(),scene.campaign);scene._render()

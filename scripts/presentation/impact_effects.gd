@@ -41,10 +41,13 @@ func _dust_texture()->ImageTexture:
 			image.set_pixel(x,y,Color(1,1,1,pow(edge,1.6)*(0.78+0.22*sin(x*0.61+y*0.38))))
 	return ImageTexture.create_from_image(image)
 
-func emit_impact(point:Vector3,normal:Vector3,power:float,wood:bool=false)->void:
+func emit_impact(point:Vector3,normal:Vector3,power:float,wood:bool=false,profile:String="stone")->void:
 	var force:=clampf(power,0,1)
 	for kind in LIMITS:
 		var count:int=int({"chip":20+38*force,"spark":12+28*force,"dust":7+11*force}[kind])
+		if profile=="body":count=int({"chip":2,"spark":0,"dust":3}[kind])
+		elif profile=="steel":count=int({"chip":3,"spark":10+16*force,"dust":2}[kind])
+		elif wood and kind=="spark":count=0
 		for i in range(count):
 			if pools[kind].size()>=LIMITS[kind]:dropped+=1;continue
 			var outward:Vector3=(normal+Vector3(rng.randf_range(-1,1),rng.randf_range(0.1,1.2),rng.randf_range(-0.6,0.6))).normalized()

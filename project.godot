@@ -9,7 +9,7 @@ config/name="守望·汤和"
 config/name_localized={
 "zh_CN": "守望·汤和"
 }
-config/version="1.0.0"
+config/version="1.1.0-dev"
 config/icon="res://assets/icon.svg"
 config/tags=PackedStringArray("narrative", "godot4", "osgj2026")
 run/main_scene="res://scenes/main.tscn"

@@ -7,6 +7,11 @@ var campaign: TangheCampaign
 var sound: TangheSoundscape
 var encounter: TangheGuardEncounter
 var encounter_events: Array[Dictionary] = []
+var community_work: TangheCommunityWork
+var work_events: Array[Dictionary] = []
+var work_voice_step := -1
+var voice: TangheVoice
+var story_director: TangheStoryDirector
 var note_open := false
 var note_kind := ""
 var has_save := false
@@ -27,10 +32,14 @@ func _ready() -> void:
 	world=TangheWorld.new();add_child(world)
 	ui=TangheInterface.new();add_child(ui)
 	sound=TangheSoundscape.new();add_child(sound)
+	voice=TangheVoice.new();add_child(voice)
+	story_director=TangheStoryDirector.new();add_child(story_director);story_director.configure(world,voice,campaign)
+	voice.began.connect(_voice_began);voice.ended.connect(_voice_ended)
+	story_director.silence_changed.connect(func(value):sound.dramatic_silence=value;sound.apply_volume())
 	tree_exiting.connect(sound.shutdown)
 	world.approached.connect(_on_approached)
 	world.nearest_changed.connect(func(text):
-		if not suspended:ui.toast_label.text=text)
+		if not suspended and campaign.state["phase"]=="explore":ui.toast_label.text=text)
 	ui.new_game_requested.connect(_new_game);ui.resume_requested.connect(_resume_game)
 	ui.primary_requested.connect(_primary);ui.previous_requested.connect(_previous)
 	ui.probe_requested.connect(_probe);ui.choice_requested.connect(_choose)
@@ -43,6 +52,7 @@ func _ready() -> void:
 	has_save=CampaignState.has_save()
 	settings.load("user://tanghe_settings.cfg")
 	sound.volume=settings.get_value("sound","volume",0.65)
+	voice.volume=sound.volume
 	world.reduced_motion=settings.get_value("display","reduced_motion",false)
 	campaign.state["assist_mode"] = settings.get_value("gameplay","assist",false)
 	sound.configure(0)
@@ -71,8 +81,10 @@ func _new_game() -> void:
 	_start_fresh()
 
 func _start_fresh() -> void:
+	story_director.cancel();story_director.sequence_events.clear();story_director.set_paused(false)
 	campaign.reset();campaign.state["assist_mode"] = settings.get_value("gameplay","assist",false)
-	session_started=true;suspended=false;encounter=null;encounter_events.clear()
+	session_started=true;suspended=false;encounter=null;encounter_events.clear();community_work=null;work_events.clear()
+	work_voice_step=-1
 	world.build(campaign.current_act(),campaign);sound.configure(0);sound.paused(false);ui.hide_menu();_save();_show_intro()
 
 func _resume_game() -> void:
@@ -81,7 +93,7 @@ func _resume_game() -> void:
 			ui.show_menu(false,"存档暂时无法读取，原文件已保留。\n可以开始新故事，或保留文件等待恢复。");return
 		session_started=true;world.build(campaign.current_act(),campaign)
 		sound.configure(int(campaign.state["act_index"]))
-	ui.hide_menu();sound.paused(false);world.pause_encounter(false);note_open=false;note_kind="";_render()
+	ui.hide_menu();sound.paused(false);world.pause_encounter(false);story_director.set_paused(false);note_open=false;note_kind="";_render()
 	if CampaignState.recovered_backup:ui.save_status.text="已恢复备份"
 
 func _show_intro() -> void:
@@ -98,6 +110,7 @@ func _on_approached(id:String) -> void:
 	_save();_render()
 
 func _close_note() -> void:
+	story_director.cancel()
 	ui.reveal()
 	if note_kind=="confirm":note_open=false;note_kind="";_open_menu();return
 	if note_open:
@@ -111,11 +124,25 @@ func _close_note() -> void:
 	world.input_enabled=campaign.state["phase"] in ["explore","dialogue","decision"];world.release_focus()
 	ui.toast_label.text="Tab · 回到对话。也可以先看看四周。" if suspended else ""
 
-func _render() -> void:
+func _render(play_voice: bool = true) -> void:
 	note_open=false;note_kind="";suspended=false
-	world.input_enabled=campaign.state["phase"]=="explore"
+	if campaign.state["phase"]=="result" and int(campaign.state["act_index"])==3 and world.combat_stage==null and not campaign.state["combat_report"].is_empty() and not campaign.state["combat_report"].get("legacy_hold",false):
+		encounter=TangheGuardEncounter.new()
+		if encounter.restore_finished(campaign.state["combat_report"]):
+			var gate_x:float={"east":-5.0,"south":0.0,"north":5.0}[encounter.gate]
+			encounter.player_position=Vector2(float(campaign.state["position"][0])-gate_x,float(campaign.state["position"][1])+2.0)
+			world.enter_encounter(encounter)
+	world.input_enabled=campaign.state["phase"] in ["explore","work"]
 	ui.show_campaign(campaign);ui.update_hud(campaign)
 	match campaign.state["phase"]:
+		"work":
+			if community_work == null or community_work.choice != campaign.state["work_task"]["choice"] or community_work.status != "active":
+				community_work = TangheCommunityWork.new();community_work.configure(campaign.state["work_task"]["choice"],campaign.state["work_task"])
+				work_voice_step=-1
+			world.release_focus();world.show_work(community_work)
+			ui.update_work(community_work,Vector2(world.player.position.x,world.player.position.z))
+			if work_voice_step>=0 and voice.is_playing():
+				var speech:=_community_speech(work_voice_step);ui.show_work_speech(speech["speaker"],speech["text"])
 		"combat_ready":
 			if encounter == null or encounter.status != "ready" or encounter.gate != campaign.state["selected_gate"]:
 				encounter = TangheGuardEncounter.new()
@@ -129,14 +156,16 @@ func _render() -> void:
 			var id:=""
 			for point in campaign.current_act()["interactions"]:
 				if point["kind"]=="story":id=point["id"]
-			world.focus(id)
+			if not story_director.busy:world.focus(id)
 			if campaign.state["phase"]=="result" and int(campaign.state["act_index"])==3:
 				sound.music.stop()
 		"ending":_show_ending()
 		_:world.release_focus()
+	if play_voice and campaign.state["phase"] != "work":story_director.line()
 
 func _primary() -> void:
 	if ui.reveal():return
+	if story_director.busy:story_director.skip();return
 	if note_open:_close_note();return
 	if campaign.state["phase"] == "combat_ready": _begin_encounter();return
 	if campaign.state["phase"] == "combat" and encounter != null and encounter.status == "failed": _retry_encounter();return
@@ -144,6 +173,7 @@ func _primary() -> void:
 	elif campaign.state["phase"]=="result":
 		if int(campaign.state["result_beat"])<campaign.result_lines().size():campaign.state["result_beat"]+=1
 		elif campaign.advance():
+			story_director.cancel()
 			world.build(campaign.current_act(),campaign);sound.configure(int(campaign.state["act_index"]));_save();_show_intro();return
 	_save();_render()
 
@@ -151,14 +181,18 @@ func _previous() -> void:
 	campaign.previous_line();_save();_render()
 
 func _probe() -> void:
-	if campaign.ask().is_empty():return
-	sound.cue("bell",-12);_save();_render();ui.reveal()
+	var line:=campaign.current_line()
+	var reply:=campaign.ask()
+	if reply.is_empty():return
+	_save();_render(false);ui.reveal()
+	story_director.probe(line["probe"],reply,line["speaker"])
 
 func _choose(id:String) -> void:
 	if not campaign.choose(id):return
 	world.actor.gesture=0.4;sound.cue("cloth",-5)
-	_save();_render()
-	world.show_choice(id)
+	_save();_render(false)
+	if campaign.state["phase"]=="result" and int(campaign.state["act_index"])<3:story_director.choice(id)
+	else:story_director.line()
 
 func _begin_encounter() -> void:
 	if encounter == null or not campaign.begin_watch(): return
@@ -183,15 +217,15 @@ func _save() -> void:
 func _open_menu() -> void:
 	if ui.journal_open:ui.close_journal()
 	if session_started:_save()
-	world.input_enabled=false;world.shake=0;world.pause_encounter(true);ui.show_menu(has_save or session_started);sound.paused(true)
+	world.input_enabled=false;world.shake=0;world.pause_encounter(true);story_director.set_paused(true);ui.show_menu(has_save or session_started);sound.paused(true)
 
 func _journal() -> void:
 	if ui.journal_open:
 		ui.close_journal()
-		if not ui.is_menu:sound.paused(false);world.pause_encounter(false);_render()
+		if not ui.is_menu:sound.paused(false);world.pause_encounter(false);story_director.set_paused(false);_render()
 		return
 	if ui.is_menu:return
-	world.input_enabled=false;world.shake=0;world.pause_encounter(true);_save();sound.paused(true);ui.show_journal(campaign.journal())
+	world.input_enabled=false;world.shake=0;world.pause_encounter(true);story_director.set_paused(true);_save();sound.paused(true);ui.show_journal(campaign.journal())
 
 func _credits() -> void:
 	world.input_enabled=false;world.shake=0
@@ -210,6 +244,21 @@ func _show_ending() -> void:
 
 func _volume(value:float) -> void:
 	sound.volume=value;sound.apply_volume();settings.set_value("sound","volume",value);settings.save("user://tanghe_settings.cfg")
+	voice.volume=value;voice.player.volume_db=linear_to_db(value*0.95)
+
+func _voice_began(speaker: String,_text: String) -> void:
+	sound.speech_active=true;sound.apply_volume()
+	world.actor.speaking=speaker=="汤和"
+	for npc in world.people.values():npc.speaking=false
+	var point:=story_director.point_for(speaker)
+	if speaker!="汤和" and world.people.has(point):world.people[point].speaking=true
+	if world.combat_stage!=null and speaker!="汤和" and world.combat_stage.helper!=null:world.combat_stage.helper.speaking=true
+
+func _voice_ended() -> void:
+	sound.speech_active=false;sound.apply_volume()
+	world.actor.speaking=false
+	for npc in world.people.values():npc.speaking=false
+	if world.combat_stage!=null and world.combat_stage.helper!=null:world.combat_stage.helper.speaking=false
 
 func _motion(value:bool) -> void:
 	world.reduced_motion=value;settings.set_value("display","reduced_motion",value);settings.save("user://tanghe_settings.cfg")
@@ -224,7 +273,7 @@ func _input(event:InputEvent) -> void:
 	if event.keycode==KEY_ESCAPE:
 		if ui.journal_open:
 			ui.close_journal()
-			if not ui.is_menu:sound.paused(false);world.pause_encounter(false);_render()
+			if not ui.is_menu:sound.paused(false);world.pause_encounter(false);story_director.set_paused(false);_render()
 		elif ui.is_menu and session_started:_resume_game()
 		elif note_open or (ui.dialogue.visible and campaign.state["phase"] in ["reading","dialogue","decision"]):_close_note()
 		else:_open_menu()
@@ -252,18 +301,43 @@ func _process(delta:float) -> void:
 		if audit_clock>0.15:
 			audit_clock=0
 			# Read-only local QA observation, opt-in by URL. No commands or network transport.
-			var snapshot:={"state":campaign.state,"menu":ui.is_menu,"journal":ui.journal_open,"note":note_open,"suspended":suspended,"typing":ui.typing,"text":ui.speech.text,"speaker":ui.speaker.text,"position":[world.player.position.x,world.player.position.z],"fps":Engine.get_frames_per_second(),"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"frames":Engine.get_process_frames(),"combat":encounter.snapshot() if encounter != null else {}}
+			var snapshot:={"state":campaign.state,"menu":ui.is_menu,"journal":ui.journal_open,"note":note_open,"suspended":suspended,"typing":ui.typing,"text":ui.speech.text,"speaker":ui.speaker.text,"position":[world.player.position.x,world.player.position.z],"fps":Engine.get_frames_per_second(),"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"frames":Engine.get_process_frames(),"combat":encounter.snapshot() if encounter != null else {},"work":community_work.checkpoint() if community_work!=null else {},"work_goal":[community_work.goal().x,community_work.goal().y] if community_work!=null else [],"work_progress":community_work.progress if community_work!=null else 0,"voice":{"enabled":not voice.silent,"playing":voice.is_playing(),"requests":voice.requests.size(),"completed":voice.completed.size(),"missing":voice.missing},"performance_busy":story_director.busy}
 			var browser=JavaScriptBridge.get_interface("window")
 			var parser=JavaScriptBridge.get_interface("JSON")
 			browser.__tanghe_observation=parser.parse(JSON.stringify(snapshot))
 	if ui==null or ui.is_menu or ui.journal_open or not session_started:return
 	campaign.state["play_seconds"]+=delta
 	save_clock+=delta;step_clock+=delta
-	if world.actor.moving and step_clock>0.42:sound.cue("step",-10);step_clock=0
+	if world.actor.moving and step_clock>0.42:sound.cue("step_soft" if world.stage in ["road","village"] else "step",-10);step_clock=0
 	if save_clock>5:_save();save_clock=0
 
 func _physics_process(delta: float) -> void:
-	if ui == null or ui.is_menu or ui.journal_open or encounter == null or not session_started: return
+	if ui == null or ui.is_menu or ui.journal_open or not session_started: return
+	if campaign.state["phase"] == "work" and community_work != null:
+		var position := Vector2(world.player.position.x,world.player.position.z)
+		var interacting := Input.is_action_pressed("interact")
+		if community_work.choice == "listen":
+			var listening := interacting and position.distance_to(community_work.goal()) < community_work.reach_radius()
+			if listening and work_voice_step != community_work.step:
+				work_voice_step=community_work.step
+				var speech := _community_speech(community_work.step)
+				if community_work.step!=1:world.frame_speaker(speech["speaker"],speech["point"])
+				voice.say(speech["speaker"],speech["text"])
+				ui.show_work_speech(speech["speaker"],speech["text"])
+			elif not listening and work_voice_step != -1:
+				voice.stop();world.release_focus();ui.work_subtitle.hide();work_voice_step=-1
+		community_work.advance(delta,position,interacting,community_work.choice != "listen" or not voice.is_playing())
+		world.work_pose(community_work)
+		for event in community_work.drain_events():
+			work_events.append(event);campaign.state["work_task"] = community_work.checkpoint()
+			world.show_work(community_work);sound.cue("cloth" if event["type"]=="stone_taken" else "stone_drop" if event["type"]=="stone_returned" else "bell",-12)
+			if community_work.choice=="listen":world.release_focus();ui.work_subtitle.hide()
+			if community_work.status == "active":_save()
+		if community_work.status == "complete":
+			if campaign.finish_community_work(community_work):
+				story_director.finish_work();_save();_render(false)
+		else:ui.update_work(community_work,position)
+	if encounter == null:return
 	if campaign.state["phase"] == "combat" and encounter.status == "active":
 		var axis := Input.get_vector("move_left","move_right","move_forward","move_back")
 		var rotated := Vector3(axis.x,0,axis.y).rotated(Vector3.UP,world.yaw)
@@ -271,11 +345,23 @@ func _physics_process(delta: float) -> void:
 		for event in encounter.drain_events():
 			encounter_events.append(event)
 			world.combat_stage.respond(event)
-			if event["type"] in ["hit","block","parry","hurt","barrier_hit","wood_hit","support_hit"]:sound.cue("impact",-5 if event["type"]=="parry" else -10)
-			elif event["type"] in ["swing","evade","rescued"]:sound.cue("cloth",-9)
+			if event["type"] in ["hit","block","parry","hurt","barrier_hit","wood_hit","support_hit"]:
+				sound.cue("blade_parry" if event["type"] in ["block","parry"] else "wood_hit" if event["type"] in ["barrier_hit","wood_hit"] else "body_hit",-5 if event["type"]=="parry" else -10)
+			elif event["type"] in ["swing","evade","rescued"]:sound.cue("blade_swing" if event["type"]=="swing" else "cloth",-9)
+			if event["type"]=="wounded":voice.say("汤和","先撤人！挡板后有人，接他下去。")
+			elif event["type"]=="support_brace" and not voice.is_playing():
+				var speaker:String={"east":"阿成","south":"王福","north":"传令兵"}[encounter.gate]
+				voice.say(speaker,"将军，侧面交给我们！" if encounter.gate=="east" else "将军，挡板补上了！" if encounter.gate=="south" else "援军到了！挡板补上了！")
 		if encounter.status == "victory":
-			if campaign.finish_watch(encounter):_save();_render()
+			if campaign.finish_watch(encounter):
+				_save();_render(false);voice.say("汤和","海上的船退了。让他们回家吧。")
 		elif encounter.status == "failed":
 			_save();ui.show_combat_failure(encounter.failure_reason)
 		else:ui.update_combat(encounter,world.combat_stage.last_caption)
 	if world.combat_stage != null:world.combat_stage.sync(delta)
+
+func _community_speech(step: int) -> Dictionary:
+	var point: String = ["grandma","inscribed_stone","chen_da"][mini(step,2)]
+	var lines := campaign.narrative.reading(campaign.find_interaction(point),campaign.state)
+	var line: Dictionary = lines[2 if step==0 else 1] if step<2 else campaign.current_act()["dialogue"][2]
+	return {"speaker":line["speaker"],"text":line["text"],"point":"grandma" if step==0 else "chen_da"}

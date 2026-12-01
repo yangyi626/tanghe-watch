@@ -50,6 +50,7 @@ var helper_action := "waiting"
 var helper_clock := 0.0
 var events: Array[Dictionary] = []
 var failure_reason := ""
+var recovered := false
 var statistics := {"hits": 0, "blocks": 0, "parries": 0, "evades": 0, "rescues": 0, "support_actions": 0, "damage_taken": 0.0, "barrier_damage": 0.0}
 var obstacles: Array[Dictionary] = [
 	{"position": Vector2(-3.8, -1.7), "radius": 0.65, "health": 45.0},
@@ -147,7 +148,8 @@ func _step(real_delta: float, controls: Dictionary) -> void:
 	if defeated >= 2 and phase == "first_wave":
 		phase = "rescue_wave"; wave_clock = 0; wounded = true
 		health = minf(100, health + 16)
-		_spawn(Vector2(0.7, -8.0))
+		# A flanker reaches the timber while the player is attending the wounded.
+		_spawn(Vector2(3.5, -3.6))
 		_emit("wounded", WOUNDED)
 	if phase == "rescue_wave" and spawned < ENEMY_COUNT and living_enemies() < 2 and wave_clock > (spawned - 2) * 3.2:
 		_spawn(Vector2(-1.8 if spawned % 2 == 0 else 2.2, -8.2))
@@ -211,7 +213,8 @@ func _enemy_step(enemy: Dictionary, dt: float) -> void:
 			_enemy_strike(enemy)
 			if enemy["phase"] != "stunned": enemy["phase"] = "recover"; enemy["clock"] = 0
 		return
-	var target := "player" if position.distance_to(player_position) < 3.7 else "barrier"
+	var breach := int(enemy["id"]) in [2,4]
+	var target := "player" if position.distance_to(player_position) < (1.8 if breach else 3.7) else "barrier"
 	if wounded and not rescued and position.distance_to(WOUNDED) < 3.4 and position.distance_to(player_position) > 2.6: target = "ally"
 	var goal: Vector2 = player_position if target == "player" else WOUNDED if target == "ally" else BARRIER
 	var direction := goal - position
@@ -280,7 +283,7 @@ func _support_step(dt: float) -> void:
 		if helper_clock >= 1.4:
 			if helper_action == "carrying":
 				barrier_health = minf(120, barrier_health + 18)
-				var opponent := nearest_enemy_from(BARRIER, 3.8)
+				var opponent := nearest_enemy_from(helper_position, 2.15)
 				if not opponent.is_empty(): _damage_enemy(opponent, 16, "support_hit")
 				statistics["support_actions"] += 1
 				_emit("support_brace", BARRIER)
@@ -352,6 +355,17 @@ func result() -> Dictionary:
 	var report := statistics.duplicate()
 	report.merge({"version": VERSION, "gate": gate, "supported": supported, "assisted": assisted, "defeated": defeated, "rescued": rescued, "health": health, "barrier_health": barrier_health, "ally_health": ally_health, "elapsed": elapsed})
 	return report
+
+func restore_finished(report: Dictionary) -> bool:
+	if report.get("defeated",0)!=ENEMY_COUNT or not report.get("rescued",false):return false
+	configure(report.get("gate","east"),report.get("supported",false),report.get("assisted",false))
+	status="victory";phase="dawn";defeated=ENEMY_COUNT;spawned=ENEMY_COUNT;wounded=true;rescued=true
+	recovered=true
+	health=float(report["health"]);barrier_health=float(report["barrier_health"]);ally_health=float(report["ally_health"]);elapsed=float(report["elapsed"])
+	for key in statistics:statistics[key]=report.get(key,statistics[key])
+	for id in range(ENEMY_COUNT):
+		enemies.append({"id":id,"position":Vector2(-2.2+(id%3)*1.6,-3.5+(id/3.0)*1.4),"facing":Vector2(0,1),"health":0.0,"phase":"down","clock":1.5,"target":"player","target_position":player_position,"moving":false})
+	return true
 
 func snapshot() -> Dictionary:
 	return {"status": status, "phase": phase, "elapsed": elapsed, "gate": gate, "supported": supported, "assisted": assisted, "player": [player_position.x, player_position.y], "health": health, "stamina": stamina, "barrier": barrier_health, "ally": ally_health, "wounded": wounded, "rescued": rescued, "rescue_progress": rescue_progress, "action": action, "action_clock": action_clock, "charging": charging, "spawned": spawned, "defeated": defeated, "statistics": statistics.duplicate(), "enemies": enemies.duplicate(true)}

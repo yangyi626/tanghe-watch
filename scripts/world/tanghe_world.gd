@@ -37,6 +37,9 @@ var signal_fires: Array[MeshInstance3D] = []
 var window_lights: Array[MeshInstance3D] = []
 var ending_clock := -1.0
 var combat_stage: TangheGateStage
+var work_stone: MeshInstance3D
+var environment: Environment
+var sky_colors: ProceduralSkyMaterial
 
 func _ready() -> void:
 	geometry = Node3D.new(); add_child(geometry)
@@ -53,10 +56,12 @@ func build(act: Dictionary, story: TangheCampaign) -> void:
 	combat_stage = null
 	actor.clear_combat_pose()
 	campaign = story; stage = act["world"]; points = act["interactions"]
+	actor.show_waist_blade(stage == "palace" and not story.state["choices"].has("palace"))
 	for parent in [geometry, dynamic]:
 		for child in parent.get_children(): parent.remove_child(child); child.queue_free()
 	g = TangheGeometry.new(geometry)
 	people.clear(); labels.clear(); triggered.clear(); sea = null; fire = null
+	work_stone=null
 	battle_arrows.clear(); signal_fires.clear(); window_lights.clear()
 	ending_clock=-1
 	focus_id = ""; focused = false; yaw = float(story.state["yaw"]); pitch = 0.27
@@ -106,6 +111,7 @@ func build(act: Dictionary, story: TangheCampaign) -> void:
 func _environment() -> void:
 	var env := WorldEnvironment.new(); var e := Environment.new()
 	var sky := Sky.new(); var colors := ProceduralSkyMaterial.new()
+	environment=e;sky_colors=colors
 	var daytime: bool = stage in ["road", "village"]
 	colors.sky_top_color = Color("647e86") if daytime else Color("0b1a2b")
 	colors.sky_horizon_color = Color("c8ac88") if stage == "road" else Color("c5cdc5") if stage == "village" else Color("3b5364")
@@ -182,6 +188,14 @@ func _palace() -> void:
 	for side in [-1,1]:
 		g.cyl(Vector3(side*4.8,0.35,-11),0.40,0.52,0.65,"526369",12)
 		g.cyl(Vector3(side*4.8,0.72,-11),0.54,0.54,0.10,"9a9277",12)
+	# The sword/edict has a real receiving surface between the two old friends.
+	g.box(Vector3(0,0.88,-9.2),Vector3(1.6,0.12,0.68),"70573f")
+	for x in [-0.68,0.68]:
+		for z in [-9.43,-8.97]:g.box(Vector3(x,0.43,z),Vector3(0.075,0.86,0.075),"584732")
+	g.candle(Vector3(0.65,0.96,-9.25))
+	if campaign.state["choices"].has("palace"):
+		var prop := Node3D.new();dynamic.add_child(prop);prop.position=Vector3(0,0.96,-9.2)
+		make_offering(prop,campaign.state["choices"]["palace"]=="show_edict")
 
 func _road() -> void:
 	_ground("686852")
@@ -223,8 +237,12 @@ func _village() -> void:
 	g.cyl(Vector3(-4, 1.25, -1), 0.17, 0.21, 0.28, "6a5d48", 10)
 	g.building(Vector3(0, 0, -16), 10, 6)
 	g.label("宁 村 所", Vector3(0, 3.1, -12.8), 58)
-	for i in range(8): g.box(Vector3(5.4 + i % 3 * 0.55, 0.2 + floori(i / 3.0) * 0.4, -1.5), Vector3(0.5, 0.36, 0.55), "959a8d")
+	for i in range(1,8): g.box(Vector3(5.4 + i % 3 * 0.55, 0.2 + floori(i / 3.0) * 0.4, -1.5), Vector3(0.5, 0.36, 0.55), "959a8d")
+	work_stone=g.box(Vector3(5.4,0.20,-1.5),Vector3(0.5,0.36,0.55),"959a8d",false,dynamic)
+	if int(campaign.state.get("work_task",{}).get("step",0))>=1 and campaign.state["choices"].get("ningcun","")=="return_stones":work_stone.hide()
 	for i in range(5):g.jar(Vector3(-7.0+fmod(i*0.8,1.7),0,-7.4+(i/3.0)*0.7),0.75+(i%2)*0.2)
+	if campaign.state.get("work_task",{}).get("status","") == "complete" and campaign.state["choices"].get("ningcun","") == "return_stones":
+		g.box(Vector3(3,0.18,1.15),Vector3(0.65,0.32,0.45),"929686")
 
 func _water() -> void:
 	var shader := Shader.new()
@@ -313,6 +331,7 @@ func _supporting_people() -> void:
 		for i in range(3): person("villager", Vector3(-2.8 + i * 1.6,0,-9.5))
 		if campaign.state["flags"].get("wang_fu", false): people["wang_bridge"] = person("veteran", Vector3(-2,0,-5.5))
 	if stage == "wall":
+		people["command_runner"] = person("young_soldier",Vector3(1.7,0,-8.8))
 		if campaign.gate_supported("east"):
 			for i in range(4): person("farmer",Vector3(-7.5 + (i % 2)*1.2,0,-7.0 - (i / 2)*1.2))
 		if campaign.state["flags"].get("wang_fu", false): person("child",Vector3(1.2,0,-5.8))
@@ -366,7 +385,46 @@ func focus(point_id: String) -> void:
 func release_focus() -> void:
 	focused = false
 	actor.visible = true
+	camera.fov = 52
 	for npc in people.values(): npc.speaking = false
+
+func frame_speaker(speaker: String, point_id: String, line_index: int = -1) -> void:
+	focused = true
+	for npc in people.values():npc.speaking = false
+	actor.speaking = speaker == "汤和"
+	var npc: TangheCharacter = people.get(point_id)
+	if npc == null:return
+	var pos := npc.global_position
+	var hero := player.global_position
+	if stage == "palace" and line_index in [0,1,2,3]:
+		target_camera = Vector3(3.1,1.95,-5.8);target_look = (pos+hero)*0.5+Vector3(0,1.20,0);camera.fov=47
+	elif speaker == "汤和":
+		target_camera = hero+Vector3(1.9,1.65,-2.7)
+		target_look = hero+Vector3(0,1.35,0);camera.fov=43
+	else:
+		npc.speaking = true
+		target_camera = pos+Vector3(1.65,1.70,2.6)
+		target_look = pos+Vector3(0.10,1.35,0);camera.fov=43
+	if stage == "palace" and line_index == 4:
+		npc.gaze_down = 1.0
+		target_camera = Vector3(1.7,1.78,-6.9);target_look = Vector3(0,1.28,-9.7)
+	else:npc.gaze_down = 0
+	npc.look_at(Vector3(hero.x,npc.global_position.y,hero.z))
+	actor.look_at(Vector3(pos.x,actor.global_position.y,pos.z))
+	# Reading and decision retain enough space around the face and hands.
+
+func make_offering(parent: Node3D, edict: bool) -> void:
+	var helper := TangheGeometry.new(parent)
+	if edict:
+		helper.box(Vector3.ZERO,Vector3(0.68,0.025,0.36),"c8ba91")
+		for x in [-0.35,0.35]:
+			var roll := helper.cyl(Vector3(x,0.018,0),0.035,0.035,0.42,"9b7950",10);roll.rotation.x=PI/2
+		for x in [-0.15,-0.05,0.05,0.15]:helper.box(Vector3(x,0.018,0),Vector3(0.008,0.008,0.20),"5c5648")
+		helper.box(Vector3(0.20,0.018,0.1),Vector3(0.065,0.008,0.065),"8b4436")
+	else:
+		helper.box(Vector3(-0.12,0,0),Vector3(0.95,0.025,0.068),"a7b6bd")
+		helper.box(Vector3(0.39,0,0),Vector3(0.035,0.04,0.18),"b59b63")
+		helper.box(Vector3(0.55,0,0),Vector3(0.27,0.045,0.058),"302d29")
 
 func title_view() -> void:
 	focused=true
@@ -447,12 +505,28 @@ func show_choice(id:String)->void:
 		prop.position=Vector3(0,1.1,-7.3)
 		var tween:=prop.create_tween()
 		tween.tween_property(prop,"position",Vector3(0,0.9,-9.4),1.3).set_trans(Tween.TRANS_SINE)
-	elif stage=="village" and id in ["listen","return_stones"]:
-		for i in range(3):
-			var npc:=person("farmer",Vector3(4+i*0.8,0,-3))
-			var tween:=npc.create_tween();tween.tween_property(npc,"position",Vector3(2+i*0.8,0,-6),1.6+i*0.2)
-			npc.moving=true
-			tween.tween_callback(func():npc.moving=false)
+
+func show_work(work: TangheCommunityWork) -> void:
+	if work.carrying() and actor.carried_object == null:
+		actor.combat_enabled = true;actor.combat_pose = "carry"
+		actor.carried_object = Node3D.new();actor.add_child(actor.carried_object)
+		var stone := TangheGeometry.new(actor.carried_object)
+		stone.box(Vector3.ZERO,Vector3(0.65,0.32,0.45),"929686")
+	elif not work.carrying() and actor.carried_object != null:
+		actor.carried_object.queue_free();actor.carried_object=null
+		actor.combat_pose="place_stone";actor.work_target=0
+	if work.choice=="return_stones" and work.step>=1 and work_stone!=null:work_stone.hide()
+	if work.status == "complete" and work.choice == "return_stones":
+		var stone := TangheGeometry.new(dynamic)
+		stone.box(Vector3(3,0.18,1.15),Vector3(0.65,0.32,0.45),"929686")
+
+func work_pose(work: TangheCommunityWork) -> void:
+	if work.choice!="return_stones":return
+	if work.progress>0:
+		actor.combat_enabled=true;actor.combat_pose="place_stone";actor.work_target=work.progress
+	elif work.carrying():
+		actor.combat_enabled=true;actor.combat_pose="carry";actor.work_target=0
+	else:actor.work_target=0
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not input_enabled and (combat_stage == null or combat_stage.paused): return
@@ -474,12 +548,13 @@ func _physics_process(delta: float) -> void:
 	if input_enabled:
 		var axis := Input.get_vector("move_left","move_right","move_forward","move_back")
 		direction = Vector3(axis.x,0,axis.y).rotated(Vector3.UP,yaw)
-	player.velocity.x = direction.x*3.7; player.velocity.z=direction.z*3.7
+	var speed := 2.4 if actor.carried_object != null else 3.7
+	player.velocity.x = direction.x*speed; player.velocity.z=direction.z*speed
 	player.velocity.y = 0.0 if player.is_on_floor() else player.velocity.y-delta*20
 	player.move_and_slide()
-	actor.moving = direction.length()>0.1
+	actor.moving = direction.length()>0.1 or actor.staged_moving
 	if actor.moving:
-		actor.rotation.y = lerp_angle(actor.rotation.y,atan2(-direction.x,-direction.z),delta*10)
+		if direction.length()>0.1:actor.rotation.y = lerp_angle(actor.rotation.y,atan2(-direction.x,-direction.z),delta*10)
 		walking_time += delta
 	if fire != null: fire.scale.y=0.9+sin(elapsed*8)*0.08
 	_update_camera(delta)
@@ -504,8 +579,8 @@ func _update_camera(delta: float) -> void:
 	if focused:
 		look = target_look; desired = target_camera
 	else:
-		look = player.position+Vector3(0,1.25,0)
-		desired = look+Vector3(sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch))*6.2
+		look = player.position+Vector3(0.28,1.18,0)
+		desired = look+Vector3(sin(yaw)*cos(pitch),sin(pitch),cos(yaw)*cos(pitch))*5.1
 		# Clip the orbit before it crosses set walls. Exclude the player's collider.
 		var query:=PhysicsRayQueryParameters3D.create(look,desired)
 		query.exclude=[player.get_rid()]

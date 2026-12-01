@@ -15,6 +15,13 @@ func _process_modification() -> void:
 		var left_fore := Vector3(0.65, -0.72, 0.20)
 		var twist := 0.0
 		match pose:
+			"carry", "offer":
+				right = Vector3(0.82,-0.55,0.22);forearm = Vector3(0.88,0.30,-0.10)
+				left = Vector3(0.82,-0.55,-0.22);left_fore = Vector3(0.88,0.30,0.10)
+				if pose == "offer":forearm.y=lerpf(0.30,-0.12,p);left_fore.y=forearm.y
+			"place_stone":
+				right=Vector3(0.90,-0.72,0.18);left=Vector3(0.90,-0.72,-0.18)
+				forearm=Vector3(0.50,-0.90,-0.05);left_fore=Vector3(0.50,-0.90,0.05)
 			"guard":
 				right = Vector3(0.75, -0.15, 0.55); forearm = Vector3(0.8, 0.55, -0.22)
 				left = Vector3(0.70, -0.28, -0.45); left_fore = Vector3(0.9, 0.48, 0.2)
@@ -45,6 +52,16 @@ func _process_modification() -> void:
 			"down":
 				right = Vector3(0.1, -0.9, 0.4); left = Vector3(0.1, -0.9, -0.4)
 		_bend(skeleton, "spine", Vector3.UP, twist)
+		if actor.work_weight>0:
+			var weight:=actor.work_weight
+			_bend(skeleton,"spine",Vector3.BACK,-0.35*weight)
+			if actor.bone_ids.has("hips"):
+				var hips:int=actor.bone_ids["hips"]
+				skeleton.set_bone_pose_position(hips,skeleton.get_bone_pose_position(hips)+Vector3(0,-0.11*weight,0))
+			for side in ["left","right"]:
+				_aim(skeleton,side+"upleg",side+"leg",Vector3(0.60*weight,-1.0+0.20*weight,0))
+				_aim(skeleton,side+"leg",side+"foot",Vector3(-0.60*weight,-1.0+0.20*weight,0))
+				_aim(skeleton,side+"foot",side+"toebase",Vector3.RIGHT)
 		_aim(skeleton, "rightarm", "rightforearm", right)
 		_aim(skeleton, "rightforearm", "righthand", forearm)
 		_aim(skeleton, "leftarm", "leftforearm", left)
@@ -53,6 +70,7 @@ func _process_modification() -> void:
 	elif actor.gaze_down > 0:
 		_bend(skeleton, "head", Vector3.BACK, -actor.gaze_down * 0.24)
 	actor.sync_weapon()
+	actor.sync_carried_object()
 
 func _bend(skeleton: Skeleton3D, key: String, axis: Vector3, angle: float) -> void:
 	if not actor.bone_ids.has(key): return

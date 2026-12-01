@@ -13,6 +13,10 @@
 # Local testing artifacts
 *.log
 __pycache__/
+.voice-cache/
+*.pending.mp3
+*.pending.ogg
+docs/videos/*.import
 
 # OS files
 .DS_Store

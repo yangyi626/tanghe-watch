@@ -85,8 +85,9 @@ func sync(delta: float) -> void:
 	if caption_time <= 0: last_caption = ""
 	world.player.position = global_position + Vector3(battle.player_position.x,0.03,battle.player_position.y)
 	world.player.velocity = Vector3.ZERO
-	world.actor.rotation.y = atan2(-battle.facing.x,-battle.facing.y)
-	world.actor.moving = Input.get_vector("move_left","move_right","move_forward","move_back").length() > 0.1 and battle.status == "active"
+	if battle.status!="victory":world.actor.rotation.y = atan2(-battle.facing.x,-battle.facing.y)
+	else:world.actor.rotation.y=lerp_angle(world.actor.rotation.y,PI,minf(1,delta*2.0))
+	world.actor.moving = (Input.get_vector("move_left","move_right","move_forward","move_back").length() > 0.1 or battle.action=="evade") and battle.status == "active"
 	world.actor.combat_pose = battle.action
 	world.actor.pose_progress = 0
 	if battle.action == "attack":
@@ -127,16 +128,18 @@ func sync(delta: float) -> void:
 			npc.position.y = 0.08
 		_update_trail(npc,id,delta)
 	_update_trail(world.actor,-1,delta)
-	for i in range(planks.size()): planks[i].visible = battle.barrier_health > (5-i)*16
+	for i in range(planks.size()): planks[i].visible = battle.barrier_health > (6-i)*16
 	for i in range(crates.size()): crates[i].visible = battle.obstacles[i]["health"] > 0
 	if helper != null:
 		helper.position = Vector3(battle.helper_position.x,0,battle.helper_position.y)
 		helper.moving = battle.helper_action != "waiting"
 		helper_plank.visible = battle.helper_action == "carrying"
-		helper.rotation.y = -PI/2 if battle.helper_action == "carrying" else PI/2
+		helper.rotation.y = PI/2 if battle.helper_action == "carrying" else -PI/2
+		helper.offer_weight = 0.65 if battle.helper_action == "carrying" else 0
 	if battle.wounded and not rescue_pose_set:
 		rescue_pose_set = true;defender.sit_down();defender.rotation.z = -0.25
 	if battle.rescued:
+		if defender.seated:defender.stand_up()
 		retreat_time += delta
 		defender.position = Vector3(-2.5,0,2.0+minf(3.3,retreat_time*0.60))
 		defender.rotation.y = PI;defender.rotation.z = -0.10
@@ -148,6 +151,10 @@ func sync(delta: float) -> void:
 		dawn_time += delta
 		world.sun.light_color = world.sun.light_color.lerp(Color("e9c9a3"),minf(1,delta*0.3))
 		world.sun.light_energy = move_toward(world.sun.light_energy,1.05,delta*0.06)
+		world.sky_colors.sky_top_color=world.sky_colors.sky_top_color.lerp(Color("506a81"),minf(1,delta*0.18))
+		world.sky_colors.sky_horizon_color=world.sky_colors.sky_horizon_color.lerp(Color("bea78f"),minf(1,delta*0.18))
+		world.environment.fog_light_color=world.environment.fog_light_color.lerp(Color("778992"),minf(1,delta*0.18))
+		world.environment.fog_density=move_toward(world.environment.fog_density,0.006,delta*0.0004)
 	else:
 		var player := world.player.position
 		var nearest := battle.nearest_enemy(6)
@@ -196,7 +203,7 @@ func respond(event: Dictionary) -> void:
 	if kind in ["hit","block","parry","hurt","support_hit","barrier_hit","wood_hit"]:
 		var wood := kind in ["barrier_hit","wood_hit"]
 		if wood: point.y = 0.55
-		effects.emit_impact(point,Vector3.UP,0.85 if event.get("heavy",false) or kind == "parry" else 0.35,wood)
+		effects.emit_impact(point,Vector3.UP,0.85 if event.get("heavy",false) or kind == "parry" else 0.35,wood,"wood" if wood else "steel" if kind in ["block","parry"] else "body")
 		world.shake = 0 if world.reduced_motion else 0.07 if kind in ["hurt","parry"] else 0.035
 	match kind:
 		"begin":
@@ -212,8 +219,12 @@ func respond(event: Dictionary) -> void:
 
 func dawn() -> void:
 	dawn_time = 0
+	if battle.recovered:
+		world.sun.light_color=Color("e9c9a3");world.sun.light_energy=1.05
+		world.sky_colors.sky_top_color=Color("506a81");world.sky_colors.sky_horizon_color=Color("bea78f")
+		world.environment.fog_light_color=Color("778992");world.environment.fog_density=0.006
 	world.actor.moving = false;world.actor.combat_pose = "idle"
-	world.target_camera = global_position+Vector3(5.2,3.0,5.6)
+	world.target_camera = global_position+Vector3(2.3,2.55,5.8)
 	world.target_look = global_position+Vector3(0,0.9,0.1)
 
 func set_paused(value: bool) -> void:
