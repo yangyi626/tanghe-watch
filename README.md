@@ -59,6 +59,8 @@ godot --path .
 
 ## 开发与检查
 
+`feat/small-magic-combat` 分支新增 [Small Magic 源码与战斗实验](docs/SMALL-MAGIC.md)：完整原版沙盒、来源指纹与许可，以及 `godot --path . scenes/combat_lab.tscn` 可打开的原生反馈练习场。
+
 ```sh
 python3 tools/verify_content.py
 godot --headless --editor --path . --import

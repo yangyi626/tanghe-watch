@@ -2,6 +2,8 @@
 
 游戏离线运行。以下资产已随源码接入，不需要玩家登录 Tripo 或提供 API Key。
 
+独立战斗分支引入了 [Small Magic v2.2.1 原始参考](SMALL-MAGIC.md)：Patch 的 MIT 代码及全部原声明保留在 `third_party/small-magic/`。该目录中的 CC BY 4.0 音乐与 CC0 脚步音各自保留原许可和署名；原参考通过独立浏览器入口运行，不是正式五幕的新增素材依赖。Godot 战斗反馈实验注明所参考模块和版权；[MIT 声明副本](licenses/Small-Magic-MIT.txt) 同时随导出包分发。
+
 | 资产 | 来源 / 版本 | 使用位置 |
 | --- | --- | --- |
 | 汤和原始模型 `assets/models/tanghe.glb` | Tripo Studio HD `v3.1-20260211`，任务 `01a23146-3f7e-7dc7-8168-5843eec2d669` | 原始角色参考；游戏使用下列带骨骼版本 |

@@ -30,4 +30,7 @@ createServer((req,res)=>{
   if(!existsSync(file)||!statSync(file).isFile()){res.writeHead(404).end('Not found');return;}
   res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});
   createReadStream(file).pipe(res);
+}).on('error',(error)=>{
+  console.error(`Cannot start reference on port ${port}: ${error.message}. Choose another port: node tools/combat_reference.mjs serve 5551`);
+  process.exitCode=1;
 }).listen(port,'127.0.0.1',()=>console.log(`Combat reference: http://127.0.0.1:${port}/`));
