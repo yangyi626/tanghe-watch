@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate authored data, frozen source documents and prepared model format."""
 from pathlib import Path
-import hashlib,json,struct
+import hashlib,json,struct,math
 ROOT=Path(__file__).resolve().parents[1]
 checks=0
 def check(condition,message):
@@ -43,6 +43,7 @@ for name in ['palace.ogg','road.ogg','village.ogg','watch.ogg','sea_wind.ogg','r
 voices=json.loads((ROOT/'assets/audio/voices/manifest.json').read_text())
 check(voices['schema']==1 and not voices['missingClips'] and len(voices['clips'])==voices['plannedClips'],'voice batch incomplete')
 for key,clip in voices['clips'].items():
+    check(isinstance(clip.get('startTime'),(int,float)) and math.isfinite(clip['startTime']) and clip['startTime']>=0,'invalid voice container offset')
     check(key==hashlib.sha256((clip['speaker']+'\n'+clip['text']).encode()).hexdigest()[:24],'voice identity mismatch')
     check(clip['file'].startswith('res://assets/audio/voices/'),'voice path outside shipped directory')
     p=(ROOT/clip['file'].removeprefix('res://')).resolve()

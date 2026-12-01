@@ -1,6 +1,7 @@
 class_name TangheStoryDirector
 extends Node
 signal silence_changed(enabled: bool)
+signal caption_changed(speaker: String, text: String)
 ## Dialogue, deliberate silence and hand contact share one cancellable scene clock.
 var world: TangheWorld
 var voice: TangheVoice
@@ -20,6 +21,8 @@ var npc_start := Vector3.ZERO
 var npc: TangheCharacter
 var detached := false
 var sequence_events: Array[Dictionary] = []
+var caption_speaker := ""
+var caption_text := ""
 
 func configure(owner_world: TangheWorld, speaker_voice: TangheVoice, story: TangheCampaign) -> void:
 	world = owner_world;voice = speaker_voice;campaign = story
@@ -58,9 +61,16 @@ func probe(question: String, answer: String, speaker: String) -> void:
 	cancel()
 	busy = true;mode = "probe_question";clock = 0
 	reply_text = answer;reply_speaker = speaker;reply_point = point_for(speaker)
+	_caption("汤和",question)
 	voice.say("汤和",question)
 	world.frame_speaker("汤和",reply_point)
-	sequence_events.append({"type":"probe_question","act":campaign.state["act_index"],"line":campaign.state["line"]})
+	sequence_events.append({"type":"probe_question","act":campaign.state["act_index"],"line":campaign.state["line"],"frame":Engine.get_process_frames()})
+
+func _caption(speaker: String, text: String) -> void:
+	caption_speaker=speaker;caption_text=text;caption_changed.emit(speaker,text)
+
+func performed_caption() -> Dictionary:
+	return {"speaker":caption_speaker,"text":caption_text} if busy and mode.begins_with("probe_") else {}
 
 func choice(id: String) -> void:
 	cancel()
@@ -99,17 +109,19 @@ func _process(delta: float) -> void:
 		"probe_question":
 			if not voice.is_playing():
 				mode = "probe_silence";clock = 0
+				_caption(reply_speaker,"")
 				silence_changed.emit(true)
 				world.frame_speaker(reply_speaker,reply_point)
 				if world.people.has(reply_point):world.people[reply_point].gaze_down = 1.0 if world.stage=="palace" and int(campaign.state["line"])==4 else 0.3
-				sequence_events.append({"type":"silence_started","act":campaign.state["act_index"],"line":campaign.state["line"]})
+				sequence_events.append({"type":"silence_started","act":campaign.state["act_index"],"line":campaign.state["line"],"frame":Engine.get_process_frames()})
 		"probe_silence":
 			if clock >= (2.0 if world.stage == "palace" and int(campaign.state["line"])==4 else 0.9):
 				mode = "probe_answer";clock = 0
 				silence_changed.emit(false)
 				if world.people.has(reply_point):world.people[reply_point].gaze_down = 0
+				_caption(reply_speaker,reply_text)
 				voice.say(reply_speaker,reply_text)
-				sequence_events.append({"type":"silence_ended","act":campaign.state["act_index"],"line":campaign.state["line"]})
+				sequence_events.append({"type":"silence_ended","act":campaign.state["act_index"],"line":campaign.state["line"],"frame":Engine.get_process_frames()})
 		"probe_answer":
 			if not voice.is_playing():busy = false;mode = "idle"
 		"choice":
@@ -151,12 +163,14 @@ func finish_choice() -> void:
 	busy = false;mode = "idle";offer = null
 
 func skip() -> void:
+	var had_probe := mode.begins_with("probe_")
 	silence_changed.emit(false)
 	if mode=="work_return":world.actor.clear_combat_pose()
 	if mode == "choice":finish_choice()
 	else:
 		voice.stop();busy = false;mode = "idle"
 		if world.people.has(reply_point):world.people[reply_point].gaze_down = 0
+		if had_probe:_caption(reply_speaker,reply_text)
 
 func cancel() -> void:
 	if busy:skip()

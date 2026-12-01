@@ -107,6 +107,29 @@ def atomic_json(path: Path, data: dict):
     temporary.replace(path)
 
 
+def timing(path: Path) -> dict:
+    result = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration,start_time", "-of", "json", str(path)],
+        text=True, capture_output=True, check=True,
+    )
+    container = json.loads(result.stdout)["format"]
+    # Godot's Vorbis length is the final timestamp; retain the container offset.
+    return {"duration": float(container["duration"]), "startTime": float(container.get("start_time", 0))}
+
+
+def refresh_timing(output: Path):
+    path = output / "manifest.json"
+    manifest = json.loads(path.read_text())
+    for clip in manifest["clips"].values():
+        audio = ROOT / clip["file"].removeprefix("res://")
+        if hashlib.sha256(audio.read_bytes()).hexdigest() != clip["sha256"]:
+            raise SystemExit("Changed voice asset requires review: " + clip["id"])
+        clip.update(timing(audio))
+    manifest["timingRefreshedAt"] = datetime.now(timezone.utc).isoformat()
+    atomic_json(path, manifest)
+    print("Refreshed container timing for", len(manifest["clips"]), "existing clips; no synthesis requests.")
+
+
 async def main(args):
     import edge_tts
 
@@ -140,7 +163,7 @@ async def main(args):
             try:
                 old = previous_manifest.get("clips", {}).get(key, {})
                 if target.exists() and all(old.get(field) == value for field, value in [("voice", voice), ("rate", rate), ("pitch", pitch), ("spokenText", line["spokenText"])]) and hashlib.sha256(target.read_bytes()).hexdigest() == old.get("sha256"):
-                    manifest["clips"][key] = old
+                    manifest["clips"][key] = {**old, **timing(target)}
                     job["status"] = "complete"; job["reusedOutput"] = True; job["audioSha256"] = old["sha256"]; record()
                     print("CACHED VOICE", len(manifest["clips"]), "/", len(lines), key, flush=True)
                     return
@@ -162,7 +185,7 @@ async def main(args):
                 if conversion.returncode or probe(temporary) < 0.2:
                     raise RuntimeError("Voice conversion failed: " + stderr.decode()[:300])
                 temporary.replace(target)
-                entry = {**line, "voice": voice, "rate": rate, "pitch": pitch, "file": "res://" + str(target.relative_to(ROOT)), "duration": probe(target), "bytes": target.stat().st_size, "sha256": hashlib.sha256(target.read_bytes()).hexdigest()}
+                entry = {**line, "voice": voice, "rate": rate, "pitch": pitch, "file": "res://" + str(target.relative_to(ROOT)), **timing(target), "bytes": target.stat().st_size, "sha256": hashlib.sha256(target.read_bytes()).hexdigest()}
                 manifest["clips"][key] = entry
                 job["status"] = "complete"; job["audioSha256"] = entry["sha256"]; record()
                 print("VOICE", len(manifest["clips"]), "/", len(lines), line["speaker"], key, flush=True)
@@ -188,7 +211,11 @@ if __name__ == "__main__":
     parser.add_argument("--ledger", type=Path)
     parser.add_argument("--speakers", default="")
     parser.add_argument("--concurrency", type=int, default=2)
+    parser.add_argument("--refresh-timing", action="store_true", help="Refresh existing container metadata without any synthesis request")
     arguments = parser.parse_args()
     if not 1 <= arguments.concurrency <= 4:
         parser.error("concurrency must be 1..4")
-    asyncio.run(main(arguments))
+    if arguments.refresh_timing:
+        refresh_timing(arguments.output)
+    else:
+        asyncio.run(main(arguments))

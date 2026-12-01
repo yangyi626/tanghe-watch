@@ -36,6 +36,7 @@ func _ready() -> void:
 	story_director=TangheStoryDirector.new();add_child(story_director);story_director.configure(world,voice,campaign)
 	voice.began.connect(_voice_began);voice.ended.connect(_voice_ended)
 	story_director.silence_changed.connect(func(value):sound.dramatic_silence=value;sound.apply_volume())
+	story_director.caption_changed.connect(func(speaker,text):ui.text(speaker,text);ui.reveal())
 	tree_exiting.connect(sound.shutdown)
 	world.approached.connect(_on_approached)
 	world.nearest_changed.connect(func(text):
@@ -161,6 +162,8 @@ func _render(play_voice: bool = true) -> void:
 				sound.music.stop()
 		"ending":_show_ending()
 		_:world.release_focus()
+	var performed_caption:=story_director.performed_caption()
+	if not performed_caption.is_empty():ui.text(performed_caption["speaker"],performed_caption["text"]);ui.reveal()
 	if play_voice and campaign.state["phase"] != "work":story_director.line()
 
 func _primary() -> void:
