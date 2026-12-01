@@ -10,6 +10,8 @@
 
 [视觉返工记录与实际对比](docs/VISUAL-REWORK.md)：旧版功能流程已经接通，但视觉完成度没有达到要求。本轮重做场景材质、宫门建筑、照明、角色呈现、镜头与对话界面，并补充同一风格的配角模型。尚在持续制作，测试通过不表示美术和体验已经验收。
 
+[下载本轮返工预览](https://github.com/yangyi626/tanghe-watch/releases/tag/preview-20261201-visual-rework)：Windows/Web 包与更新后的七模型资产包，固定游戏源码 `23a1bd4`。软件渲染速度仍低，目标硬件与整体体验尚待验收。
+
 旧版 [v1.0.0-rc.1](https://github.com/yangyi626/tanghe-watch/releases/tag/v1.0.0-rc.1) 的 Windows/Web 包、模型包和录像保留用于版本对照；该包不包含本轮视觉返工。旧版运行方法和验证范围见 [交付记录](docs/RELEASE.md)。
 
 ![宫门对话的实际返工对比](docs/screenshots/rework/palace-comparison.jpg)
