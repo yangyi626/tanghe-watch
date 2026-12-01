@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "sourceCommit": "e4a52e4b49006c60a23ea451af3c5993aaf98d83",
+  "sourceRef": "e4a52e4",
+  "sourceUrl": "https://github.com/yangyi626/tanghe-watch/commit/e4a52e4",
+  "engine": "4.5.1.stable.official.f62fdbde1",
+  "recording": {
+    "method": "Godot native Movie Maker with normal keyboard/mouse input, fixed 24 output frames per second, actual game audio.",
+    "device": "Mesa llvmpipe software renderer",
+    "renderSeconds": 518,
+    "frames": 1665,
+    "durationSeconds": 69.375,
+    "realtimeSpeedPercent": 13,
+    "video": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1152,
+          "height": 720,
+          "r_frame_rate": "24/1"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0"
+        }
+      ],
+      "format": {
+        "duration": "69.375000",
+        "size": "12180608"
+      }
+    },
+    "sha256": "2a39e4fe0a97e12acbbec444a10e81ea2f3a8bfab62febf69218319f5fadb3a1",
+    "bytes": 12180608,
+    "audioLevelsDb": {
+      "mean_volume": "-29.9",
+      "max_volume": "-9.1"
+    }
+  },
+  "inputEvidence": {
+    "passed": true,
+    "route": "loss",
+    "ending": "alone",
+    "proofs": [
+      "no-input-failure",
+      "rescues",
+      "parries",
+      "earned-victory"
+    ],
+    "choices": {
+      "memories": "alone",
+      "ningcun": "promise_later",
+      "palace": "wait",
+      "road": "ignore",
+      "watch": "east"
+    },
+    "combat": {
+      "ally_health": 90.0,
+      "assisted": false,
+      "barrier_damage": 0.0,
+      "barrier_health": 100.0,
+      "blocks": 0,
+      "damage_taken": 0.0,
+      "defeated": 5,
+      "elapsed": 17.7333333333336,
+      "evades": 0,
+      "gate": "east",
+      "health": 100.0,
+      "hits": 14,
+      "parries": 1,
+      "rescued": true,
+      "rescues": 1,
+      "support_actions": 0,
+      "supported": false,
+      "version": 1
+    }
+  },
+  "scope": "First mainline combat increment. Fast reading and normal decisions lead from a new save through failure/retry to the ending. Character precision, cinematic performance and the visible flag occlusion are retained as the baseline for the next increment. Target GPU performance remains unverified.",
+  "sourceFileHashes": {
+    "README.md": "6f0e43ece8d751e1d522f53333306de1f11442cee67b89b5afc875efb4c8ad07",
+    "data/story.json": "5f7ad7fe6ba8311a1cf5f632699bfb3f551298184b346e0aa7a3ba41be5c123c",
+    "docs/ASSETS.md": "4b2ace557918e4fc9af1f0445ba49623f30e28e39c72484aa5f14ca33200c0f1",
+    "docs/MAINLINE-COMBAT.md": "8b8b66f29152deef0c089e85b88a4f3e36bbf9ad8ff5a72a861fbbb08c45da05",
+    "docs/licenses/Small-Magic-MIT.txt": "766db5265472c2b543561b16ef986a69b2a8f4eae576c45c78250c8d123eb5df",
+    "scripts/core/campaign.gd": "6182cd71f0a696b38c14e15e07e01350a96ee0ad0b6ab07116d9169fc2439c11",
+    "scripts/core/guard_encounter.gd": "1852b729b6c9ad0a1ac6519f96951bb99c08d5162d15ef58bb903072e30b6552",
+    "scripts/core/guard_encounter.gd.uid": "115cae06b142aa0de72ef4a4dc83de9d3bec443e9211c26544fdc503c6fb28fc",
+    "scripts/main.gd": "45454859f660a33f89f7e3a7b430946b95ab29be0917a0ab7bb284323b60e334",
+    "scripts/presentation/impact_effects.gd": "b5170d31e30f9c50aca6c43b18b650a7de2fb39959ff0b297d6b6b494101bf46",
+    "scripts/presentation/impact_effects.gd.uid": "fe979c2b94e7ccefe2b24375c7904539fd24c88e7e43312d0010f1f643f31e27",
+    "scripts/ui/game_interface.gd": "08ce0a045115d838adf5255d07ec7b75f17b4c0e03ddb3e31268a1eb38aa696c",
+    "scripts/world/character.gd": "511fdf22eaf0c6bc3013336a1a4eca1438148801d9d309beb1c3ebf9ea0274a5",
+    "scripts/world/gate_stage.gd": "c54053aa9832a2d9a1f9f85930691304bd80e0c82fc2d9d1346869689c21cb3c",
+    "scripts/world/gate_stage.gd.uid": "354bb9016ff6b9bd8f5d4f80c1c7bdd187a3d6c3442eabbe2fabf5930530a978",
+    "scripts/world/pose_driver.gd": "1290dbb055a1be7986d0d4f85745c1720cb7225bb693dc69e685afffc5219941",
+    "scripts/world/pose_driver.gd.uid": "54b48abc1db836f5757d714524af333ac85abb1eff7b6432f32b740325b07330",
+    "scripts/world/tanghe_world.gd": "495b2ac09fd6441ae73353a26990e5b0b71d0917f3e9ad6850326f426979e223",
+    "tests/combat.gd": "25743efc0fe7b6e0808e5d2ec7ed0b26f0299bca48fd9fc2230b6c45c936080b",
+    "tests/combat.gd.uid": "f8d876368ff2d74baf99152f742d9ed23e4a21b1d9157febc64b028ccdb49258",
+    "tests/combat_driver.gd": "96e30bafc46d9143f11474a690a6ab333cd9e1838a5a2ada61d7bb54476cca13",
+    "tests/combat_driver.gd.uid": "3c30780d236eec5b39c590c4cfd506c2b7b62bee43c31aa35a02c8dfdb4d7cde",
+    "tests/playthrough.gd": "304d6831d308b1ffea60c1b487ecd79e52b82ea6b20a48631a4f6769d1d3b605",
+    "tests/run.gd": "c75362d5cb1e75460214e2ee75684faee08be9f79c172af2ae9abea9fc3b443a"
+  }
+}
