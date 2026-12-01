@@ -36,6 +36,7 @@ func run()->void:
 	game.story_director._process(0.05)
 	check("probe enters deliberate silence",game.story_director.mode=="probe_silence" and game.sound.dramatic_silence)
 	check("silence does not reveal the answer early",game.ui.speech.text.is_empty())
+	check("silence stops the talking posture",not game.world.actor.speaking and not game.world.people["emperor"].speaking)
 	game.story_director._process(1.99)
 	check("answer waits through two seconds",game.story_director.mode=="probe_silence")
 	game.story_director._process(0.02)

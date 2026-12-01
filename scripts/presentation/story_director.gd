@@ -112,6 +112,8 @@ func _process(delta: float) -> void:
 				_caption(reply_speaker,"")
 				silence_changed.emit(true)
 				world.frame_speaker(reply_speaker,reply_point)
+				world.actor.speaking=false
+				if world.people.has(reply_point):world.people[reply_point].speaking=false
 				if world.people.has(reply_point):world.people[reply_point].gaze_down = 1.0 if world.stage=="palace" and int(campaign.state["line"])==4 else 0.3
 				sequence_events.append({"type":"silence_started","act":campaign.state["act_index"],"line":campaign.state["line"],"frame":Engine.get_process_frames()})
 		"probe_silence":

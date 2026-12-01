@@ -219,7 +219,9 @@ func run()->void:
 	await screenshot("title")
 	await press(KEY_ENTER);await finish_reading()
 	if segment=="palace":
-		await choose(3 if "edict" in game.campaign.state["clues"] else 1)
+		var requested_choice:=int(OS.get_environment("TANGHE_PALACE_CHOICE"))
+		await choose(requested_choice if requested_choice in [1,2,3] else 3 if "edict" in game.campaign.state["clues"] else 1)
+		if game.campaign.state["phase"]!="result":failures.append("Palace input did not settle an available choice")
 		await record()
 		var guard:=0
 		while game.campaign.state["phase"]=="result" and int(game.campaign.state["result_beat"])<game.campaign.result_lines().size() and guard<20:
