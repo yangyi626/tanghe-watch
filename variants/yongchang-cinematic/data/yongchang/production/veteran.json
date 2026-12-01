@@ -1,0 +1,14 @@
+{
+  "name": "act01-veteran-portrait",
+  "kind": "image",
+  "purpose": "Character portrait for first-act narrative presentation and consistent art direction.",
+  "output": "assets/yongchang/visuals/veteran.png",
+  "payload": {
+    "model": "MiniMax-H3-Image",
+    "prompt": "Cinematic live action early Ming dynasty historical drama, realistic Chinese man aged around sixty, natural anatomy, quiet restrained dignity, dark red timber hall and cool rainy lattice window behind, warm lantern sidelight, tactile cloth and weathered skin, 85mm lens, muted charcoal and amber color grade, same period and lighting as a serious Ming palace film. No text or watermark, no Qing clothing, no fantasy armor, not illustration or game mannequin. A humble veteran of thirty years of war, aged sixty-five, deeply weathered and thin, greying stubble, patched dark grey padded linen coat and simple cloth headwrap, shoulders damp from rain, sitting under a palace eave next to a worn cloth pack, three-quarter medium portrait, gentle patient gaze, no armor, not smiling.",
+    "size": "1024x1536",
+    "n": 1,
+    "output_format": "png",
+    "response_format": "url"
+  }
+}

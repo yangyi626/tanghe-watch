@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/yongchang/models/characters/YC-C04-veteran.glb" id="1"]
+
+[sub_resource type="CapsuleShape3D" id="Body"]
+radius = 0.28
+height = 1.65
+
+[node name="Veteran" type="StaticBody3D"]
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.825, 0)
+shape = SubResource("Body")
+
+[node name="Model" parent="." instance=ExtResource("1")]

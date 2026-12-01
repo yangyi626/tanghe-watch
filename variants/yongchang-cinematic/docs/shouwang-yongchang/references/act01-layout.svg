@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1030" viewBox="0 0 1100 1030">
+  <rect width="1100" height="1030" fill="#f2efe7"/>
+  <style>
+    text { font-family: 'Noto Sans CJK SC','Microsoft YaHei',sans-serif; fill:#293b3c; }
+    .title { font-size:26px; font-weight:700; }
+    .small { font-size:14px; }
+    .label { font-size:17px; font-weight:600; }
+    .note { font-size:15px; }
+    .line { stroke:#6b8582; stroke-width:1.5; fill:none; }
+    .point { fill:#a84332; stroke:#fff; stroke-width:2; }
+  </style>
+  <text x="35" y="45" class="title">《守望·永昌》第一幕：当前空间与交互锚点</text>
+  <text x="35" y="76" class="note">依据 palace.gd 的近似平面；用于替换模型及核对站位，不是历史测绘或最终建筑设计。</text>
+  <rect x="262.5" y="130" width="525" height="775" fill="#d9ded7" stroke="#536b68" stroke-width="6"/>
+  <rect x="300" y="133" width="450" height="197" fill="#c6b79e" stroke="#80705c" stroke-width="2"/>
+  <text x="345" y="155" class="label">会见厅（御案 / 屏风 / 两椅）</text>
+  <rect x="280" y="330" width="145" height="520" fill="#d7c8b0" opacity="0.8"/>
+  <rect x="625" y="330" width="145" height="520" fill="#d7c8b0" opacity="0.8"/>
+  <text x="325" y="392" class="label">西侧廊</text>
+  <text x="651" y="392" class="label">东侧廊</text>
+  <text x="473" y="570" class="label">雨中庭院</text>
+  <text x="457" y="596" class="small">可走动 / 观察 / 返回</text>
+  <g fill="#7d5540">
+    <circle cx="395" cy="305" r="7"/><circle cx="655" cy="305" r="7"/>
+    <circle cx="395" cy="405" r="7"/><circle cx="655" cy="405" r="7"/>
+    <circle cx="395" cy="505" r="7"/><circle cx="655" cy="505" r="7"/>
+    <circle cx="395" cy="605" r="7"/><circle cx="655" cy="605" r="7"/>
+    <circle cx="395" cy="705" r="7"/><circle cx="655" cy="705" r="7"/>
+    <circle cx="395" cy="805" r="7"/><circle cx="655" cy="805" r="7"/>
+  </g>
+  <rect x="464" y="250" width="122" height="30" rx="2" fill="#6c5140"/>
+  <rect x="677" y="470" width="30" height="20" rx="2" fill="#6c5140"/>
+  <rect x="465" y="874" width="120" height="31" fill="#a17b55" stroke="#6a5140" stroke-width="2"/>
+  <text x="475" y="895" class="small" fill="#fff">宫门 / 离宫</text>
+  <circle cx="525" cy="165" r="7" class="point"/>
+  <path d="M 532,165 H 815" class="line"/>
+  <text x="825" y="161" class="label">emperor 皇帝</text>
+  <text x="825" y="183" class="small">(0, 1.65, -14.6)</text>
+  <circle cx="602.5" cy="200" r="7" class="point"/>
+  <path d="M 610,200 L 804,224 H 815" class="line"/>
+  <text x="825" y="225" class="label">chairs 两椅</text>
+  <text x="825" y="247" class="small">(3.1, 1.1, -13.2)</text>
+  <circle cx="496.25" cy="257.5" r="7" class="point"/>
+  <path d="M 489,258 H 245 L 220,254" class="line"/>
+  <text x="30" y="249" class="label">tally 兵符</text>
+  <text x="30" y="273" class="small">(-1.15, 1.05, -10.9)</text>
+  <circle cx="690" cy="480" r="7" class="point"/>
+  <path d="M 697,480 H 815" class="line"/>
+  <text x="825" y="476" class="label">chess 棋子 / 木匣</text>
+  <text x="825" y="500" class="small">(6.6, 1.0, -2.0)</text>
+  <circle cx="357.5" cy="680" r="7" class="point"/>
+  <path d="M 350,680 H 222" class="line"/>
+  <text x="30" y="674" class="label">veteran 老兵</text>
+  <text x="30" y="698" class="small">(-6.7, 1.3, 6.0)</text>
+  <circle cx="525" cy="850" r="7" class="point"/>
+  <path d="M 518,850 H 222" class="line"/>
+  <text x="30" y="844" class="label">exit 离宫触发</text>
+  <text x="30" y="868" class="small">(0, 1.4, 12.8)</text>
+  <path d="M 830,704 V 650 M 824,660 L 830,650 L 836,660 M 830,704 H 886 M 876,698 L 886,704 L 876,710" class="line"/>
+  <text x="842" y="655" class="small">-Z（向会见厅）</text>
+  <text x="860" y="731" class="small">+X</text>
+  <text x="825" y="770" class="small">水平：约 21m</text>
+  <text x="825" y="795" class="small">纵向：约 31m</text>
+  <text x="35" y="951" class="note">红点表示交互锚点 (x, y, z)，含高度；不是人物脚底或模型统一原点。</text>
+  <text x="35" y="978" class="note">棕点是廊柱示意。换景允许调整布局，但须同步镜头、交互范围、碰撞与存档恢复。</text>
+  <text x="35" y="1005" class="note">第一人称：眼高约 1.67m，FOV 68°；关键道具需在约 0.25–0.6m 的特写距离检查。</text>
+</svg>

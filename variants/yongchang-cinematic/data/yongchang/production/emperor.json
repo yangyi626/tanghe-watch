@@ -1,0 +1,14 @@
+{
+  "name": "act01-emperor-portrait",
+  "kind": "image",
+  "purpose": "Narrative dialogue portrait of a fictionalized Zhu Yuanzhang; emotion and costume reference.",
+  "output": "assets/yongchang/visuals/emperor.png",
+  "payload": {
+    "model": "MiniMax-H3-Image",
+    "prompt": "A cinematic live action historical drama portrait, fictionalized Zhu Yuanzhang around age sixty, a Chinese emperor of the early Ming dynasty, seated in a modest dark wooden Ming armchair behind an understated desk, medium close portrait framing, slightly turned three quarters looking toward camera left. Broad weathered face, subtle age lines, sharp tired observant eyes, short greying moustache and neat beard, restrained expression holding unspoken concern and suspicion. Early Ming black winged gauze cap and deep ochre round-collar silk robe with subtle woven dragon motifs, no crown, no Qing queue, no armor. Old vermilion timber columns out of focus behind him, warm sidelight from a paper lantern with cool blue rainy window light opposite, dark timber lattice background, rich natural skin, tactile silk, serious period cinema color grade, Rembrandt lighting, 85mm lens, fine grain, quiet and dignified, realistic human anatomy, hands below frame, head with space above. No text, no captions, no watermark, not illustration, not cartoon, not a video game mannequin.",
+    "size": "1024x1536",
+    "n": 1,
+    "output_format": "png",
+    "response_format": "url"
+  }
+}

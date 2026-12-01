@@ -1,0 +1,13 @@
+{
+  "name": "act01-tang-portrait",
+  "kind": "image",
+  "purpose": "Character portrait for first-act narrative presentation and consistent art direction.",
+  "output": "assets/yongchang/visuals/tang.png",
+  "reference": "mm-ce0203599d91408e9dd37f5385ad0d96",
+  "created_at": "2026-11-30T19:34:56.865904+00:00",
+  "status": "succeeded",
+  "model": "MiniMax-H3-Image",
+  "cost_risk": "Authorized image/voice generation",
+  "sha256": "0487c1672b61ce9d1d7fe13482a21098b2ab4336cf94dbdff5bf5dd303744daf",
+  "bytes": 2479808
+}

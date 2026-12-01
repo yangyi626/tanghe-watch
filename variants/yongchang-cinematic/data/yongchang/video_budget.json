@@ -1,0 +1,9 @@
+{
+  "product": "shouwang-yongchang",
+  "authorization_date": "2026-12-01",
+  "maximum_submissions": 8,
+  "duration_seconds": 15,
+  "resolution": "768P",
+  "policy": "Reserve before POST. An uncertain submission consumes a slot. Never retry a create request automatically.",
+  "note": "Actual reservations are persisted in ignored .local/ai-jobs/minimax-video-budget.json, with events in the registered project ledger. This file is the authorization baseline, not a counter."
+}

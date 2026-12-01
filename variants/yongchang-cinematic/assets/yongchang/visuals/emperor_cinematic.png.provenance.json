@@ -1,0 +1,13 @@
+{
+  "name": "act01-emperor-cinematic-v1",
+  "kind": "image_edit",
+  "purpose": "First-act emperor full-frame dialogue shot; preserve commissioned character identity and replace the cutout close-up.",
+  "output": "assets/yongchang/visuals/emperor_cinematic.png",
+  "reference": "mm-31589e8d8d634a459e7d8f6e4b63cfb3",
+  "created_at": "2026-11-30T22:18:49.009501+00:00",
+  "status": "succeeded",
+  "model": "MiniMax-H3-Image",
+  "cost_risk": "Authorized image/voice generation",
+  "sha256": "313288cb334a42ba500114ca2c3028105da30196366de2b4983c3f711911a1a7",
+  "bytes": 7336773
+}

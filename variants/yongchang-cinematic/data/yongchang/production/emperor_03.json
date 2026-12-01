@@ -1,0 +1,24 @@
+{
+  "name": "act01-voice-emperor_03",
+  "kind": "voice",
+  "purpose": "First-act spoken dialogue, emperor",
+  "output": "assets/yongchang/voice/emperor_03.mp3",
+  "payload": {
+    "model": "speech-2.8-hd",
+    "text": "汤和，你到底还有什么放不下？",
+    "stream": false,
+    "language_boost": "Chinese",
+    "voice_setting": {
+      "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+      "speed": 0.88,
+      "vol": 1,
+      "pitch": -2
+    },
+    "audio_setting": {
+      "sample_rate": 32000,
+      "bitrate": 128000,
+      "format": "mp3",
+      "channel": 1
+    }
+  }
+}

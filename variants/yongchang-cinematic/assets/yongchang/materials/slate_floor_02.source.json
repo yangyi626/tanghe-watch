@@ -1,0 +1,8 @@
+{
+  "source": "https://polyhaven.com/a/slate_floor_02",
+  "license": "CC0",
+  "maps": {
+    "Diffuse": "slate_floor_02_Diffuse.jpg",
+    "nor_gl": "slate_floor_02_nor_gl.jpg"
+  }
+}

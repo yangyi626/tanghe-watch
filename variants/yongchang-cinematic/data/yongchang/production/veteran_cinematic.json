@@ -1,0 +1,17 @@
+{
+  "name": "act01-veteran-cinematic-v1",
+  "kind": "image_edit",
+  "purpose": "First-act veteran full-frame dialogue shot; preserve commissioned character identity and replace the cutout close-up.",
+  "output": "assets/yongchang/visuals/veteran_cinematic.png",
+  "references": [
+    "assets/yongchang/visuals/veteran.png"
+  ],
+  "payload": {
+    "model": "MiniMax-H3-Image",
+    "prompt": "Historical-scene production still for the narrative game 守望·永昌, early Ming Nanjing palace on a rainy evening. Photorealistic live-action period cinema, natural skin texture, restrained teal-grey shadows and soft amber lantern light, fine subtle film grain, believable anatomy, historically inspired Ming clothing and timber architecture. Wide 16:9 composition for a full screen dialogue shot: keep the left 55 percent quiet and dark for readable overlaid dialogue, place the character in the right third. No writing, lettering, captions, interface, watermarks, modern objects, Qing costume or fantasy props. Picture 1 is the identity and costume reference. Preserve this exact elderly Chinese veteran, his lined face, black cloth head wrap, grey stubble and dark weathered cotton robe. Recompose him sitting on a low timber bench beneath a covered vermilion palace colonnade, his small worn cloth travel bundle beside him. Three-quarter waist-up view, eyes turned toward someone standing at camera left, patient and guarded expression. Both shoulders and torso belong naturally to the scene, no cutout or floating portrait. Background extends across the complete image: deep wooden lattice and a dim covered passage at left, fine cold rain beyond the eaves in the far right background. Cinematic 50mm lens, believable shallow depth of field, retain details in facial shadows. Intimate scene about an old soldier who has waited thirty years.",
+    "size": "2720x1536",
+    "n": 1,
+    "output_format": "png",
+    "response_format": "url"
+  }
+}

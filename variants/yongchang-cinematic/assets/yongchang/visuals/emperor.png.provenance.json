@@ -1,0 +1,13 @@
+{
+  "name": "act01-emperor-portrait",
+  "kind": "image",
+  "purpose": "Narrative dialogue portrait of a fictionalized Zhu Yuanzhang; emotion and costume reference.",
+  "output": "assets/yongchang/visuals/emperor.png",
+  "reference": "mm-8198a97125ee4f99bd4d5819d12e463a",
+  "created_at": "2026-11-30T19:28:06.398880+00:00",
+  "status": "succeeded",
+  "model": "MiniMax-H3-Image",
+  "cost_risk": "Authorized image/voice generation",
+  "sha256": "20a561b173ffd8fce6fb05514f24d93c42998fcfa55ec8b6d8b1289e642969ac",
+  "bytes": 2902553
+}

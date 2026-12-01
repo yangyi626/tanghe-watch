@@ -1,0 +1,14 @@
+{
+  "name": "act01-tang-portrait",
+  "kind": "image",
+  "purpose": "Character portrait for first-act narrative presentation and consistent art direction.",
+  "output": "assets/yongchang/visuals/tang.png",
+  "payload": {
+    "model": "MiniMax-H3-Image",
+    "prompt": "Cinematic live action early Ming dynasty historical drama, realistic Chinese man aged around sixty, natural anatomy, quiet restrained dignity, dark red timber hall and cool rainy lattice window behind, warm lantern sidelight, tactile cloth and weathered skin, 85mm lens, muted charcoal and amber color grade, same period and lighting as a serious Ming palace film. No text or watermark, no Qing clothing, no fantasy armor, not illustration or game mannequin. Tang He, retired battle-scarred general, squared weathered face with small old cheek scar, greying short beard, tired kind observant eyes, dark navy plain round collar silk robe and simple black gauze cap, seated three-quarter medium portrait facing camera right, hands below frame, a man measuring his last words carefully.",
+    "size": "1024x1536",
+    "n": 1,
+    "output_format": "png",
+    "response_format": "url"
+  }
+}

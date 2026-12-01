@@ -1,5 +1,10 @@
 # 守望 · 汤和
 
+> **当前分支：`yongchang-cinematic-desktop`（独立方向，禁止合入 `main`）。**
+> 新迁入的《守望·永昌》位于 [`variants/yongchang-cinematic/`](variants/yongchang-cinematic/README.md)，使用 Godot 4.5.1，当前是**第一幕样章**，电影写实为制作目标，尚未完成画面验收。
+> 启动新方向请用 `godot --path variants/yongchang-cinematic`，或在编辑器导入该目录下的 `project.godot`。运行前需先导入资源，完整命令见子工程说明。
+> [分支来源、技术对照与验证范围](docs/branches/YONGCHANG_CINEMATIC.md)。下方的五幕介绍、下载链接和根目录启动命令属于仓库原有《守望·汤和》，不代表本分支新方向的完成度或下载包。
+
 > **你守住了什么，你就是什么人。**
 
 望秦社 · 2026 开源游戏开发大赛（OSGJ）· 主题「守望」。Godot 4.5 制作的离线三维互动叙事游戏。
