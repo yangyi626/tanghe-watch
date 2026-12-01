@@ -8,6 +8,8 @@
 
 [来源与技术差异](../../docs/branches/YONGCHANG_CINEMATIC.md) · [建模任务与接入约定](docs/shouwang-yongchang/MODELING_HANDOFF.md) · [62 项制作清单](docs/shouwang-yongchang/MODELING_ASSETS.csv) · [素材来源](docs/shouwang-yongchang/ASSET_CREDITS.md)
 
+[第一幕品质样片制作与当前修订](docs/shouwang-yongchang/ACT01_QUALITY_SAMPLE.md)：先打磨雨廊老兵的一段完整体验；当前修订了检视构图和配音结束后的动作衔接，人物精修及完整品质样片仍待完成。
+
 ## 运行
 
 使用 Godot **4.5.1 Standard**，无需 .NET、在线生成服务或 API Key。从仓库根目录执行：

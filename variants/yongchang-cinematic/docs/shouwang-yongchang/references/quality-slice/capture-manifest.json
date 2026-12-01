@@ -1,0 +1,20 @@
+{
+  "baseline": "a4a258c3be9b7c3a35aee4f9fa9f1a7fdcf3effd",
+  "scope": "Controlled in-engine first-act inspection, 960x540, Linux Godot 4.5.1 Compatibility/Mesa llvmpipe. Not actual-input or target-GPU acceptance.",
+  "images": {
+    "inspection-before.jpg": {
+      "sha256": "8362b37b4ce8db38989eacc8b5f4f710eb79021d981a1b4ea9102e215b349391",
+      "bytes": 51644
+    },
+    "inspection-after.jpg": {
+      "sha256": "0a41150a1264b75d30ff530fd37a71a85ee08a11841dcf09f62d84263f9154a7",
+      "bytes": 60154
+    }
+  },
+  "modifiedRuntimeFiles": {
+    "scripts/yongchang/act01.gd": "ed9929cd34f69d80163c9577d6227445c0f41c74406c5ff5f365fd5564e6ba3b",
+    "scripts/yongchang/palace.gd": "ba74b63e27135b93c7ad860556a360484ccd87fa9953cefb9ed9ff7397ba9863"
+  },
+  "assets": "Runtime models, textures, original voice and narrative data unchanged.",
+  "artisticStatus": "Not film-quality; character anatomy/garments/hair, environment detail, lighting and full performance still require production."
+}

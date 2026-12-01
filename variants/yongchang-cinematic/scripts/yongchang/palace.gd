@@ -42,6 +42,7 @@ var collected_piece := false
 var attendant: Node3D
 var veteran: StaticBody3D
 var veteran_animation: AnimationPlayer
+var veteran_voice_bound := false
 
 func _ready() -> void:
 	rng.seed = 301388
@@ -793,14 +794,26 @@ func set_consequence(decision: String) -> void:
 	if attendant:
 		attendant.visible = decision == "petition_before_surrender"
 
-func play_veteran_dialogue(decision := "") -> void:
+func play_veteran_dialogue(decision := "", follow_voice := false) -> void:
+	veteran_voice_bound = follow_voice
 	veteran_animation.clear_queue()
+	veteran_animation.get_animation("Speak").loop_mode = Animation.LOOP_LINEAR if follow_voice else Animation.LOOP_NONE
 	if decision.is_empty():
 		veteran_animation.play("Speak")
+		if follow_voice:
+			return
 		veteran_animation.queue("Tighten")
 	else:
 		veteran_animation.play("LookDown" if decision == "surrender" else "GlanceAside")
 		veteran_animation.queue("Speak")
+	veteran_animation.queue("Wait")
+
+func finish_veteran_speech() -> void:
+	if not veteran_voice_bound:
+		return
+	veteran_voice_bound = false
+	veteran_animation.get_animation("Speak").loop_mode = Animation.LOOP_NONE
+	veteran_animation.play("Tighten",0.18)
 	veteran_animation.queue("Wait")
 
 func present(id: String, animate := true) -> void:
@@ -813,7 +826,7 @@ func present(id: String, animate := true) -> void:
 		_: motion(emperor,"Sit",true)
 	var shots := {
 		"emperor": [Vector3(-0.24,1.47,-13.64),Vector3(0,1.31,-14.86),31.5,0.29],
-		"veteran": [veteran.position + Vector3(0.58,1.52,1.14),veteran.position + Vector3(0,1.28,0),43.0,0.40],
+		"veteran": [veteran.to_global(Vector3(0.30,1.50,1.72)),veteran.to_global(Vector3(0.02,1.12,0.05)),42.0,0.0],
 		"chess": [Vector3(6.81,1.09,-1.65),Vector3(6.59,0.65,-1.98),36.0,0.14],
 		"tally": [Vector3(-1.02,1.02,-10.43),Vector3(-1.2,0.81,-10.9),32.0,0.13],
 		"chairs": [Vector3(2.6,1.9,-11.4),Vector3(3.1,1.15,-13.4),46.0,0.66],
@@ -836,6 +849,10 @@ func present(id: String, animate := true) -> void:
 
 func end_presentation() -> void:
 	clear_gesture()
+	if veteran_voice_bound:
+		veteran_voice_bound = false
+		veteran_animation.get_animation("Speak").loop_mode = Animation.LOOP_NONE
+		veteran_animation.play("Wait",0.18)
 	if camera_tween:
 		camera_tween.kill()
 	if camera:

@@ -63,6 +63,7 @@ func _ready() -> void:
 	layer.add_child(ui)
 	music = _audio("res://assets/yongchang/music/theme.ogg", -15)
 	voice = _audio("", -1)
+	voice.finished.connect(_voice_finished)
 	rain = _audio("res://assets/yongchang/sound/rain.ogg", -19)
 	footsteps = _audio("res://assets/yongchang/sound/step.ogg", -15)
 	ui_click = _audio("", -8)
@@ -420,6 +421,9 @@ func _interact(id: String) -> void:
 func _inspect() -> void:
 	_clear("inspect")
 	var data: Dictionary = state.content.objects[current_object]
+	if state.act == 0 and current_object == "veteran":
+		_inspect_veteran(data)
+		return
 	_in_scene(current_object)
 	if current_object == "veteran":
 		world.play_veteran_dialogue()
@@ -435,6 +439,26 @@ func _inspect() -> void:
 	elif not inspect_collected:
 		_button("再看一眼", Rect2(90,575,560,55), func(): inspect_collected = true; _inspect())
 	_button("继续走走  →", Rect2(90,674,560,55), _show_explore)
+
+func _inspect_veteran(data: Dictionary) -> void:
+	# Keep the actor and his hands visible. Text belongs below the performance,
+	# instead of covering most of the shot with the shared menu gradient.
+	world.visible = true
+	world.present("veteran")
+	var shade := _solid(Rect2(0,492,1440,318),Color.WHITE)
+	var shader := Shader.new()
+	shader.code = "shader_type canvas_item; void fragment(){COLOR=vec4(0.018,0.025,0.029,smoothstep(0.0,0.66,UV.y)*0.91);}"
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	shade.material = material
+	_label(data.title,Rect2(72,38,600,34),19,MUTED)
+	_label(data.speaker,Rect2(80,552,600,34),19,GOLD)
+	_label(data.after if inspect_collected else data.text,Rect2(80,591,1270,112),25)
+	if not inspect_collected:
+		_play_voice("veteran_01")
+		world.play_veteran_dialogue("",voice.playing)
+		_button("再看一眼",Rect2(80,726,250,48),func(): inspect_collected=true; _inspect())
+	_button("继续走走  →",Rect2(1030,726,330,48),_show_explore,true)
 
 func _collect() -> void:
 	var picked := state.collect(current_object)
@@ -725,6 +749,10 @@ func _play_voice(id: String) -> void:
 	if ResourceLoader.exists(path):
 		voice.stream = load(path)
 		voice.play()
+
+func _voice_finished() -> void:
+	if state.act == 0 and is_instance_valid(world):
+		world.finish_veteran_speech()
 
 func _checkpoint() -> void:
 	if world and world.body:
