@@ -5,8 +5,8 @@ var world: TangheWorld
 var ui: TangheInterface
 var campaign: TangheCampaign
 var sound: TangheSoundscape
-var hold_progress := 0.0
-var last_hold_second := -1
+var encounter: TangheGuardEncounter
+var encounter_events: Array[Dictionary] = []
 var note_open := false
 var note_kind := ""
 var has_save := false
@@ -14,7 +14,6 @@ var session_started := false
 var suspended := false
 var save_clock := 0.0
 var step_clock := 0.0
-var last_battle_beat := -1
 var settings := ConfigFile.new()
 var audit_enabled := false
 var audit_clock := 0.0
@@ -39,11 +38,13 @@ func _ready() -> void:
 	ui.return_to_dialogue_requested.connect(_render);ui.journal_requested.connect(_journal)
 	ui.volume_changed.connect(_volume);ui.motion_changed.connect(_motion)
 	ui.credits_requested.connect(_credits)
+	ui.assist_changed.connect(_assist)
 	world.build(campaign.current_act(),campaign)
 	has_save=CampaignState.has_save()
 	settings.load("user://tanghe_settings.cfg")
 	sound.volume=settings.get_value("sound","volume",0.65)
 	world.reduced_motion=settings.get_value("display","reduced_motion",false)
+	campaign.state["assist_mode"] = settings.get_value("gameplay","assist",false)
 	sound.configure(0)
 	ui.update_hud(campaign);ui.show_menu(has_save);world.title_view()
 	get_tree().auto_accept_quit=false
@@ -52,12 +53,14 @@ func _ready() -> void:
 		audit_enabled="audit=1" in str(browser.location.search)
 
 func _configure_input() -> void:
-	var mapping:={"move_left":[KEY_A,KEY_LEFT],"move_right":[KEY_D,KEY_RIGHT],"move_forward":[KEY_W,KEY_UP],"move_back":[KEY_S,KEY_DOWN],"hold_watch":[KEY_SPACE],"interact":[KEY_E]}
+	var mapping:={"move_left":[KEY_A,KEY_LEFT],"move_right":[KEY_D,KEY_RIGHT],"move_forward":[KEY_W,KEY_UP],"move_back":[KEY_S,KEY_DOWN],"combat_attack":[KEY_U],"combat_guard":[KEY_F],"combat_evade":[KEY_SPACE],"combat_charge":[KEY_R],"interact":[KEY_E]}
 	for name in mapping:
 		if not InputMap.has_action(name):InputMap.add_action(name)
 		for key in mapping[name]:
 			var ev:=InputEventKey.new();ev.physical_keycode=key;InputMap.action_add_event(name,ev)
-	var mouse:=InputEventMouseButton.new();mouse.button_index=MOUSE_BUTTON_LEFT;InputMap.action_add_event("hold_watch",mouse)
+	for button in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]:
+		var mouse:=InputEventMouseButton.new();mouse.button_index=button
+		InputMap.action_add_event("combat_attack" if button==MOUSE_BUTTON_LEFT else "combat_guard",mouse)
 
 func _new_game() -> void:
 	if has_save:
@@ -68,7 +71,8 @@ func _new_game() -> void:
 	_start_fresh()
 
 func _start_fresh() -> void:
-	campaign.reset();session_started=true;suspended=false;hold_progress=0;last_battle_beat=-1
+	campaign.reset();campaign.state["assist_mode"] = settings.get_value("gameplay","assist",false)
+	session_started=true;suspended=false;encounter=null;encounter_events.clear()
 	world.build(campaign.current_act(),campaign);sound.configure(0);sound.paused(false);ui.hide_menu();_save();_show_intro()
 
 func _resume_game() -> void:
@@ -76,9 +80,8 @@ func _resume_game() -> void:
 		if not CampaignState.load_game():
 			ui.show_menu(false,"存档暂时无法读取，原文件已保留。\n可以开始新故事，或保留文件等待恢复。");return
 		session_started=true;world.build(campaign.current_act(),campaign)
-		hold_progress=float(campaign.state["hold_progress"])
 		sound.configure(int(campaign.state["act_index"]))
-	ui.hide_menu();sound.paused(false);note_open=false;note_kind="";_render()
+	ui.hide_menu();sound.paused(false);world.pause_encounter(false);note_open=false;note_kind="";_render()
 	if CampaignState.recovered_backup:ui.save_status.text="已恢复备份"
 
 func _show_intro() -> void:
@@ -113,6 +116,14 @@ func _render() -> void:
 	world.input_enabled=campaign.state["phase"]=="explore"
 	ui.show_campaign(campaign);ui.update_hud(campaign)
 	match campaign.state["phase"]:
+		"combat_ready":
+			if encounter == null or encounter.status != "ready" or encounter.gate != campaign.state["selected_gate"]:
+				encounter = TangheGuardEncounter.new()
+				encounter.configure(campaign.state["selected_gate"],campaign.gate_supported(campaign.state["selected_gate"]),campaign.state["assist_mode"])
+				world.enter_encounter(encounter)
+		"combat":
+			if encounter != null and encounter.status == "failed": ui.show_combat_failure(encounter.failure_reason)
+			elif encounter != null: ui.show_combat(encounter)
 		"reading":world.focus(campaign.state["read_id"])
 		"dialogue","decision","result":
 			var id:=""
@@ -120,7 +131,6 @@ func _render() -> void:
 				if point["kind"]=="story":id=point["id"]
 			world.focus(id)
 			if campaign.state["phase"]=="result" and int(campaign.state["act_index"])==3:
-				world.sun.light_energy=1.2;world.sun.light_color=Color("efc9a1")
 				sound.music.stop()
 		"ending":_show_ending()
 		_:world.release_focus()
@@ -128,6 +138,8 @@ func _render() -> void:
 func _primary() -> void:
 	if ui.reveal():return
 	if note_open:_close_note();return
+	if campaign.state["phase"] == "combat_ready": _begin_encounter();return
+	if campaign.state["phase"] == "combat" and encounter != null and encounter.status == "failed": _retry_encounter();return
 	if campaign.state["phase"] in ["reading","dialogue"]:campaign.next_line()
 	elif campaign.state["phase"]=="result":
 		if int(campaign.state["result_beat"])<campaign.result_lines().size():campaign.state["result_beat"]+=1
@@ -145,14 +157,22 @@ func _probe() -> void:
 func _choose(id:String) -> void:
 	if not campaign.choose(id):return
 	world.actor.gesture=0.4;sound.cue("cloth",-5)
-	hold_progress=0;last_hold_second=-1;last_battle_beat=-1
 	_save();_render()
 	world.show_choice(id)
+
+func _begin_encounter() -> void:
+	if encounter == null or not campaign.begin_watch(): return
+	encounter.begin();world.pause_encounter(false)
+	_save();_render()
+
+func _retry_encounter() -> void:
+	if not campaign.retry_watch(encounter): return
+	encounter = null
+	_save();_render()
 
 func _remember_position() -> void:
 	campaign.state["position"]=[world.player.position.x,world.player.position.z]
 	campaign.state["yaw"]=world.yaw
-	campaign.state["hold_progress"]=hold_progress
 
 func _save() -> void:
 	_remember_position()
@@ -163,15 +183,15 @@ func _save() -> void:
 func _open_menu() -> void:
 	if ui.journal_open:ui.close_journal()
 	if session_started:_save()
-	world.input_enabled=false;world.shake=0;ui.show_menu(has_save or session_started);sound.paused(true)
+	world.input_enabled=false;world.shake=0;world.pause_encounter(true);ui.show_menu(has_save or session_started);sound.paused(true)
 
 func _journal() -> void:
 	if ui.journal_open:
 		ui.close_journal()
-		if not ui.is_menu:sound.paused(false);_render()
+		if not ui.is_menu:sound.paused(false);world.pause_encounter(false);_render()
 		return
 	if ui.is_menu:return
-	world.input_enabled=false;world.shake=0;_save();sound.paused(true);ui.show_journal(campaign.journal())
+	world.input_enabled=false;world.shake=0;world.pause_encounter(true);_save();sound.paused(true);ui.show_journal(campaign.journal())
 
 func _credits() -> void:
 	world.input_enabled=false;world.shake=0
@@ -194,12 +214,17 @@ func _volume(value:float) -> void:
 func _motion(value:bool) -> void:
 	world.reduced_motion=value;settings.set_value("display","reduced_motion",value);settings.save("user://tanghe_settings.cfg")
 
+func _assist(value: bool) -> void:
+	settings.set_value("gameplay","assist",value);settings.save("user://tanghe_settings.cfg")
+	campaign.state["assist_mode"] = value
+	if campaign.state["phase"] == "combat_ready": encounter = null
+
 func _input(event:InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:return
 	if event.keycode==KEY_ESCAPE:
 		if ui.journal_open:
 			ui.close_journal()
-			if not ui.is_menu:sound.paused(false);_render()
+			if not ui.is_menu:sound.paused(false);world.pause_encounter(false);_render()
 		elif ui.is_menu and session_started:_resume_game()
 		elif note_open or (ui.dialogue.visible and campaign.state["phase"] in ["reading","dialogue","decision"]):_close_note()
 		else:_open_menu()
@@ -209,7 +234,7 @@ func _input(event:InputEvent) -> void:
 	if ui.journal_open:return
 	if event.keycode==KEY_TAB and suspended:_render();get_viewport().set_input_as_handled();return
 	if event.keycode==KEY_ENTER and not suspended:
-		if note_open or campaign.state["phase"] in ["reading","dialogue","result"]:_primary();get_viewport().set_input_as_handled()
+		if note_open or campaign.state["phase"] in ["reading","dialogue","result","combat_ready"] or (campaign.state["phase"] == "combat" and encounter != null and encounter.status == "failed"):_primary();get_viewport().set_input_as_handled()
 	if campaign.state["phase"]=="decision" and event.keycode>=KEY_1 and event.keycode<=KEY_3:
 		var choices:Array=campaign.current_act()["choices"];var index:int=event.keycode-KEY_1
 		if index<choices.size():_choose(choices[index]["id"])
@@ -227,7 +252,7 @@ func _process(delta:float) -> void:
 		if audit_clock>0.15:
 			audit_clock=0
 			# Read-only local QA observation, opt-in by URL. No commands or network transport.
-			var snapshot:={"state":campaign.state,"menu":ui.is_menu,"journal":ui.journal_open,"note":note_open,"suspended":suspended,"typing":ui.typing,"text":ui.speech.text,"speaker":ui.speaker.text,"position":[world.player.position.x,world.player.position.z],"fps":Engine.get_frames_per_second(),"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"frames":Engine.get_process_frames()}
+			var snapshot:={"state":campaign.state,"menu":ui.is_menu,"journal":ui.journal_open,"note":note_open,"suspended":suspended,"typing":ui.typing,"text":ui.speech.text,"speaker":ui.speaker.text,"position":[world.player.position.x,world.player.position.z],"fps":Engine.get_frames_per_second(),"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"frames":Engine.get_process_frames(),"combat":encounter.snapshot() if encounter != null else {}}
 			var browser=JavaScriptBridge.get_interface("window")
 			var parser=JavaScriptBridge.get_interface("JSON")
 			browser.__tanghe_observation=parser.parse(JSON.stringify(snapshot))
@@ -236,23 +261,21 @@ func _process(delta:float) -> void:
 	save_clock+=delta;step_clock+=delta
 	if world.actor.moving and step_clock>0.42:sound.cue("step",-10);step_clock=0
 	if save_clock>5:_save();save_clock=0
-	if campaign.state["phase"]!="hold":return
-	var total:float=float(campaign.current_act().get("hold_seconds",10))
-	var holding:=Input.is_action_pressed("hold_watch")
-	hold_progress=clampf(hold_progress+delta*(1 if holding else -1.1),0,total)
-	ui.hold_bar.value=hold_progress/total*100
-	world.battle(hold_progress/total)
-	var beat:=mini(4,int(hold_progress/total*5))
-	if beat!=last_battle_beat:
-		last_battle_beat=beat
-		var captions:Array=["海上的船越过了外礁。", "第一阵撞击。站稳。", "有人在你身后回应。", "天还没亮，再撑一会儿。", "东方已经有了光。"]
-		if beat==2:
-			captions[2]="东门的乡亲们喊起来了。" if campaign.gate_supported("east") else "东门报急，守军正把人往内街带。"
-		if beat==3:
-			captions[3]="王福：将军，南门还在！" if campaign.gate_supported("south") else "南门的灯灭了一盏，先撤人！"
-		if beat==4 and campaign.gate_supported("north"):captions[4]="北坡传来援兵的号令。你在宫里留下的话，他们听见了。"
-		ui.toast_label.text=captions[beat];sound.cue("impact",-8)
-		if beat in [0,2,4]:ui.flash_battle({0:"coast",2:"impact",4:"dawn"}[beat])
-	world.shake=world.shake if holding else 0
-	if hold_progress>=total:
-		world.shake=0;campaign.finish_watch();_save();_render()
+
+func _physics_process(delta: float) -> void:
+	if ui == null or ui.is_menu or ui.journal_open or encounter == null or not session_started: return
+	if campaign.state["phase"] == "combat" and encounter.status == "active":
+		var axis := Input.get_vector("move_left","move_right","move_forward","move_back")
+		var rotated := Vector3(axis.x,0,axis.y).rotated(Vector3.UP,world.yaw)
+		encounter.advance(delta,{"move":Vector2(rotated.x,rotated.z),"attack":Input.is_action_just_pressed("combat_attack"),"guard":Input.is_action_pressed("combat_guard"),"evade":Input.is_action_just_pressed("combat_evade"),"charge":Input.is_action_pressed("combat_charge"),"interact":Input.is_action_pressed("interact")})
+		for event in encounter.drain_events():
+			encounter_events.append(event)
+			world.combat_stage.respond(event)
+			if event["type"] in ["hit","block","parry","hurt","barrier_hit","wood_hit","support_hit"]:sound.cue("impact",-5 if event["type"]=="parry" else -10)
+			elif event["type"] in ["swing","evade","rescued"]:sound.cue("cloth",-9)
+		if encounter.status == "victory":
+			if campaign.finish_watch(encounter):_save();_render()
+		elif encounter.status == "failed":
+			_save();ui.show_combat_failure(encounter.failure_reason)
+		else:ui.update_combat(encounter,world.combat_stage.last_caption)
+	if world.combat_stage != null:world.combat_stage.sync(delta)

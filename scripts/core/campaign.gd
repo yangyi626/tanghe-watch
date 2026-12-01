@@ -2,7 +2,7 @@ class_name TangheCampaign
 extends RefCounted
 ## Sole authority for choices, memories, support and phase settlement.
 
-const SCHEMA := 2
+const SCHEMA := 3
 const ACT_PATHS: Array[String] = ["res://data/acts/01_palace.json", "res://data/acts/02_road.json", "res://data/acts/03_ningcun.json", "res://data/acts/04_watch.json", "res://data/acts/05_memories.json"]
 const MEMORY_IDS := ["edict", "sandals", "stone_fragment", "folded_arrow"]
 const ENDINGS := {
@@ -24,7 +24,10 @@ func _init() -> void:
 	reset()
 
 func reset() -> void:
-	state = {"schema": SCHEMA, "act_index": 0, "phase": "explore", "line": 0, "clues": [], "memories": [], "asked": [], "choices": {}, "flags": {}, "selected_gate": "", "gate_outcomes": {}, "ending": "", "final_answer": "", "visited": [], "read_id": "", "read_line": 0, "read_return": "explore", "result_beat": 0, "hold_progress": 0.0, "position": [0.0, 7.0], "yaw": 0.0, "play_seconds": 0.0}
+	state = _initial_state()
+
+func _initial_state() -> Dictionary:
+	return {"schema": SCHEMA, "act_index": 0, "phase": "explore", "line": 0, "clues": [], "memories": [], "asked": [], "choices": {}, "flags": {}, "selected_gate": "", "gate_outcomes": {}, "ending": "", "final_answer": "", "visited": [], "read_id": "", "read_line": 0, "read_return": "explore", "result_beat": 0, "hold_progress": 0.0, "position": [0.0, 7.0], "yaw": 0.0, "play_seconds": 0.0, "assist_mode": false, "encounter": {}, "combat_report": {}}
 
 func current_act() -> Dictionary:
 	return narrative.act(acts[int(state["act_index"])], state)
@@ -123,7 +126,9 @@ func choose(id: String) -> bool:
 			3:
 				state["selected_gate"] = id
 				state["hold_progress"] = 0.0
-				state["phase"] = "hold"
+				state["encounter"] = {"version": 1, "gate": id, "attempt": 0, "status": "ready"}
+				state["combat_report"] = {}
+				state["phase"] = "combat_ready"
 			4:
 				state["final_answer"] = id
 				state["ending"] = "friendship" if hidden_ending_unlocked() else id
@@ -144,8 +149,27 @@ func gate_supported(gate: String) -> bool:
 		"north": return flags.get("imperial_aid", false)
 	return false
 
-func finish_watch() -> bool:
-	if state["phase"] != "hold": return false
+func begin_watch() -> bool:
+	if state["phase"] != "combat_ready": return false
+	state["phase"] = "combat"
+	state["encounter"]["status"] = "active"
+	state["encounter"]["attempt"] += 1
+	return true
+
+func retry_watch(battle: TangheGuardEncounter) -> bool:
+	if state["phase"] != "combat" or battle == null or battle.status != "failed" or battle.gate != state["selected_gate"]: return false
+	state["phase"] = "combat_ready"
+	state["encounter"]["status"] = "ready"
+	return true
+
+func finish_watch(battle: TangheGuardEncounter = null) -> bool:
+	# An elapsed timer, a held key or a fabricated result cannot settle the new encounter.
+	if state["phase"] != "combat" or battle == null or battle.status != "victory": return false
+	if battle.gate != state["selected_gate"] or battle.supported != gate_supported(battle.gate): return false
+	if battle.defeated != TangheGuardEncounter.ENEMY_COUNT or not battle.rescued or battle.health <= 0 or battle.barrier_health <= 0: return false
+	state["combat_report"] = battle.result()
+	state["encounter"]["status"] = "complete"
+	state["flags"]["rescued_defender"] = true
 	for gate in ["east", "south", "north"]:
 		state["gate_outcomes"][gate] = "held" if gate == state["selected_gate"] else "supported" if gate_supported(gate) else "overrun"
 	if "wall_name" in state["clues"] and "folded_arrow" not in state["memories"]: state["memories"].append("folded_arrow")
@@ -172,6 +196,12 @@ func result_text() -> String:
 			var outcome: String = state["gate_outcomes"].get(gate, "overrun")
 			parts.append(names[gate] + "：" + {"held": "你亲自守住了。", "supported": "你曾经帮过的人，替你守住了。", "overrun": "外墙一度被突破，守军退入内街；天亮后仍要重筑。"}[outcome])
 		parts.append("守住城的人也有伤、有疲惫，还有等不到的消息。天亮不是一切都回到了从前。")
+		if not state["combat_report"].is_empty() and not state["combat_report"].get("legacy_hold", false):
+			parts.append("你把受伤的守军接回了内街。五名来敌退下城墙，身后的灯还亮着。")
+			if state["combat_report"].get("support_actions", 0) > 0:
+				parts.append("你曾经帮助过的人，在交战时搬来挡板，替你挡住了侧面。")
+			if state["combat_report"].get("barrier_damage", 0) > 0:
+				parts.append("被砍开的木板仍躺在脚边。明天要补的，是真正受损的墙。")
 		return "\n".join(parts)
 	for choice in current_act()["choices"]:
 		if choice["id"] == state["choices"].get(current_act()["id"], ""): return choice["result"]
@@ -198,14 +228,19 @@ func journal() -> Array:
 		for choice in act["choices"]:
 			if choice["id"] == state["choices"].get(act["id"], ""):
 				entries.append({"title": "第%s幕 · 我的决定" % act["number"], "text": choice["label"] + "\n" + choice["result"]})
+	if not state["combat_report"].is_empty() and not state["combat_report"].get("legacy_hold", false):
+		entries.append({"title": "守城那夜 · 亲手留下的结果", "text": "你守住了%s，并把伤者接回内街。\n%s" % [TangheGuardEncounter.GATE_NAMES[state["selected_gate"]], "曾经相助的人搬来了挡板。" if state["combat_report"].get("support_actions", 0) > 0 else "这一处，你亲自挡下了来敌。"]})
 	return entries
 
 func restore(value: Variant) -> bool:
 	if not value is Dictionary: return false
 	var copy: Dictionary = value.duplicate(true)
+	var schema: Variant = copy.get("schema", 0)
+	if not (schema is int or schema is float) or not is_finite(float(schema)) or float(schema) != floorf(float(schema)): return false
+	var old_schema := int(schema)
 	if copy.get("schema", 0) == 1:
 		if not copy.get("choices") is Dictionary or not copy.get("flags") is Dictionary or not copy.get("asked") is Array or not copy.get("clues") is Array: return false
-		var defaults := state.duplicate(true)
+		var defaults := _initial_state()
 		defaults.merge(copy, true)
 		copy = defaults
 		copy["schema"] = SCHEMA
@@ -223,6 +258,20 @@ func restore(value: Variant) -> bool:
 			copy["flags"]["east_support"] = true
 			copy["flags"]["community_trust"] = true
 		copy["flags"].erase("all_neighbors")
+	elif old_schema == 2:
+		var defaults := _initial_state()
+		defaults.merge(copy, true)
+		copy = defaults
+		copy["schema"] = SCHEMA
+	if old_schema in [1, 2] and copy.get("selected_gate", "") in ["east", "south", "north"]:
+		if copy.get("phase", "") == "hold":
+			copy["phase"] = "combat_ready"
+			copy["encounter"] = {"version": 1, "gate": copy["selected_gate"], "attempt": 0, "status": "ready"}
+			copy["hold_progress"] = 0.0
+		elif not copy.get("gate_outcomes", {}).is_empty():
+			# Old finished stories remain valid; they are never labelled as new combat evidence.
+			copy["encounter"] = {"version": 1, "gate": copy["selected_gate"], "attempt": 0, "status": "legacy"}
+			copy["combat_report"] = {"legacy_hold": true}
 	for key in state:
 		if not copy.has(key): return false
 	for key in ["schema", "act_index", "line", "read_line", "result_beat"]:
@@ -232,11 +281,12 @@ func restore(value: Variant) -> bool:
 		if not copy[key] is Array: return false
 		for item in copy[key]:
 			if not item is String: return false
-	for key in ["choices", "flags", "gate_outcomes"]:
+	for key in ["choices", "flags", "gate_outcomes", "encounter", "combat_report"]:
 		if not copy[key] is Dictionary: return false
 	for key in ["phase", "selected_gate", "ending", "final_answer", "read_id", "read_return"]:
 		if not copy[key] is String: return false
-	if copy["phase"] not in ["explore", "reading", "dialogue", "decision", "hold", "result", "ending"]: return false
+	if copy["phase"] not in ["explore", "reading", "dialogue", "decision", "combat_ready", "combat", "result", "ending"]: return false
+	if not copy["assist_mode"] is bool: return false
 	for flag in copy["flags"]:
 		if not copy["flags"][flag] is bool: return false
 	for story in acts:
@@ -252,7 +302,10 @@ func restore(value: Variant) -> bool:
 		for point in act["interactions"]:
 			if point["id"] == copy["read_id"]: found = int(copy["read_line"]) >= 0 and int(copy["read_line"]) < narrative.reading(point, copy).size()
 		if not found or copy["read_return"] not in ["explore", "dialogue", "decision"]: return false
-	if copy["phase"] == "hold" and (int(copy["act_index"]) != 3 or copy["selected_gate"] not in ["east", "south", "north"]): return false
+	if copy["phase"] in ["combat", "combat_ready"]:
+		if int(copy["act_index"]) != 3 or copy["selected_gate"] not in ["east", "south", "north"] or copy["choices"].get("watch", "") != copy["selected_gate"]: return false
+		if copy["encounter"].get("status", "") not in ["ready", "active"]: return false
+	if not _valid_encounter(copy): return false
 	if copy["phase"] == "result" and not copy["choices"].has(act["id"]): return false
 	if copy["phase"] == "ending" and (int(copy["act_index"]) != 4 or not ENDINGS.has(copy["ending"])): return false
 	for gate in copy["gate_outcomes"]:
@@ -267,7 +320,31 @@ func restore(value: Variant) -> bool:
 	copy["flags"].erase("all_neighbors")
 	state = copy
 	for key in ["schema", "act_index", "line", "read_line", "result_beat"]: state[key] = int(state[key])
+	if state["phase"] == "combat":
+		# Reload the whole guarded-gate encounter, preserving story and attempts.
+		state["phase"] = "combat_ready"
+		state["encounter"]["status"] = "ready"
 	return true
+
+func _valid_encounter(copy: Dictionary) -> bool:
+	var encounter: Dictionary = copy["encounter"]
+	if not encounter.is_empty():
+		if encounter.get("version", 0) != 1 or encounter.get("gate", "") != copy["selected_gate"]: return false
+		var attempts: Variant = encounter.get("attempt", -1)
+		if not (attempts is int or attempts is float) or not is_finite(float(attempts)) or float(attempts) != floorf(float(attempts)) or attempts < 0 or attempts > 100000: return false
+		if encounter.get("status", "") not in ["ready", "active", "complete", "legacy"]: return false
+	var report: Dictionary = copy["combat_report"]
+	if report.is_empty():
+		return encounter.get("status", "") not in ["complete", "legacy"]
+	if report.get("legacy_hold", false): return report.size() == 1 and report["legacy_hold"] is bool and encounter.get("status", "") == "legacy"
+	if encounter.get("status", "") != "complete" or report.get("version", 0) != 1 or report.get("gate", "") != copy["selected_gate"]: return false
+	if report.get("defeated", 0) != TangheGuardEncounter.ENEMY_COUNT or report.get("rescues", 0) != 1 or report.get("rescued", false) != true: return false
+	for key in ["rescued", "supported", "assisted"]:
+		if not report.get(key) is bool: return false
+	for key in ["health", "barrier_health", "ally_health", "elapsed", "damage_taken", "barrier_damage", "hits", "blocks", "parries", "evades", "support_actions"]:
+		var number: Variant = report.get(key)
+		if not (number is int or number is float) or not is_finite(float(number)) or float(number) < 0 or float(number) > 100000: return false
+	return report["health"] > 0 and report["barrier_health"] > 0 and report["ally_health"] > 0
 
 func _legacy_line(act_id: String, index: int) -> int:
 	var lines: Array = narrative.book.get("acts", {}).get(act_id, {}).get("dialogue", [])

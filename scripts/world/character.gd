@@ -21,13 +21,19 @@ var animation_player: AnimationPlayer
 var seated := false
 var active_motion := ""
 var rest_height := 0.0
+var combat_enabled := false
+var combat_pose := "idle"
+var pose_progress := 0.0
+var gaze_down := 0.0
+var weapon: Node3D
+var pose_driver: TanghePoseDriver
 
 func build(kind: String) -> void:
 	role = kind
 	var palette := {"hero": "253f53", "emperor": "a26735", "veteran": "485357", "general": "535965", "eunuch": "615461", "soldier": "5a6668", "young_soldier": "677a7b", "villager": "655e4e", "farmer": "7a6a4b", "grandmother": "6e665d", "child": "8a7659", "envoy": "64513f"}
 	var cloth: String = palette.get(role, "5f6765")
 	var g := TangheGeometry.new(self)
-	var models := {"hero":"tanghe_rig", "emperor":"emperor", "veteran":"veteran", "general":"veteran", "eunuch":"eunuch", "grandmother":"grandmother", "soldier":"villager", "young_soldier":"villager", "villager":"villager", "farmer":"villager", "child":"villager", "envoy":"eunuch"}
+	var models := {"hero":"tanghe_rig", "raider":"tanghe_rig", "emperor":"emperor", "veteran":"veteran", "general":"veteran", "eunuch":"eunuch", "grandmother":"grandmother", "soldier":"villager", "young_soldier":"villager", "villager":"villager", "farmer":"villager", "child":"villager", "envoy":"eunuch"}
 	var model_path := "res://assets/models/" + str(models.get(role,"")) + ".glb"
 	if not ResourceLoader.exists(model_path) and role in ["soldier","young_soldier","villager","farmer"]:
 		model_path = "res://assets/models/veteran.glb"
@@ -50,11 +56,19 @@ func build(kind: String) -> void:
 		skeleton = _skeleton(imported)
 		if skeleton != null:
 			for index in range(skeleton.get_bone_count()):
-				var bone := skeleton.get_bone_name(index).to_lower()
-				for suffix in ["leftarm", "rightarm", "leftupleg", "rightupleg", "head", "spine"]:
+				var bone := skeleton.get_bone_name(index).to_lower().trim_suffix("_2").trim_suffix("_1")
+				for suffix in ["leftarm", "rightarm", "leftforearm", "rightforearm", "lefthand", "righthand", "leftupleg", "rightupleg", "head", "spine"]:
 					if bone.ends_with(suffix):
 						bone_ids[suffix] = index
 						base_poses[suffix] = skeleton.get_bone_pose_rotation(index)
+			pose_driver = TanghePoseDriver.new(); pose_driver.actor = self
+			skeleton.add_child(pose_driver)
+		if role == "raider":
+			# Reuse the delivered rig; separate the enemy silhouette with field equipment.
+			g.cyl(Vector3(0, 1.22, 0), 0.33, 0.29, 0.48, "493b34", 12)
+			g.sphere(Vector3(0, 1.80, 0), Vector3(0.43, 0.26, 0.40), "383b3b")
+			g.box(Vector3(0, 1.64, -0.16), Vector3(0.32, 0.11, 0.09), "6a4a3e")
+			for side in [-1,1]: g.sphere(Vector3(side * 0.27, 1.43, 0), Vector3(0.25, 0.20, 0.30), "51483b")
 		return
 	# Segmented original fallback assets are authored characters, including hands and faces.
 	left_leg = _joint(Vector3(-0.13, 0.8, 0))
@@ -207,6 +221,47 @@ func sit_down() -> void:
 				posed.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 				posed.surface_set_material(posed.get_surface_count()-1,mi.mesh.surface_get_material(surface))
 			mi.mesh=posed
+
+func equip_blade() -> void:
+	combat_enabled = true
+	if weapon != null: weapon.show(); return
+	weapon = Node3D.new(); add_child(weapon)
+	var g := TangheGeometry.new(weapon)
+	var blade := SurfaceTool.new(); blade.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(7):
+		var t0 := float(i) / 7.0; var t1 := float(i + 1) / 7.0
+		var x0 := 0.075 * t0 * t0; var x1 := 0.075 * t1 * t1
+		var w0 := 0.046 * (1.0 - t0 * 0.7); var w1 := 0.046 * (1.0 - t1 * 0.7)
+		for side in [-1,1]:
+			var points := [Vector3(x0 - w0, 0.1 + t0, side * 0.006), Vector3(x0 + w0, 0.1 + t0, side * 0.006), Vector3(x1 + w1, 0.1 + t1, side * 0.003), Vector3(x1 - w1, 0.1 + t1, side * 0.003)]
+			for id in ([0,1,2,0,2,3] if side == 1 else [0,2,1,0,3,2]): blade.add_vertex(points[id])
+	blade.generate_normals()
+	var steel := StandardMaterial3D.new(); steel.albedo_color = Color("a7b6bd"); steel.metallic = 0.78; steel.roughness = 0.27
+	g.mesh(blade.commit(), Vector3.ZERO, steel)
+	g.cyl(Vector3(0, -0.09, 0), 0.023, 0.023, 0.24, "302d29", 10)
+	g.box(Vector3(0, 0.05, 0), Vector3(0.17, 0.03, 0.07), "b59b63")
+	for i in range(9): g.cyl(Vector3(0, -0.18 + i * 0.023, 0), 0.025, 0.025, 0.011, "736a54", 8)
+	g.sphere(Vector3(0, -0.23, 0), Vector3(0.065, 0.055, 0.055), "9a875e")
+	weapon.position = Vector3(0.35, 1.1, -0.25)
+
+func sync_weapon() -> void:
+	if not is_inside_tree() or is_queued_for_deletion() or weapon == null or skeleton == null: return
+	if not weapon.is_inside_tree() or not skeleton.is_inside_tree() or not weapon.visible or not bone_ids.has("righthand"): return
+	var hand := skeleton.global_transform * skeleton.get_bone_global_pose(bone_ids["righthand"])
+	weapon.global_position = hand.origin
+	var blade_direction := Vector3(0.30, 0.75, -0.55)
+	var p := clampf(pose_progress, 0, 1)
+	match combat_pose:
+		"guard": blade_direction = Vector3(-0.25, 0.85, -0.45)
+		"charge", "windup": blade_direction = blade_direction.lerp(Vector3(0.35, 0.90, 0.25), p)
+		"strike": blade_direction = Vector3(0.55, 0.70, -0.30).lerp(Vector3(-0.45, -0.20, -0.85), p)
+		"recover": blade_direction = Vector3(-0.45, -0.20, -0.85).lerp(blade_direction, p)
+		"down": blade_direction = Vector3(0.7, 0.1, -0.6)
+	weapon.global_basis = global_basis.orthonormalized() * Basis(Quaternion(Vector3.UP, blade_direction.normalized()))
+
+func clear_combat_pose() -> void:
+	combat_enabled = false; combat_pose = "idle"; pose_progress = 0
+	if weapon != null: weapon.hide()
 
 func _exit_tree()->void:
 	if animation_player!=null:animation_player.stop()

@@ -14,6 +14,7 @@ signal journal_requested
 signal volume_changed(value: float)
 signal motion_changed(value: bool)
 signal credits_requested
+signal assist_changed(value: bool)
 
 var root: Control
 var menu: PanelContainer
@@ -54,6 +55,15 @@ var scene_header: HBoxContainer
 var dialogue_shade: ColorRect
 var menu_shade: ColorRect
 var story_font: Font
+var combat_panel: PanelContainer
+var combat_task: Label
+var health_bar: ProgressBar
+var stamina_bar: ProgressBar
+var barrier_bar: ProgressBar
+var ally_status: Label
+var rescue_bar: ProgressBar
+var combat_controls: Label
+var assist_toggle: CheckButton
 
 func _ready() -> void:
 	root=Control.new(); root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); root.mouse_filter=Control.MOUSE_FILTER_IGNORE; add_child(root)
@@ -99,6 +109,16 @@ func _ready() -> void:
 	hold_panel=_panel();root.add_child(hold_panel);var hs:=_padded_stack(hold_panel,22)
 	hold_label=_label("",22);hs.add_child(hold_label);hold_bar=ProgressBar.new();hold_bar.show_percentage=false;hold_bar.custom_minimum_size.y=12;hs.add_child(hold_bar)
 	var fill:=StyleBoxFlat.new();fill.bg_color=Color("c5a25d");hold_bar.add_theme_stylebox_override("fill",fill);hold_panel.hide()
+	combat_panel=_panel();combat_panel.add_theme_stylebox_override("panel",StyleBoxEmpty.new());root.add_child(combat_panel)
+	var cs:=_padded_stack(combat_panel,4);cs.add_theme_constant_override("separation",5)
+	health_bar=_combat_meter(cs,"汤和",100,"b8bdb0")
+	stamina_bar=_combat_meter(cs,"气力",100,"bd9e62")
+	barrier_bar=_combat_meter(cs,"挡板",120,"899fa5")
+	ally_status=_label("",14);ally_status.modulate=Color("d9c59f");cs.add_child(ally_status)
+	rescue_bar=ProgressBar.new();rescue_bar.show_percentage=false;rescue_bar.custom_minimum_size=Vector2(190,5);cs.add_child(rescue_bar);rescue_bar.hide()
+	combat_panel.hide()
+	combat_task=_label("",18);combat_task.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;combat_task.add_theme_font_override("font",story_font);root.add_child(combat_task);combat_task.hide()
+	combat_controls=_label("",14);combat_controls.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;combat_controls.modulate=Color("abb5b7");root.add_child(combat_controls);combat_controls.hide()
 	scrim=ColorRect.new();scrim.color=Color(0.02,0.035,0.05,0.46);scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);root.add_child(scrim)
 	menu_shade=_shade("shader_type canvas_item;void fragment(){float a=(1.0-smoothstep(0.25,0.78,UV.x))*0.88;COLOR=vec4(0.012,0.024,0.037,a);}")
 	menu=_panel();menu.add_theme_stylebox_override("panel",StyleBoxEmpty.new());root.add_child(menu)
@@ -120,6 +140,7 @@ func _ready() -> void:
 	var volume_row:=HBoxContainer.new();options.add_child(volume_row);volume_row.add_child(_label("音量",14))
 	var volume:=HSlider.new();volume.min_value=0;volume.max_value=1;volume.step=0.05;volume.value=0.65;volume.size_flags_horizontal=Control.SIZE_EXPAND_FILL;volume.value_changed.connect(func(v):volume_changed.emit(v));volume_row.add_child(volume)
 	var motion:=CheckButton.new();motion.text="减少镜头晃动";motion.toggled.connect(func(v):motion_changed.emit(v));options.add_child(motion)
+	assist_toggle=CheckButton.new();assist_toggle.text="宽容战斗（更宽的格挡时机，减轻来敌伤害）";assist_toggle.toggled.connect(func(v):assist_changed.emit(v));options.add_child(assist_toggle)
 	journal_panel=_panel();root.add_child(journal_panel);var js:=_padded_stack(journal_panel,28)
 	var jh:=HBoxContainer.new();js.add_child(jh);var jt:=_label("行记 · 留下的话",26);jt.size_flags_horizontal=Control.SIZE_EXPAND_FILL;jh.add_child(jt)
 	add_button(jh,"返回 Esc",func():journal_requested.emit())
@@ -144,6 +165,14 @@ func _padded_stack(parent:Control,padding:int)->VBoxContainer:
 
 func _label(text:String,size:int)->Label:
 	var label:=Label.new();label.text=text;label.add_theme_font_size_override("font_size",size);label.mouse_filter=Control.MOUSE_FILTER_IGNORE;return label
+
+func _combat_meter(parent: Control, title: String, maximum: float, color: String) -> ProgressBar:
+	var row:=HBoxContainer.new();parent.add_child(row)
+	var caption:=_label(title,13);caption.custom_minimum_size.x=44;row.add_child(caption)
+	var meter:=ProgressBar.new();meter.max_value=maximum;meter.show_percentage=false;meter.custom_minimum_size=Vector2(190,7);meter.size_flags_vertical=Control.SIZE_SHRINK_CENTER
+	var fill:=StyleBoxFlat.new();fill.bg_color=Color(color);meter.add_theme_stylebox_override("fill",fill)
+	var background:=StyleBoxFlat.new();background.bg_color=Color(0.12,0.17,0.19,0.85);meter.add_theme_stylebox_override("background",background)
+	row.add_child(meter);return meter
 
 func add_button(parent:Control,text:String,callback:Callable,gold:bool=false)->Button:
 	var button:=Button.new();button.text=text;button.alignment=HORIZONTAL_ALIGNMENT_LEFT;button.pressed.connect(callback)
@@ -173,9 +202,14 @@ func _layout()->void:
 	return_button.position=Vector2(margin,v.y-74)
 	toast_label.position=Vector2(margin,v.y-205 if current_phase=="hold" else v.y-105);toast_label.size=Vector2(v.x-margin*2,40)
 	objective.custom_minimum_size.x=minf(850,v.x-340)
+	combat_panel.position=Vector2(margin,v.y-177);combat_panel.size=Vector2(265,130)
+	combat_task.position=Vector2(margin,30);combat_task.size=Vector2(v.x-margin*2,35)
+	combat_controls.position=Vector2(margin,v.y-42);combat_controls.size=Vector2(v.x-margin*2,28)
+	if current_phase=="combat":toast_label.position.y=v.y-95
 
 func show_menu(has_save:bool,message:String="")->void:
 	is_menu=true;scrim.show();menu.show();continue_button.disabled=not has_save;dialogue.hide();hold_panel.hide();return_button.hide();toast_label.hide()
+	combat_panel.hide();combat_task.hide();combat_controls.hide()
 	dialogue_shade.hide();menu_shade.show();scene_hud.hide();scene_header.hide();scrim.color=Color(0.02,0.035,0.05,0.10)
 	if not message.is_empty():menu_message.text=message
 	if has_save:continue_button.grab_focus()
@@ -205,12 +239,14 @@ func _process(delta:float)->void:
 
 func show_note(title:String,body:String,button_text:String="继续")->void:
 	current_phase="note";dialogue.show();hold_panel.hide();return_button.hide();clear_actions();page.text=""
+	combat_panel.hide();combat_task.hide();combat_controls.hide()
 	dialogue_shade.show()
 	text(title,body);add_button(actions,button_text,func():close_requested.emit());_layout()
 
 func show_campaign(campaign:TangheCampaign)->void:
 	current_phase=campaign.state["phase"];clear_actions();hold_panel.hide();return_button.hide();dialogue.show();page.text=""
-	dialogue_shade.visible=current_phase not in ["explore","hold"]
+	combat_panel.hide();combat_task.hide();combat_controls.hide();inventory.show()
+	dialogue_shade.visible=current_phase not in ["explore","combat"]
 	objective.visible=current_phase=="explore"
 	if current_phase!="hold":battle_still.hide()
 	match current_phase:
@@ -236,8 +272,15 @@ func show_campaign(campaign:TangheCampaign)->void:
 				btn.disabled=not available
 				if not available:btn.text="尚未解锁 · "+choice["label"];btn.tooltip_text="需要本幕发现的线索。" if choice.has("requires_clue") else "只有守城曾失守时，才会想到这句话。"
 			add_button(actions,"再看看四周",func():close_requested.emit())
-		"hold":
-			dialogue.hide();hold_panel.show();hold_label.text="按住空格或鼠标左键 · 守住"+{"east":"东门","south":"南门","north":"北门"}[campaign.state["selected_gate"]]
+		"combat_ready":
+			var gate:String=campaign.state["selected_gate"]
+			var supported:=campaign.gate_supported(gate)
+			var supporters:Dictionary={"east":"乡亲们","south":"王福的亲兵","north":"援军"}
+			var body:String="来敌从外墙攀上来了。挡住他们，也别忘了身后的人。\n"+supporters[gate]+"带着木板来了，会帮你撑住侧面。" if supported else "来敌从外墙攀上来了。这一处，先由你亲自挡住。\n看清刀的起手，再还击；有人受伤时，回身接他下去。"
+			text("你站在"+TangheGuardEncounter.GATE_NAMES[gate]+"前",body,"WASD 移动 · 左键 / U 攻击 · 右键 / F 格挡 · 空格闪避 · 按住 R 蓄力 · 靠近按住 E 救援",true)
+			add_button(actions,"拔剑，守住这一处  Enter",func():primary_requested.emit(),true)
+			if int(campaign.state["encounter"].get("attempt",0))>0:page.text="再回到这一处"
+		"combat":dialogue.hide();dialogue_shade.hide()
 		"result":
 			var beats:=campaign.result_lines();var index:=int(campaign.state["result_beat"])
 			if index<beats.size():text(beats[index]["speaker"],beats[index]["text"]);page.text="%d / %d" % [index+1,beats.size()+1]
@@ -248,6 +291,30 @@ func show_campaign(campaign:TangheCampaign)->void:
 			text(ending["title"],ending["text"],"你望见了他们，你就有责任守住他们。",true)
 			add_button(actions,"看完这段守望 · 史实与署名",func():credits_requested.emit(),true)
 			add_button(actions,"回到标题",func():menu_requested.emit())
+	_layout()
+
+func show_combat(battle: TangheGuardEncounter) -> void:
+	current_phase="combat";dialogue.hide();dialogue_shade.hide();hold_panel.hide();clear_actions()
+	combat_panel.show();combat_task.show();combat_controls.show();inventory.hide();objective.hide()
+	combat_controls.text="左键 / U  攻击     F / 右键  格挡     空格  闪避     R  蓄力     E  救援"
+	update_combat(battle,"");_layout()
+
+func update_combat(battle: TangheGuardEncounter, caption: String) -> void:
+	health_bar.value=battle.health;stamina_bar.value=battle.stamina;barrier_bar.value=battle.barrier_health
+	combat_task.text="守住"+TangheGuardEncounter.GATE_NAMES[battle.gate]+"  ·  挡下来敌 %d / %d" % [battle.defeated,TangheGuardEncounter.ENEMY_COUNT]
+	if battle.wounded and not battle.rescued:
+		ally_status.text="伤者还在墙上 · 靠近按住 E";rescue_bar.visible=true;rescue_bar.value=battle.rescue_progress*100
+		if caption.is_empty():caption="回身接他下去。挡板还在替你争时间。"
+	else:
+		ally_status.text="伤者已撤离" if battle.rescued else "有人在你身后";rescue_bar.hide()
+	toast_label.text=caption
+
+func show_combat_failure(reason: String) -> void:
+	current_phase="combat_failed";combat_panel.hide();combat_task.hide();combat_controls.hide()
+	dialogue.show();dialogue_shade.show();clear_actions();page.text=""
+	text("再回到那一处",reason,"前面留下的承诺还在。喘一口气，回到这次守点。",true)
+	add_button(actions,"回到守点  Enter",func():primary_requested.emit(),true)
+	add_button(actions,"歇一会儿  Esc",func():menu_requested.emit())
 	_layout()
 
 func show_journal(entries:Array,title:String="行记 · 留下的话")->void:

@@ -3,6 +3,8 @@ extends SceneTree
 var passed:=0
 var failed:=0
 var tested_routes:=0
+var scene_checks_finished:=false
+const CombatDriver = preload("res://tests/combat_driver.gd")
 
 func check(label:String,result:bool)->void:
 	if result:passed+=1
@@ -16,7 +18,7 @@ func decision(c:TangheCampaign)->void:
 	var guard:=0
 	while c.state["phase"]=="dialogue" and guard<100:c.next_line();guard+=1
 
-func route(first:String,second:String,third:String,gate:String,clues:bool=true)->TangheCampaign:
+func route(first:String,second:String,third:String,gate:String,clues:bool=true,settle:bool=true)->TangheCampaign:
 	var c:=TangheCampaign.new()
 	if clues:c.collect("edict")
 	decision(c);check("palace "+first,c.choose(first));c.advance()
@@ -25,7 +27,13 @@ func route(first:String,second:String,third:String,gate:String,clues:bool=true)-
 	if clues:c.collect("inscribed_stone")
 	decision(c);check("village "+third,c.choose(third));c.advance()
 	if clues:c.collect("wall_name")
-	decision(c);check("gate "+gate,c.choose(gate));c.finish_watch();return c
+	decision(c);check("gate "+gate,c.choose(gate))
+	if settle:
+		var battle:=TangheGuardEncounter.new();battle.configure(gate,c.gate_supported(gate));battle.begin()
+		check("route enters actual encounter",c.begin_watch())
+		check("route wins through combat operations",CombatDriver.finish(battle))
+		check("route settles earned victory",c.finish_watch(battle))
+	return c
 
 func test_spec()->void:
 	var cases:Array=[
@@ -130,6 +138,9 @@ func test_scene()->void:
 	service.campaign.reset()
 	var scene=load("res://scenes/main.tscn").instantiate();root.add_child(scene)
 	await process_frame
+	check("production controller initialized",scene.get("world")!=null and scene.get("ui")!=null)
+	if scene.get("world")==null or scene.get("ui")==null:
+		scene.queue_free();service.save_path=old;return
 	check("title pauses world",scene.ui.is_menu and not scene.world.input_enabled)
 	scene._start_fresh();scene._close_note()
 	var z:float=scene.world.player.position.z
@@ -150,13 +161,28 @@ func test_scene()->void:
 	scene.world.build(scene.campaign.current_act(),scene.campaign)
 	check("reloaded NPC is not auto-triggered again",scene.world.triggered.has("eunuch") and int(scene.campaign.state["read_line"])==1)
 	scene._close_note()
-	var watch:=route("wait","bring_along","listen","south")
-	watch.state["phase"]="hold";watch.state["gate_outcomes"]={};scene.campaign.state=watch.state.duplicate(true)
+	var watch:=route("wait","bring_along","listen","south",true,false)
+	scene.campaign.state=watch.state.duplicate(true)
 	scene.world.build(scene.campaign.current_act(),scene.campaign);scene._render()
-	scene.hold_progress=9.99;Input.action_press("hold_watch");scene._process(0.03);Input.action_release("hold_watch")
-	check("hold input completes production scene",scene.campaign.state["phase"]=="result")
+	var enter:=InputEventKey.new();enter.keycode=KEY_ENTER;enter.physical_keycode=KEY_ENTER;enter.pressed=true;Input.parse_input_event(enter)
+	await process_frame
+	enter=InputEventKey.new();enter.keycode=KEY_ENTER;enter.physical_keycode=KEY_ENTER;enter.pressed=false;Input.parse_input_event(enter)
+	await physics_frame
+	check("normal Enter begins mainline combat",scene.encounter!=null and scene.campaign.state["phase"]=="combat")
+	for i in range(15):await physics_frame
+	var clock:float=scene.encounter.elapsed
+	var hp:float=scene.encounter.health
+	scene._open_menu()
+	for i in range(12):await physics_frame
+	check("pause freezes combat time and damage",scene.encounter.elapsed==clock and scene.encounter.health==hp)
+	scene._resume_game()
+	var combat_frames:=0
+	while scene.campaign.state["phase"]=="combat" and scene.encounter.status=="active" and combat_frames<9000:
+		CombatDriver.apply_actions(CombatDriver.controls(scene.encounter));await physics_frame;combat_frames+=1
+	CombatDriver.apply_actions({})
+	check("real inputs win the production encounter",scene.campaign.state["phase"]=="result" and scene.campaign.state["combat_report"].get("rescues",0)==1)
 	check("result visible",scene.ui.dialogue.visible and "天亮" in scene.ui.speaker.text)
-	check("watch camera sees defenders instead of beacon",scene.world.target_camera.y>4)
+	check("watch camera frames the actual aftermath",scene.world.combat_stage!=null and scene.world.combat_stage.dawn_time>=0)
 	var final:=route("show_edict","bring_along","listen","north")
 	final.advance();decision(final);final.choose("lights")
 	scene.campaign.state=final.state.duplicate(true);scene.world.build(scene.campaign.current_act(),scene.campaign);scene._render()
@@ -169,9 +195,11 @@ func test_scene()->void:
 	var test_path:String=service.save_path;scene.queue_free();await create_timer(0.2).timeout;await process_frame
 	for suffix in ["",".bak",".tmp"]:DirAccess.remove_absolute(test_path+suffix)
 	DirAccess.remove_absolute(test_path.get_base_dir());service.save_path=old
+	scene_checks_finished=true
 
 func run()->void:
 	test_spec();test_routes();test_reading();test_persistence()
 	await test_scene()
+	check("production scene checks finished",scene_checks_finished)
 	print("TangHe verification: %d passed, %d failed, %d complete choice routes" % [passed,failed,tested_routes])
 	quit(0 if failed==0 else 1)

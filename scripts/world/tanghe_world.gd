@@ -36,6 +36,7 @@ var battle_arrows: Array[MeshInstance3D] = []
 var signal_fires: Array[MeshInstance3D] = []
 var window_lights: Array[MeshInstance3D] = []
 var ending_clock := -1.0
+var combat_stage: TangheGateStage
 
 func _ready() -> void:
 	geometry = Node3D.new(); add_child(geometry)
@@ -48,6 +49,9 @@ func _ready() -> void:
 	camera = Camera3D.new(); camera.fov = 47; camera.far = 180; add_child(camera); camera.make_current()
 
 func build(act: Dictionary, story: TangheCampaign) -> void:
+	if combat_stage != null: combat_stage.set_paused(false)
+	combat_stage = null
+	actor.clear_combat_pose()
 	campaign = story; stage = act["world"]; points = act["interactions"]
 	for parent in [geometry, dynamic]:
 		for child in parent.get_children(): parent.remove_child(child); child.queue_free()
@@ -337,6 +341,10 @@ func mark_found(id: String) -> void:
 	triggered[id] = true
 
 func focus(point_id: String) -> void:
+	if combat_stage != null and campaign.state["phase"] == "result" and int(campaign.state["act_index"]) == 3:
+		focused = true
+		if combat_stage.dawn_time < 0: combat_stage.dawn()
+		return
 	focus_id = point_id; focused = true
 	actor.visible = true
 	var point := campaign.find_interaction(point_id)
@@ -366,25 +374,21 @@ func title_view() -> void:
 	target_camera=Vector3(-4.5,3.1,11.6)
 	target_look=Vector3(0.0,1.8,-7)
 
-func battle(progress: float) -> void:
-	focused = true
-	actor.visible = true
-	var x: float = {"east": -8.0, "south": 0.0, "north": 8.0}.get(campaign.state["selected_gate"], 0.0)
-	target_camera = Vector3(x + 3.5, 3.8, -1.5 - progress*1.7)
-	target_look = Vector3(x, 0.9, -12.0 - progress*10.0)
-	shake = 0 if reduced_motion else 0.04 + sin(progress*24)*0.025
-	actor.gesture = 0.5
-	player.position = Vector3(x, 0.02, -8.5)
-	for i in range(battle_arrows.size()):
-		var arrow:=battle_arrows[i]
-		var t:=fmod(elapsed*0.55+i*0.173,1.0)
-		arrow.visible=progress>0.15
-		arrow.position=Vector3(x+sin(i*8.3)*9,2.0+sin(t*PI)*3.5,-28+t*21)
-		arrow.rotation.x=-0.3+0.6*t
-	for i in range(signal_fires.size()):signal_fires[i].scale.y=0.85+sin(elapsed*7+i)*0.18
-	if progress>0.8:
-		sun.light_energy=lerpf(0.16,0.7,(progress-0.8)*5)
-		sun.light_color=Color("d3b992")
+func enter_encounter(battle: TangheGuardEncounter) -> void:
+	if combat_stage != null:
+		combat_stage.set_paused(false)
+		dynamic.remove_child(combat_stage);combat_stage.queue_free();combat_stage = null
+	for child in dynamic.get_children():
+		dynamic.remove_child(child);child.queue_free()
+	for label in labels.values(): label.hide()
+	people.clear()
+	actor.rotation = Vector3.ZERO;actor.visible = true;actor.seated = false
+	focused = true;input_enabled = false;yaw = 0
+	combat_stage = TangheGateStage.new();dynamic.add_child(combat_stage)
+	combat_stage.build(self,battle)
+
+func pause_encounter(value: bool) -> void:
+	if combat_stage != null: combat_stage.set_paused(value)
 
 func ending(id: String) -> void:
 	focused = true
@@ -451,13 +455,17 @@ func show_choice(id:String)->void:
 			tween.tween_callback(func():npc.moving=false)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not input_enabled: return
+	if not input_enabled and (combat_stage == null or combat_stage.paused): return
 	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
 		yaw -= event.relative.x*0.005; pitch = clampf(pitch + event.relative.y*0.004,0.12,0.8)
-	if event.is_action_pressed("interact") and not nearest.is_empty(): approached.emit(nearest)
+	if input_enabled and event.is_action_pressed("interact") and not nearest.is_empty(): approached.emit(nearest)
 
 func _physics_process(delta: float) -> void:
 	if player == null: return
+	if combat_stage != null:
+		if not combat_stage.paused: elapsed += delta
+		_update_camera(delta)
+		return
 	elapsed += delta
 	if ending_clock>=0:
 		ending_clock+=delta
