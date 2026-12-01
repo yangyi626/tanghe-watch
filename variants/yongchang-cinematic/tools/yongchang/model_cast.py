@@ -166,7 +166,7 @@ def costume(i,rig):
             bind(obj,rig,bone.name)
 
 
-def gesture(rig,name,source,target,side,closed):
+def gesture(rig,name,source,target,side,closed,lean=0):
     """Aim the wrist by rotating both arm segments in armature space."""
     scene=bpy.context.scene
     ad=rig.animation_data
@@ -176,6 +176,14 @@ def gesture(rig,name,source,target,side,closed):
     hand=rig.pose.bones["wrist."+side]
     for f,t in [(1,0),(12,.25),(25,1),(37,1),(50,0)]:
         scene.frame_set(f)
+        if lean:
+            spine=rig.pose.bones["spine01"]
+            pose=spine.matrix.copy()
+            pose=Quaternion((1,0,0),math.radians(lean*t)).to_matrix().to_4x4() @ pose
+            pose.translation=spine.head
+            spine.matrix=pose
+            spine.keyframe_insert(data_path="rotation_quaternion",frame=f)
+            bpy.context.view_layer.update()
         goal=hand.head.lerp(Vector(target),t)
         for _ in range(9):
             for joint in ["lowerarm01.","upperarm01."]:
@@ -299,6 +307,14 @@ def build(i, variant=False):
             12:("GatherPack","Sit",(-.15,-.31,.85)),
         }[i]
         gesture(rig,name,base,target,"R",.67)
+    if not variant and i in (6,7,8,9):
+        name,target,lean={
+            6:("TakeHand",(-.13,-.44,1.08),8),
+            7:("ReachBelow",(-.15,-.43,.86),36),
+            8:("BraceDoor",(-.25,-.21,1.40),15),
+            9:("ReachAbove",(-.13,-.31,1.53),-8),
+        }[i]
+        gesture(rig,name,"Wait",target,"R",.52,lean)
     ad.action=None
     for t in ad.nla_tracks:
         t.mute=False

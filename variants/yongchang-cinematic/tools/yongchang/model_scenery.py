@@ -323,9 +323,29 @@ def architecture(i):
         for x,h in ((-1.48,1.23),(-.79,.63),(.64,.37),(1.36,.98)):
             masonry(.70,h,0,.57,cx=x)
         for j in range(8): chip((rng.uniform(-1.2,1.2),rng.uniform(-.9,-.28),0),rng.uniform(.13,.34),STONE)
+        before=set(bpy.context.scene.objects)
+        vessel("Basket")
+        for x,y,z,r in [(-.07,0,.15,.08),(.06,.03,.17,.075),(.01,-.06,.21,.06)]:
+            chip((x,y,z),r,STONE)
+        basket=parent_parts(set(bpy.context.scene.objects)-before,"StoneBasket",(0,0,0))
+        basket.location=(.68,.35,-.42)
+        basket.scale=(1.5,1.5,1.5)
     elif i==18:
         archive(1.11,1.35,0,True)
-        beam("Fallen lintel",(-1.27,-.2,.08),(.90,-.51,.75),.15,.19)
+        for side in (-1,1):
+            masonry(.44,1.35,0,.68,cx=side*1.33)
+            for j in range(6):
+                x=(j+.5)*1.10/6
+                h=1.35+math.sqrt(1.11**2-(x+.09)**2)
+                block("Door board",(side*x,0,h/2),(.177,.16,h),WOOD)
+            for z in (.39,1.64):
+                block("Cross rail",(side*.55,-.11,z),(1.02,.08,.10),WOOD2)
+            block("Bar rest",(side*.70,-.17,1.04),(.12,.22,.08),TRIM)
+            block("Bar keeper",(side*.70,-.265,1.12),(.12,.04,.19),TRIM)
+        before=set(bpy.context.scene.objects)
+        block("Oak crossbar",(0,-.166,1.15),(1.83,.132,.14),WOOD2)
+        parent_parts(set(bpy.context.scene.objects)-before,"GateBar",(0,-.166,1.15))
+        beam("Fallen lintel",(-1.39,-.28,.05),(-.90,-.51,.40),.15,.19)
     elif i==19:
         stairs(True)
         beam("Split stringer",(-.53,.5,.18),(.86,1.28,.49),.15,.14)

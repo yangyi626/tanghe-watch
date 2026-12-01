@@ -2,6 +2,8 @@
 
 此工程从 QIN.EXE 的 `shouwang-yongchang` 工作区迁入 `tanghe-watch` 的 **`yongchang-cinematic-desktop` 分支**。保持独立，不合入 `main`，也不与根目录《守望·汤和》的规则、存档和发布包混用。
 
+当前 **`yongchang-modeling-workshop`** 从上述体验分支建立，补齐六组模型更新及制作资料；[制作流程与逐轮打磨](docs/shouwang-yongchang/MODELING_WORKFLOW.md)、[本轮验证](docs/shouwang-yongchang/MODELING_VALIDATION.md)及[同步清单](../../docs/branches/YONGCHANG_MODELING.md)均随分支交付。电影写实品质仍待人工验收。
+
 目标：电影写实的明代场景、真实材质与自然光；第一人称探索，关键段落切电影镜头；电脑下载版优先。**当前仅第一幕南京宫廷样章可玩，现有模型、动作、灯光与语音覆盖仍需打磨，尚未达到该画面目标。** 后四幕数据、模型和制作工具的存在不代表后四幕已完成。
 
 [来源与技术差异](../../docs/branches/YONGCHANG_CINEMATIC.md) · [建模任务与接入约定](docs/shouwang-yongchang/MODELING_HANDOFF.md) · [62 项制作清单](docs/shouwang-yongchang/MODELING_ASSETS.csv) · [素材来源](docs/shouwang-yongchang/ASSET_CREDITS.md)
