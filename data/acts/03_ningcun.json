@@ -14,7 +14,11 @@
       "id": "inscribed_stone",
       "kind": "clue",
       "label": "井边刻字的石头",
-      "position": [-4, 0, -1],
+      "position": [
+        -4,
+        0,
+        -1
+      ],
       "text": "洪武十年，倭寇至，无人救。\n他们等过一次，没等到。",
       "memory": "stone_fragment"
     },
@@ -22,21 +26,33 @@
       "id": "grandma",
       "kind": "npc",
       "label": "老婆婆",
-      "position": [3, 0, 2],
+      "position": [
+        3,
+        0,
+        2
+      ],
       "text": "上回朝廷来人，说要修墙，把我家的石头搬走了。墙没修起来，石头也没还。"
     },
     {
       "id": "child",
       "kind": "npc",
       "label": "孩子",
-      "position": [5, 0, -3],
+      "position": [
+        5,
+        0,
+        -3
+      ],
       "text": "……（他跑开了，但在远处停下来看你。）"
     },
     {
       "id": "chen_da",
       "kind": "story",
       "label": "里正陈大",
-      "position": [0, 0, -7],
+      "position": [
+        0,
+        0,
+        -7
+      ],
       "text": ""
     }
   ],
@@ -65,7 +81,9 @@
       "id": "return_stones",
       "label": "先把老婆婆的石头还回来，再谈修墙",
       "result": "汤和让亲兵当场去找石头，找不回来的用军队石料补。\n几天后，乡亲们主动来帮忙修墙。",
-      "flags": { "east_support": true }
+      "flags": {
+        "east_support": true
+      }
     },
     {
       "id": "promise_later",
@@ -76,10 +94,13 @@
     {
       "id": "listen",
       "label": "带我去听他们说",
-      "result": "汤和亲自去每家每户，三天后百姓主动来修墙。\n修墙晚了三天，但每个缺口旁边都有人主动守。",
+      "result": "汤和亲自去每家每户，三天后百姓主动来修墙。\n修墙晚了三天，但东门那边，有更多人愿意站出来。",
       "requires_clue": "inscribed_stone",
       "gold": true,
-      "flags": { "all_neighbors": true }
+      "flags": {
+        "east_support": true,
+        "community_trust": true
+      }
     }
   ]
 }

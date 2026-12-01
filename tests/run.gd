@@ -1,104 +1,155 @@
 extends SceneTree
-## Headless smoke tests. Run with:
-##   godot --headless --path . --script tests/run.gd
-## Exit code 0 = all pass.
+## Independent route, file and actual scene tests; never uses the player's user directory.
+var passed:=0
+var failed:=0
+var tested_routes:=0
 
-var passed := 0
-var failed := 0
+func check(label:String,result:bool)->void:
+	if result:passed+=1
+	else:failed+=1;printerr("FAIL: ",label)
 
-func check(label: String, result: bool) -> void:
-	if result:
-		print("PASS  ", label)
-		passed += 1
-	else:
-		printerr("FAIL  ", label)
-		failed += 1
+func _initialize()->void:
+	call_deferred("run")
 
-func _init() -> void:
-	var c := TangheCampaign.new()
+func decision(c:TangheCampaign)->void:
+	c.begin_dialogue()
+	var guard:=0
+	while c.state["phase"]=="dialogue" and guard<100:c.next_line();guard+=1
 
-	# Initial state
-	check("initial act 0", int(c.state["act_index"]) == 0)
-	check("initial phase explore", c.state["phase"] == "explore")
-	check("no memories on start", c.state["memories"].is_empty())
+func route(first:String,second:String,third:String,gate:String,clues:bool=true)->TangheCampaign:
+	var c:=TangheCampaign.new()
+	if clues:c.collect("edict")
+	decision(c);check("palace "+first,c.choose(first));c.advance()
+	if clues:c.collect("sandals")
+	decision(c);check("road "+second,c.choose(second));c.advance()
+	if clues:c.collect("inscribed_stone")
+	decision(c);check("village "+third,c.choose(third));c.advance()
+	if clues:c.collect("wall_name")
+	decision(c);check("gate "+gate,c.choose(gate));c.finish_watch();return c
 
-	# Act 1: collect edict, gold choice
-	check("collect edict", c.collect("edict"))
-	check("edict in memories", "edict" in c.state["memories"])
-	check("collect duplicate fails", not c.collect("edict"))
-	check("begin_dialogue", c.begin_dialogue())
-	check("next_line advances line 1", c.next_line() and int(c.state["line"]) == 1)
-	check("next_line advances line 2", c.next_line() and int(c.state["line"]) == 2)
-	# Last next_line: still returns true but switches phase to decision.
-	check("next_line triggers decision", c.next_line() and c.state["phase"] == "decision")
-	check("gold choice available", c.choice_available({"id": "show_edict", "requires_clue": "edict"}))
-	check("gold choice locked without clue", not c.choice_available({"id": "show_edict", "requires_clue": "other_clue"}))
-	check("choose show_edict", c.choose("show_edict"))
-	check("phase is result", c.state["phase"] == "result")
-	check("imperial_aid flag set", c.state["flags"].get("imperial_aid", false))
+func test_spec()->void:
+	var cases:Array=[
+		["wait","ignore","listen","east",["held","overrun","overrun"]],
+		["volunteer","bring_along","listen","east",["held","supported","overrun"]],
+		["show_edict","bring_along","listen","south",["supported","held","supported"]],
+		["show_edict","bring_along","listen","north",["supported","supported","held"]],
+		["wait","ignore","promise_later","south",["overrun","held","overrun"]],
+		["wait","give_money","listen","east",["held","supported","overrun"]]]
+	for row in cases:
+		var c:=route(row[0],row[1],row[2],row[3])
+		for i in range(3):check("SPEC concrete gate result",c.state["gate_outcomes"][["east","south","north"][i]]==row[4][i])
+	var legacy:=TangheCampaign.new();legacy.state["flags"]["all_neighbors"]=true
+	for gate in ["east","south","north"]:check("removed flag has no effect",not legacy.gate_supported(gate))
+	var listen:=route("wait","ignore","listen","north")
+	check("listen records narrative trust",listen.state["flags"].get("community_trust",false))
+	check("listen cannot summon northern reinforcements",not listen.gate_supported("north"))
 
-	# Act 2
-	check("advance to act 2", c.advance())
-	check("act_index is 1", int(c.state["act_index"]) == 1)
-	check("begin dialogue act 2", c.begin_dialogue())
-	c.next_line(); c.next_line(); c.next_line()
-	check("choose bring_along", c.choose("bring_along"))
-	check("wang_fu flag", c.state["flags"].get("wang_fu", false))
+func test_routes()->void:
+	var endings:Dictionary={}
+	for first in ["volunteer","wait","show_edict"]:
+		for second in ["bring_along","give_money","ignore"]:
+			for third in ["return_stones","promise_later","listen"]:
+				for gate in ["east","south","north"]:
+					var c:=route(first,second,third,gate)
+					tested_routes+=1
+					check("one personally held gate",c.state["gate_outcomes"].values().count("held")==1)
+					check("edict summons north independently",c.gate_supported("north")== (first=="show_edict"))
+					check("Wang Fu support is independent",c.gate_supported("south")== (second!="ignore"))
+					check("village support is independent",c.gate_supported("east")== (third!="promise_later"))
+					check("no repeated watch settlement",not c.finish_watch())
+					check("hidden requires tangible memories",c.hidden_ending_unlocked()==(first=="show_edict" and third!="promise_later"))
+					check("wall clue produces arrow after watch","folded_arrow" in c.state["memories"])
+					c.advance();decision(c)
+					for answer in ["lights","retire","alone"]:
+						var final:=TangheCampaign.new();check("JSON snapshot restore",final.restore(JSON.parse_string(JSON.stringify(c.state))))
+						if answer=="alone" and not final.has_loss():check("unwarranted loss answer locked",not final.choose(answer));continue
+						check("final answer accepted",final.choose(answer))
+						var expected:String="friendship" if final.hidden_ending_unlocked() else answer
+						check("ending matches history and answer",final.state["ending"]==expected)
+						check("final answer retained",final.state["final_answer"]==answer)
+						endings[final.state["ending"]]=true
+	check("all four endings reached",endings.size()==4)
+	var missing:=route("wait","ignore","promise_later","south",false)
+	check("no phantom objects on ordinary route",missing.state["memories"].is_empty())
 
-	# Act 3
-	check("advance to act 3", c.advance())
-	c.begin_dialogue(); c.next_line(); c.next_line(); c.next_line()
-	check("listen locked without clue", not c.choice_available({"id": "listen", "requires_clue": "inscribed_stone", "gold": true}))
-	check("choose promise_later", c.choose("promise_later"))
+func test_reading()->void:
+	var c:=TangheCampaign.new()
+	check("future object blocked",not c.collect("sandals"))
+	check("locked gold cannot be chosen",not c.choose("show_edict"))
+	check("actual reading opens",c.interact("edict"))
+	check("reading state persists",c.state["phase"]=="reading")
+	var restored:=TangheCampaign.new();check("reading JSON restore",restored.restore(JSON.parse_string(JSON.stringify(c.state))))
+	check("reading content recovered",restored.current_line()["text"]==c.current_line()["text"])
+	while c.state["phase"]=="reading":c.next_line()
+	check("reading returns to exploration",c.state["phase"]=="explore")
+	check("repeat pickup cannot duplicate memory",not c.collect("edict"))
+	c.begin_dialogue()
+	while not c.current_line().has("probe"):c.next_line()
+	var reply:=c.ask();check("authored probe reveals reply",not reply.is_empty())
+	check("probe cannot settle twice",c.ask().is_empty())
+	check("revealed reply restored",restored.restore(JSON.parse_string(JSON.stringify(c.state))) and reply in restored.current_line()["text"])
+	check("journal retains encounter",not c.journal().is_empty())
+	var legacy:=TangheCampaign.new()
+	var snapshot:=legacy.state.duplicate(true)
+	snapshot["schema"]=1;snapshot["phase"]="dialogue";snapshot["line"]=0;snapshot["asked"]=["palace:0"]
+	check("upstream save migrates",legacy.restore(snapshot))
+	check("legacy revealed line retains its reply",legacy.current_line().has("probe") and legacy.current_line()["reply"] in legacy.current_line()["text"])
 
-	# Act 4 (hold)
-	check("advance to act 4", c.advance())
-	c.begin_dialogue(); c.next_line(); c.next_line()
-	check("choose south gate", c.choose("south"))
-	check("phase is hold", c.state["phase"] == "hold")
-	check("south gate supported (wang_fu)", c.gate_supported("south"))
-	check("finish_watch", c.finish_watch())
-	check("south held", c.state["gate_outcomes"].get("south", "") == "held")
-	check("has_loss true", c.has_loss())
+func test_persistence()->void:
+	var service=root.get_node("CampaignState")
+	var original_path:String=service.save_path
+	var path:="user://test_%s/route.json" % Time.get_ticks_usec()
+	var c:=route("wait","bring_along","listen","north")
+	check("real file write",service.write_state(c.state,path)==OK)
+	var next:=c.state.duplicate(true);next["play_seconds"]=42.0
+	check("replace real save and keep backup",service.write_state(next,path)==OK and FileAccess.file_exists(path+".bak"))
+	service.save_path=path
+	check("read actual serialized file",service.load_game() and float(service.campaign.state["play_seconds"])==42)
+	var file:=FileAccess.open(path,FileAccess.WRITE);file.store_string("{broken");file.close()
+	check("recover actual backup after truncated main",service.load_game() and service.recovered_backup)
+	check("write after recovery",service.save_game()==OK)
+	check("backup remains valid",TangheCampaign.new().restore(JSON.parse_string(FileAccess.get_file_as_string(path+".bak"))))
+	var bad:=c.state.duplicate(true);bad["act_index"]=0.5
+	check("fractional indices rejected",not c.restore(bad))
+	bad=c.state.duplicate(true);bad["flags"]["east_support"]="yes"
+	check("malformed flags rejected",not c.restore(bad))
+	bad=c.state.duplicate(true);bad["choices"]["palace"]="fake"
+	check("unknown saved choices rejected",not c.restore(bad))
+	check("write failure reported",service.write_state(c.state,path.get_base_dir())!=OK)
+	for suffix in ["",".bak",".tmp"]:DirAccess.remove_absolute(path+suffix)
+	DirAccess.remove_absolute(path.get_base_dir());service.save_path=original_path
 
-	# Act 5
-	check("advance to act 5", c.advance())
-	c.begin_dialogue(); c.next_line()
-	check("alone choice available (has_loss)", c.choice_available({"id": "alone", "requires_loss": true}))
-	check("choose alone", c.choose("alone"))
-	check("phase ending", c.state["phase"] == "ending")
-	check("ending is alone", c.state["ending"] == "alone")
+func test_scene()->void:
+	var service=root.get_node("CampaignState");var old:String=service.save_path
+	service.save_path="user://test_scene_%s/save.json" % Time.get_ticks_usec()
+	service.campaign.reset()
+	var scene=load("res://scenes/main.tscn").instantiate();root.add_child(scene)
+	await process_frame
+	check("title pauses world",scene.ui.is_menu and not scene.world.input_enabled)
+	scene._start_fresh();scene._close_note()
+	var z:float=scene.world.player.position.z
+	Input.action_press("move_forward")
+	for i in range(8):await physics_frame
+	Input.action_release("move_forward")
+	check("real input moves actor",scene.world.player.position.z<z)
+	scene.world.player.position=Vector3(-5,0.05,-3)
+	for i in range(3):await physics_frame
+	check("proximity opens actual reading",scene.campaign.state["phase"]=="reading" and "edict" in scene.campaign.state["clues"])
+	scene._open_menu();check("pause actually freezes controls",scene.ui.is_menu and not scene.world.input_enabled)
+	scene._resume_game();check("resume recovers reading",scene.ui.dialogue.visible and scene.campaign.state["phase"]=="reading")
+	scene._close_note()
+	var watch:=route("wait","bring_along","listen","south")
+	watch.state["phase"]="hold";watch.state["gate_outcomes"]={};scene.campaign.state=watch.state.duplicate(true)
+	scene.world.build(scene.campaign.current_act(),scene.campaign);scene._render()
+	scene.hold_progress=9.99;Input.action_press("hold_watch");scene._process(0.03);Input.action_release("hold_watch")
+	check("hold input completes production scene",scene.campaign.state["phase"]=="result")
+	check("result visible",scene.ui.dialogue.visible and "天亮" in scene.ui.speaker.text)
+	var test_path:String=service.save_path;scene.queue_free();await create_timer(0.2).timeout;await process_frame
+	for suffix in ["",".bak",".tmp"]:DirAccess.remove_absolute(test_path+suffix)
+	DirAccess.remove_absolute(test_path.get_base_dir());service.save_path=old
 
-	# Save / restore round-trip
-	var c2 := TangheCampaign.new()
-	check("restore from state", c2.restore(c.state.duplicate(true)))
-	check("restored ending matches", c2.state["ending"] == c.state["ending"])
-	check("restored act_index matches", int(c2.state["act_index"]) == int(c.state["act_index"]))
-
-	# Hidden ending: needs show_edict + all 4 memories
-	var c3 := TangheCampaign.new()
-	c3.collect("edict")
-	c3.begin_dialogue(); c3.next_line(); c3.next_line(); c3.next_line()
-	c3.choose("show_edict")
-	c3.advance()
-	c3.collect("sandals")
-	c3.begin_dialogue(); c3.next_line(); c3.next_line(); c3.next_line()
-	c3.choose("bring_along")
-	c3.advance()
-	c3.collect("inscribed_stone")
-	c3.begin_dialogue(); c3.next_line(); c3.next_line(); c3.next_line()
-	c3.choose("listen")
-	c3.advance()
-	c3.collect("wall_name")
-	c3.begin_dialogue(); c3.next_line(); c3.next_line()
-	c3.choose("north")
-	c3.finish_watch()
-	c3.advance()
-	c3.begin_dialogue(); c3.next_line()
-	check("hidden ending unlocked with all conditions", c3.hidden_ending_unlocked())
-	c3.choose("lights")
-	check("ending is friendship (hidden)", c3.state["ending"] == "friendship")
-
-	print("---")
-	print("%d passed, %d failed" % [passed, failed])
-	quit(0 if failed == 0 else 1)
+func run()->void:
+	test_spec();test_routes();test_reading();test_persistence()
+	await test_scene()
+	print("TangHe verification: %d passed, %d failed, %d complete choice routes" % [passed,failed,tested_routes])
+	quit(0 if failed==0 else 1)

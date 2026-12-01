@@ -1,54 +1,52 @@
 extends Node
-## Global autoload: single TangheCampaign instance and save I/O.
-## Read by main.gd; never touched by world or UI.
-##
-## Save strategy: write to a temp file first, rename over the real file only
-## after a successful write. This avoids a corrupt save if the process dies
-## mid-write. The old file is kept as .bak so a single bad write is recoverable.
+## Atomic persistence; malformed primary never overwrites a healthy backup.
 
 const SAVE_PATH := "user://tanghe_campaign_v1.json"
-const TEMP_PATH := "user://tanghe_campaign_v1.tmp"
-const BACKUP_PATH := "user://tanghe_campaign_v1.bak"
-
+var save_path := SAVE_PATH
 var campaign: TangheCampaign
+var recovered_backup := false
 
 func _ready() -> void:
 	campaign = TangheCampaign.new()
+	var isolated := OS.get_environment("TANGHE_SAVE_PATH")
+	if not isolated.is_empty(): save_path = isolated
 
-func save_game() -> int:
-	var json := JSON.stringify(campaign.state)
-	# Write to temp first.
-	var tmp := FileAccess.open(TEMP_PATH, FileAccess.WRITE)
-	if tmp == null:
-		return FileAccess.get_open_error()
-	tmp.store_string(json)
-	tmp = null  # flush and close
-	# Verify the temp file round-trips cleanly before replacing the real file.
-	var verify_text := FileAccess.get_file_as_string(TEMP_PATH)
-	var verify: Variant = JSON.parse_string(verify_text)
-	if not verify is Dictionary:
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(TEMP_PATH))
-		return ERR_FILE_CORRUPT
-	# Rotate: real → backup, then temp → real.
-	var dir := DirAccess.open("user://")
-	if dir == null:
-		return ERR_CANT_OPEN
-	if FileAccess.file_exists(SAVE_PATH):
-		dir.rename(SAVE_PATH, BACKUP_PATH)
-	var err := dir.rename(TEMP_PATH, SAVE_PATH)
-	return err
+func has_save() -> bool:
+	return FileAccess.file_exists(save_path) or FileAccess.file_exists(save_path + ".bak")
+
+func save_game() -> Error:
+	return write_state(campaign.state, save_path)
+
+func write_state(value: Dictionary, path: String) -> Error:
+	var validator := TangheCampaign.new()
+	if not validator.restore(value): return ERR_INVALID_DATA
+	var absolute := ProjectSettings.globalize_path(path)
+	if DirAccess.dir_exists_absolute(absolute): return ERR_FILE_CANT_WRITE
+	var error := DirAccess.make_dir_recursive_absolute(absolute.get_base_dir())
+	if error != OK: return error
+	var temporary := absolute + ".tmp"
+	var file := FileAccess.open(temporary, FileAccess.WRITE)
+	if file == null: return FileAccess.get_open_error()
+	file.store_string(JSON.stringify(value))
+	file.flush()
+	error = file.get_error()
+	file.close()
+	if error != OK: return error
+	if not validator.restore(_read_json(temporary)): return ERR_FILE_CORRUPT
+	if FileAccess.file_exists(absolute) and validator.restore(_read_json(absolute)):
+		error = DirAccess.copy_absolute(absolute, absolute + ".bak")
+		if error != OK: return error
+	return DirAccess.rename_absolute(temporary, absolute)
 
 func load_game() -> bool:
-	# Try the main save first, fall back to backup if it's unreadable.
-	for path in [SAVE_PATH, BACKUP_PATH]:
-		if not FileAccess.file_exists(path):
-			continue
-		var text := FileAccess.get_file_as_string(path)
-		if text.is_empty():
-			continue
-		var parsed: Variant = JSON.parse_string(text)
-		if not parsed is Dictionary:
-			continue
-		if campaign.restore(parsed):
+	recovered_backup = false
+	for path in [save_path, save_path + ".bak"]:
+		if FileAccess.file_exists(path) and campaign.restore(_read_json(path)):
+			recovered_backup = path.ends_with(".bak")
 			return true
 	return false
+
+func _read_json(path: String) -> Variant:
+	var parser := JSON.new()
+	if parser.parse(FileAccess.get_file_as_string(path)) != OK: return null
+	return parser.data
