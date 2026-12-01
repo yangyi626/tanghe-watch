@@ -1,0 +1,115 @@
+{
+  "runtimeSource": "e844c75e7a7551176e01a1ffab01ca7728123e51",
+  "engine": "4.5.1.stable.official.f62fdbde1",
+  "video": {
+    "path": "mainline-actions-e844c75.mp4",
+    "sha256": "00f022e127ba673daf4555d96da9a0daee450da938c92a42d6090681eac70564",
+    "bytes": 20612656,
+    "durationSeconds": 100.646333,
+    "media": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1152,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "2415"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "nb_frames": "4720"
+      }
+    ]
+  },
+  "edit": "Three actual native scene recordings concatenated without replacing game pictures, game audio or input results. Scene cuts separate checkpoint-derived segments; this is not a continuous whole-game recording.",
+  "segments": [
+    {
+      "name": "palace",
+      "startSeconds": 0,
+      "durationSeconds": 49.0,
+      "capturedVideoSha256": "99802d02ec8bdec1974484f74707ea2c2bbdc07f766ed67c2bf18692f1c66e45",
+      "reportSha256": "4c827e79b98f4faf05560b30cff05287c9058f4786361ee1186f2fc647fd1264",
+      "checkpointSha256": "a9298847f72cbb9ee5a5fbabe5365adc67480980a7253223a1330c333d8bd2f4",
+      "choices": {
+        "palace": "wait"
+      },
+      "completedVoiceClips": 9,
+      "voiceRequests": 15,
+      "voiceMissing": []
+    },
+    {
+      "name": "community",
+      "startSeconds": 49.0,
+      "durationSeconds": 22.25,
+      "capturedVideoSha256": "0fb14cead8aedb87ae30a85e65fdfb4d015e491c9c31eadb2101d390b14c3986",
+      "reportSha256": "281e7a0aa37ae9643cd801c2e5730305692f929f9241f1eaf36951b158a49b75",
+      "checkpointSha256": "a28fd9cda9f3f9f03ac6d94208e0568f459a8bcf22f1769da83c214f67feb56b",
+      "choices": {
+        "ningcun": "return_stones",
+        "palace": "wait",
+        "road": "ignore"
+      },
+      "completedVoiceClips": 1,
+      "voiceRequests": 1,
+      "voiceMissing": []
+    },
+    {
+      "name": "combat",
+      "startSeconds": 71.25,
+      "durationSeconds": 29.375,
+      "capturedVideoSha256": "52561646f457ee0b1027d4dcc85a029b2ca4e70e76f322f18406ca35b7884e3d",
+      "reportSha256": "5acbeed9e46e92d7a166f38f5d26e00aa588fc52948d5ec5d29a4c43d4a24a0b",
+      "checkpointSha256": "555aa0261334c7fc7a4bfe36296456f9cde5104a99a560575cf1c03189d769f8",
+      "choices": {
+        "ningcun": "return_stones",
+        "palace": "wait",
+        "road": "ignore",
+        "watch": "east"
+      },
+      "completedVoiceClips": 2,
+      "voiceRequests": 3,
+      "voiceMissing": []
+    }
+  ],
+  "actualInputs": {
+    "palaceProbes": [
+      "palace:4",
+      "palace:6"
+    ],
+    "firstSilenceSeconds": 2.0,
+    "community": [
+      "stone_taken",
+      "stone_returned"
+    ],
+    "combat": {
+      "ally_health": 90.0,
+      "assisted": false,
+      "barrier_damage": 0.0,
+      "barrier_health": 120.0,
+      "blocks": 0,
+      "damage_taken": 0.0,
+      "defeated": 5,
+      "elapsed": 17.6833333333336,
+      "evades": 0,
+      "gate": "east",
+      "health": 100.0,
+      "hits": 13,
+      "parries": 1,
+      "rescued": true,
+      "rescues": 1,
+      "support_actions": 2,
+      "supported": true,
+      "version": 1
+    }
+  },
+  "scope": "Normal keyboard/mouse InputEvents after loading unedited saves captured from fresh accepted mainline routes. All three segments use palace=wait, road=ignore, ningcun=return_stones. Software-rendered fixed24FPS output does not establish realtime performance. Some dialogue is skipped.",
+  "remaining": [
+    "film-grade character precision and full facial acting",
+    "target GPU and physical Windows",
+    "independent human pacing and artistic review"
+  ]
+}

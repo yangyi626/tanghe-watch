@@ -1,0 +1,120 @@
+{
+  "runtimeSource": "e844c75e7a7551176e01a1ffab01ca7728123e51",
+  "engine": "4.5.1.stable.official.f62fdbde1",
+  "video": {
+    "path": "listening-mainline-e844c75.mp4",
+    "sha256": "698344c8fb10d1ad4c0e2d4cddfc841600513f82dfea81eafc69bc5a64c6488a",
+    "bytes": 12019473,
+    "durationSeconds": 52.375,
+    "media": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1152,
+        "height": 720,
+        "avg_frame_rate": "24/1",
+        "nb_frames": "1257"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "nb_frames": "2457"
+      }
+    ]
+  },
+  "choices": {
+    "ningcun": "listen",
+    "palace": "show_edict",
+    "road": "bring_along"
+  },
+  "actualInputs": [
+    {
+      "position": "(3.0, 2.0)",
+      "step": 0,
+      "type": "heard"
+    },
+    {
+      "position": "(-4.0, -1.0)",
+      "step": 1,
+      "type": "heard"
+    },
+    {
+      "position": "(0.0, -7.0)",
+      "step": 2,
+      "type": "heard"
+    }
+  ],
+  "voiceRequests": 4,
+  "voiceCompletionCallbacks": 2,
+  "voiceMissing": [],
+  "audioEvidence": {
+    "method": "Cross-correlation of actual AAC game audio against the shipped original OGG; first differences suppress background music. This is analysis of the captured actual audio, not a model/provider replay.",
+    "results": [
+      {
+        "id": "50b27b6f7605addc7e232815",
+        "speaker": "老婆婆",
+        "startSeconds": 5.260125,
+        "durationSeconds": 12.455875,
+        "fullCorrelation": 0.845933452209572,
+        "quarterCorrelations": [
+          0.845857856533336,
+          0.8392523685497524,
+          0.8517829511879629,
+          0.8462779470821562
+        ],
+        "completionCallback": false
+      },
+      {
+        "id": "30dfe9018c1080b073da05f7",
+        "speaker": "汤和",
+        "startSeconds": 20.673375,
+        "durationSeconds": 6.695875,
+        "fullCorrelation": 0.813869291706642,
+        "quarterCorrelations": [
+          0.7958653535031429,
+          0.8174217496648655,
+          0.8409923647994689,
+          0.6805947724049454
+        ],
+        "completionCallback": false
+      },
+      {
+        "id": "6031764247e01b513a8a2402",
+        "speaker": "陈大",
+        "startSeconds": 31.052125,
+        "durationSeconds": 10.919875,
+        "fullCorrelation": 0.7864628144896187,
+        "quarterCorrelations": [
+          0.7837680795407852,
+          0.8240280393448538,
+          0.7826085006738054,
+          0.7137054405764054
+        ],
+        "completionCallback": true
+      },
+      {
+        "id": "d5a5609e8b1555cdef85f880",
+        "speaker": "汤和",
+        "startSeconds": 42.796125,
+        "durationSeconds": 7.559875,
+        "fullCorrelation": 0.8454994509855224,
+        "quarterCorrelations": [
+          0.8434828634327723,
+          0.8527798897423015,
+          0.8709434712122839,
+          0.7407787769883034
+        ],
+        "completionCallback": true
+      }
+    ]
+  },
+  "scope": "Alternate third-act listening route. Normal keyboard/mouse InputEvents after loading an unedited captured save; fixed24FPS native rendering. Four voice requests are present in captured audio; only two completion callbacks were emitted. The correlation measurements are evidence of recorded audio and do not replace missing completion callbacks.",
+  "remaining": [
+    "film-grade character precision and full facial acting",
+    "target GPU and physical Windows",
+    "independent human pacing and artistic review"
+  ]
+}
