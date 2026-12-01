@@ -49,56 +49,77 @@ var menu_title: Label
 var battle_still: TextureRect
 var still_tween: Tween
 var new_button: Button
+var scene_hud: VBoxContainer
+var scene_header: HBoxContainer
+var dialogue_shade: ColorRect
+var menu_shade: ColorRect
+var story_font: Font
 
 func _ready() -> void:
 	root=Control.new(); root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); root.mouse_filter=Control.MOUSE_FILTER_IGNORE; add_child(root)
 	battle_still=TextureRect.new();battle_still.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);battle_still.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;battle_still.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED;battle_still.mouse_filter=Control.MOUSE_FILTER_IGNORE;root.add_child(battle_still);battle_still.hide()
+	story_font=load("res://assets/fonts/TangHeStorySerif.otf")
+	var fallbacks:Array[Font]=[load("res://assets/fonts/NotoSansCJKsc-Regular.otf")]
+	story_font.fallbacks=fallbacks
+	var atmosphere:=ColorRect.new();atmosphere.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);atmosphere.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var frame_shader:=Shader.new();frame_shader.code="shader_type canvas_item; void fragment(){vec2 p=UV*2.0-1.0;float a=smoothstep(0.35,1.45,length(p*vec2(0.85,1.0)))*0.33;COLOR=vec4(0.015,0.024,0.035,a);}"
+	var frame_material:=ShaderMaterial.new();frame_material.shader=frame_shader;atmosphere.material=frame_material;root.add_child(atmosphere)
 	var theme:=Theme.new(); theme.default_font=load("res://assets/fonts/NotoSansCJKsc-Regular.otf"); theme.default_font_size=19
 	theme.set_color("font_color","Label",Color("e4ded0")); theme.set_color("font_color","Button",Color("e8dfcd")); theme.set_color("font_disabled_color","Button",Color("777f85"))
 	for state in ["normal","hover","pressed","disabled","focus"]:
 		var s:=StyleBoxFlat.new(); s.bg_color=Color("24303b") if state=="normal" else Color("394550")
 		if state=="disabled": s.bg_color=Color("1b252d")
-		s.border_color=Color("b59c68") if state=="focus" else Color("526069"); s.set_border_width_all(1); s.set_corner_radius_all(3)
-		s.content_margin_left=18; s.content_margin_right=18; s.content_margin_top=10; s.content_margin_bottom=10
+		s.bg_color=Color(0.20,0.22,0.23,0.18) if state=="normal" else Color(0.49,0.42,0.28,0.20)
+		if state=="disabled":s.bg_color=Color(0.05,0.07,0.08,0.12)
+		s.border_color=Color("c4ad7c") if state in ["focus","hover"] else Color(0.59,0.61,0.59,0.18)
+		s.border_width_bottom=1
+		s.content_margin_left=14; s.content_margin_right=14; s.content_margin_top=7; s.content_margin_bottom=7
 		theme.set_stylebox(state,"Button",s)
 	root.theme=theme
-	var hud:=VBoxContainer.new();hud.position=Vector2(36,25);hud.mouse_filter=Control.MOUSE_FILTER_IGNORE;root.add_child(hud)
-	chapter=_label("",21);chapter.modulate=Color("d9bd83");hud.add_child(chapter)
-	objective=_label("",17);hud.add_child(objective)
-	inventory=_label("",14);inventory.modulate=Color("9caeaf");hud.add_child(inventory)
-	var header:=HBoxContainer.new();header.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT);header.position=Vector2(-280,25);root.add_child(header)
+	scene_hud=VBoxContainer.new();scene_hud.position=Vector2(50,35);scene_hud.mouse_filter=Control.MOUSE_FILTER_IGNORE;root.add_child(scene_hud)
+	chapter=_label("",20);chapter.add_theme_font_override("font",story_font);chapter.modulate=Color("d4cbb7");scene_hud.add_child(chapter)
+	inventory=_label("",12);inventory.modulate=Color("a4b2b9");scene_hud.add_child(inventory)
+	objective=_label("",14);objective.modulate=Color("c1c8c7");scene_hud.add_child(objective)
+	var header:=HBoxContainer.new();scene_header=header;header.add_theme_constant_override("separation",14);header.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT);header.position=Vector2(-300,35);root.add_child(header)
 	save_status=_label("",14);save_status.custom_minimum_size.x=110;header.add_child(save_status)
 	add_button(header,"行记 J",func():journal_requested.emit())
 	add_button(header,"暂停",func():menu_requested.emit())
 	return_button=Button.new();return_button.text="回到对话  Tab";return_button.pressed.connect(func():return_to_dialogue_requested.emit());root.add_child(return_button);return_button.hide()
 	toast_label=_label("",17);toast_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;root.add_child(toast_label)
-	dialogue=_panel();root.add_child(dialogue)
-	var stack:=_padded_stack(dialogue,24)
+	dialogue_shade=_shade("shader_type canvas_item;void fragment(){float a=smoothstep(0.0,0.55,UV.y)*0.89;COLOR=vec4(0.018,0.031,0.042,a);}")
+	dialogue=_panel();dialogue.add_theme_stylebox_override("panel",StyleBoxEmpty.new());root.add_child(dialogue)
+	var stack:=_padded_stack(dialogue,8)
 	var heading:=HBoxContainer.new();stack.add_child(heading)
-	speaker=_label("",24);speaker.modulate=Color("e5c88c");speaker.size_flags_horizontal=Control.SIZE_EXPAND_FILL;heading.add_child(speaker)
+	speaker=_label("",23);speaker.add_theme_font_override("font",story_font);speaker.modulate=Color("d9c19a");speaker.size_flags_horizontal=Control.SIZE_EXPAND_FILL;heading.add_child(speaker)
 	page=_label("",14);page.modulate=Color("9ba9ad");heading.add_child(page)
 	reading_box=ScrollContainer.new();reading_box.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;reading_box.size_flags_vertical=Control.SIZE_EXPAND_FILL;stack.add_child(reading_box)
-	speech=_label("",22);speech.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;speech.size_flags_horizontal=Control.SIZE_EXPAND_FILL;reading_box.add_child(speech)
+	speech=_label("",22);speech.add_theme_constant_override("line_spacing",10);speech.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;speech.size_flags_horizontal=Control.SIZE_EXPAND_FILL;reading_box.add_child(speech)
 	hint=_label("",16);hint.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;hint.modulate=Color("b5b5a9");stack.add_child(hint)
 	actions=VBoxContainer.new();actions.add_theme_constant_override("separation",7);stack.add_child(actions);dialogue.hide()
 	hold_panel=_panel();root.add_child(hold_panel);var hs:=_padded_stack(hold_panel,22)
 	hold_label=_label("",22);hs.add_child(hold_label);hold_bar=ProgressBar.new();hold_bar.show_percentage=false;hold_bar.custom_minimum_size.y=12;hs.add_child(hold_bar)
 	var fill:=StyleBoxFlat.new();fill.bg_color=Color("c5a25d");hold_bar.add_theme_stylebox_override("fill",fill);hold_panel.hide()
-	scrim=ColorRect.new();scrim.color=Color(0.02,0.035,0.05,0.65);scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);root.add_child(scrim)
-	menu=_panel();root.add_child(menu)
+	scrim=ColorRect.new();scrim.color=Color(0.02,0.035,0.05,0.46);scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);root.add_child(scrim)
+	menu_shade=_shade("shader_type canvas_item;void fragment(){float a=(1.0-smoothstep(0.25,0.78,UV.x))*0.88;COLOR=vec4(0.012,0.024,0.037,a);}")
+	menu=_panel();menu.add_theme_stylebox_override("panel",StyleBoxEmpty.new());root.add_child(menu)
 	var menu_scroll:=ScrollContainer.new();menu_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;menu.add_child(menu_scroll)
-	var ms:=_padded_stack(menu_scroll,32);ms.size_flags_horizontal=Control.SIZE_EXPAND_FILL;ms.add_theme_constant_override("separation",16)
-	ms.add_child(_label("望 秦 社   /   2026 OSGJ",15))
-	menu_title=_label("守望 · 汤和",49);menu_title.modulate=Color("ead2a1");ms.add_child(menu_title)
-	ms.add_child(_label("你守住了什么，你就是什么人。",22))
-	var desc:=_label("从南京的一道宫门，走到宁村所的万家灯火。\n五幕人生，一场关于留下来的选择。",18);desc.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;ms.add_child(desc)
-	menu_message=_label("WASD / 方向键 行走 · 右键拖动视角\n走近自动交谈；E 重看 · Enter 继续 · J 行记",16);menu_message.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;ms.add_child(menu_message)
+	var ms:=_padded_stack(menu_scroll,12);ms.size_flags_horizontal=Control.SIZE_EXPAND_FILL;ms.add_theme_constant_override("separation",18)
+	var imprint:=_label("望 秦 社  呈 献",13);imprint.modulate=Color("a5b4b9");ms.add_child(imprint)
+	menu_title=_label("守 望",100);menu_title.add_theme_font_override("font",story_font);menu_title.modulate=Color("e4d9bc");ms.add_child(menu_title)
+	var subtitle:=_label("汤 和  /  一段留下来的故事",23);subtitle.add_theme_font_override("font",story_font);subtitle.modulate=Color("c1b59c");ms.add_child(subtitle)
+	var line:=HSeparator.new();line.modulate=Color(0.72,0.64,0.46,0.50);ms.add_child(line)
+	var desc:=_label("一道宫门，一夜海潮。\n你守住了什么，你就是什么人。",18);desc.add_theme_font_override("font",story_font);desc.add_theme_constant_override("line_spacing",9);desc.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;ms.add_child(desc)
+	menu_message=_label("WASD 行走  ·  走近交谈  ·  Enter 继续",13);menu_message.modulate=Color("99aab0");menu_message.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;ms.add_child(menu_message)
 	continue_button=add_button(ms,"继续守望",func():resume_requested.emit())
 	new_button=add_button(ms,"开始新故事",func():new_game_requested.emit())
-	var volume_row:=HBoxContainer.new();ms.add_child(volume_row);volume_row.add_child(_label("音量",15))
+	var links:=HBoxContainer.new();ms.add_child(links)
+	var options:=VBoxContainer.new();options.hide()
+	add_button(links,"设置",func():options.visible=not options.visible)
+	add_button(links,"史实与署名",func():credits_requested.emit())
+	ms.add_child(options)
+	var volume_row:=HBoxContainer.new();options.add_child(volume_row);volume_row.add_child(_label("音量",14))
 	var volume:=HSlider.new();volume.min_value=0;volume.max_value=1;volume.step=0.05;volume.value=0.65;volume.size_flags_horizontal=Control.SIZE_EXPAND_FILL;volume.value_changed.connect(func(v):volume_changed.emit(v));volume_row.add_child(volume)
-	var motion:=CheckButton.new();motion.text="减少镜头晃动";motion.toggled.connect(func(v):motion_changed.emit(v));ms.add_child(motion)
-	add_button(ms,"史实、制作与署名",func():credits_requested.emit())
+	var motion:=CheckButton.new();motion.text="减少镜头晃动";motion.toggled.connect(func(v):motion_changed.emit(v));options.add_child(motion)
 	journal_panel=_panel();root.add_child(journal_panel);var js:=_padded_stack(journal_panel,28)
 	var jh:=HBoxContainer.new();js.add_child(jh);var jt:=_label("行记 · 留下的话",26);jt.size_flags_horizontal=Control.SIZE_EXPAND_FILL;jh.add_child(jt)
 	add_button(jh,"返回 Esc",func():journal_requested.emit())
@@ -107,7 +128,13 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_layout);_layout()
 
 func _panel() -> PanelContainer:
-	var result:=PanelContainer.new();var s:=StyleBoxFlat.new();s.bg_color=Color(0.035,0.06,0.08,0.96);s.border_color=Color("a28a5a");s.border_width_top=2;s.set_corner_radius_all(3);result.add_theme_stylebox_override("panel",s);return result
+	var result:=PanelContainer.new();var s:=StyleBoxFlat.new();s.bg_color=Color(0.025,0.043,0.055,0.94);s.border_color=Color("9d8b68");s.border_width_top=1;result.add_theme_stylebox_override("panel",s);return result
+
+func _shade(code:String)->ColorRect:
+	var rect:=ColorRect.new();rect.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var shader:=Shader.new();shader.code=code
+	var material:=ShaderMaterial.new();material.shader=shader;rect.material=material
+	root.add_child(rect);return rect
 
 func _padded_stack(parent:Control,padding:int)->VBoxContainer:
 	var margin:=MarginContainer.new()
@@ -121,6 +148,7 @@ func _label(text:String,size:int)->Label:
 func add_button(parent:Control,text:String,callback:Callable,gold:bool=false)->Button:
 	var button:=Button.new();button.text=text;button.alignment=HORIZONTAL_ALIGNMENT_LEFT;button.pressed.connect(callback)
 	if gold:button.add_theme_color_override("font_color",Color("efd18d"))
+	button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
 	parent.add_child(button)
 	if parent==actions:controls.append(button)
 	return button
@@ -132,13 +160,15 @@ func clear_actions()->void:
 func _layout()->void:
 	if root==null:return
 	var v:=get_viewport().get_visible_rect().size
-	var margin:=maxf(20,v.x*0.035)
-	var width:=minf(1180,v.x-margin*2)
-	var height:=390 if current_phase=="decision" else 400 if current_phase=="result" else 350 if current_phase=="ending" else 310
-	dialogue.position=Vector2((v.x-width)/2,v.y-height-22);dialogue.size=Vector2(width,height)
+	var margin:=maxf(24,v.x*0.065)
+	var width:=minf(1100,v.x-margin*2)
+	var height:=350 if current_phase=="decision" else 285 if current_phase=="result" else 295 if current_phase=="ending" else 260 if current_phase=="note" else 245
+	dialogue.position=Vector2((v.x-width)/2,v.y-height-28);dialogue.size=Vector2(width,height)
+	dialogue_shade.position=Vector2(0,v.y-height-120);dialogue_shade.size=Vector2(v.x,height+120)
+	menu_shade.position=Vector2.ZERO;menu_shade.size=v
 	hold_panel.position=Vector2((v.x-minf(760,width))/2,v.y-155);hold_panel.size=Vector2(minf(760,width),120)
-	var menu_height:=minf(735,v.y-40)
-	menu.position=Vector2(margin,maxf(20,(v.y-menu_height)/2));menu.size=Vector2(minf(535,v.x-margin*2),menu_height)
+	var menu_height:=minf(700,v.y-64)
+	menu.position=Vector2(margin,maxf(25,(v.y-menu_height)/2));menu.size=Vector2(minf(470,v.x-margin*2),menu_height)
 	journal_panel.position=Vector2(margin,25);journal_panel.size=Vector2(v.x-margin*2,v.y-50)
 	return_button.position=Vector2(margin,v.y-74)
 	toast_label.position=Vector2(margin,v.y-205 if current_phase=="hold" else v.y-105);toast_label.size=Vector2(v.x-margin*2,40)
@@ -146,17 +176,19 @@ func _layout()->void:
 
 func show_menu(has_save:bool,message:String="")->void:
 	is_menu=true;scrim.show();menu.show();continue_button.disabled=not has_save;dialogue.hide();hold_panel.hide();return_button.hide();toast_label.hide()
+	dialogue_shade.hide();menu_shade.show();scene_hud.hide();scene_header.hide();scrim.color=Color(0.02,0.035,0.05,0.10)
 	if not message.is_empty():menu_message.text=message
 	if has_save:continue_button.grab_focus()
 	else:new_button.grab_focus()
 
 func hide_menu()->void:
-	is_menu=false;menu.hide();scrim.hide();toast_label.show()
+	is_menu=false;menu.hide();menu_shade.hide();scrim.hide();toast_label.show();scene_hud.show();scene_header.show()
 
 func update_hud(campaign:TangheCampaign,save_msg:String="")->void:
 	var act:=campaign.current_act();chapter.text="第%s幕  /  %s" % [act["number"],act["title"]];objective.text=act["objective"]
 	inventory.text=act["place"]+"   ·   旧物 %d / 4" % campaign.state["memories"].size()
 	if not save_msg.is_empty():save_status.text=save_msg
+	objective.visible=current_phase=="explore"
 
 func text(title:String,body:String,annotation:String="",instant:bool=false)->void:
 	speaker.text=title;speech.text=body;current_text=body;hint.text=annotation
@@ -173,10 +205,13 @@ func _process(delta:float)->void:
 
 func show_note(title:String,body:String,button_text:String="继续")->void:
 	current_phase="note";dialogue.show();hold_panel.hide();return_button.hide();clear_actions();page.text=""
+	dialogue_shade.show()
 	text(title,body);add_button(actions,button_text,func():close_requested.emit());_layout()
 
 func show_campaign(campaign:TangheCampaign)->void:
 	current_phase=campaign.state["phase"];clear_actions();hold_panel.hide();return_button.hide();dialogue.show();page.text=""
+	dialogue_shade.visible=current_phase not in ["explore","hold"]
+	objective.visible=current_phase=="explore"
 	if current_phase!="hold":battle_still.hide()
 	match current_phase:
 		"explore":dialogue.hide()
@@ -187,8 +222,9 @@ func show_campaign(campaign:TangheCampaign)->void:
 			page.text="%d / %d" % [idx+1,count]
 			var key:="%s:%d" % [campaign.current_act()["id"],idx]
 			if current_phase=="dialogue" and line.has("probe") and key not in campaign.state["asked"]:add_button(actions,"追问 · "+line["probe"],func():probe_requested.emit(),true)
-			add_button(actions,"继续  Enter",func():primary_requested.emit())
 			var row:=HBoxContainer.new();actions.add_child(row)
+			row.add_theme_constant_override("separation",20)
+			add_button(row,"继续  Enter  ›",func():primary_requested.emit())
 			if idx>0:add_button(row,"回看上一句",func():previous_requested.emit())
 			add_button(row,"先看看四周",func():close_requested.emit())
 		"decision":
@@ -215,7 +251,7 @@ func show_campaign(campaign:TangheCampaign)->void:
 	_layout()
 
 func show_journal(entries:Array,title:String="行记 · 留下的话")->void:
-	journal_open=true;scrim.show();journal_panel.show()
+	journal_open=true;scrim.color=Color(0.02,0.035,0.05,0.65);scrim.show();journal_panel.show()
 	for child in journal_body.get_children():journal_body.remove_child(child);child.queue_free()
 	var caption:=_label(title,24);caption.modulate=Color("e0c185");journal_body.add_child(caption)
 	if entries.is_empty():entries=[{"title":"还没有记录","text":"走近一个人，听完一句话。你愿意记住的，会留在这里。"}]

@@ -21,8 +21,9 @@ var audit_clock := 0.0
 
 func _ready() -> void:
 	_configure_input()
+	get_viewport().msaa_3d = Viewport.MSAA_2X
 	if OS.has_feature("web"):
-		get_viewport().scaling_3d_scale = 0.6
+		get_viewport().scaling_3d_scale = 0.85
 	campaign=CampaignState.campaign
 	world=TangheWorld.new();add_child(world)
 	ui=TangheInterface.new();add_child(ui)
@@ -44,7 +45,7 @@ func _ready() -> void:
 	sound.volume=settings.get_value("sound","volume",0.65)
 	world.reduced_motion=settings.get_value("display","reduced_motion",false)
 	sound.configure(0)
-	ui.update_hud(campaign);ui.show_menu(has_save)
+	ui.update_hud(campaign);ui.show_menu(has_save);world.title_view()
 	get_tree().auto_accept_quit=false
 	if OS.has_feature("web"):
 		var browser=JavaScriptBridge.get_interface("window")
@@ -97,12 +98,13 @@ func _close_note() -> void:
 	ui.reveal()
 	if note_kind=="confirm":note_open=false;note_kind="";_open_menu();return
 	if note_open:
-		note_open=false;note_kind="";ui.dialogue.hide();world.input_enabled=true;world.release_focus();return
+		note_open=false;note_kind="";ui.dialogue.hide();ui.dialogue_shade.hide();ui.current_phase="explore";ui.objective.show();world.input_enabled=true;world.release_focus();return
 	if campaign.state["phase"]=="reading":
 		campaign.state["phase"]=campaign.state["read_return"]
 		_save()
 	suspended=campaign.state["phase"] in ["dialogue","decision"]
-	ui.dialogue.hide();ui.return_button.visible=suspended
+	ui.dialogue.hide();ui.dialogue_shade.hide();ui.return_button.visible=suspended
+	ui.current_phase="explore";ui.objective.show()
 	world.input_enabled=campaign.state["phase"] in ["explore","dialogue","decision"];world.release_focus()
 	ui.toast_label.text="Tab · 回到对话。也可以先看看四周。" if suspended else ""
 

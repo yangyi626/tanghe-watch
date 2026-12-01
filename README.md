@@ -8,9 +8,11 @@
 
 五幕包含探索、人物交谈、破绽追问、线索与金色选项、跨幕支援、长按守城、旧物回忆及四种结局。角色、配乐、环境音和战场静帧随项目交付，游玩无需登录、API Key 或网络服务。
 
-下载 [v1.0.0-rc.1 开发候选版](https://github.com/yangyi626/tanghe-watch/releases/tag/v1.0.0-rc.1)：[Windows 试玩包](https://github.com/yangyi626/tanghe-watch/releases/download/v1.0.0-rc.1/TangheWatch-windows.zip)、[Web 试玩包](https://github.com/yangyi626/tanghe-watch/releases/download/v1.0.0-rc.1/TangheWatch-web.zip)、[独立 3D 资产包](https://github.com/yangyi626/tanghe-watch/releases/download/v1.0.0-rc.1/TangheWatch-3D-assets.zip)。运行方法、录像和验证范围见 [候选版交付记录](docs/RELEASE.md)。
+[视觉返工记录与实际对比](docs/VISUAL-REWORK.md)：旧版功能流程已经接通，但视觉完成度没有达到要求。本轮重做场景材质、宫门建筑、照明、角色呈现、镜头与对话界面，并补充同一风格的配角模型。尚在持续制作，测试通过不表示美术和体验已经验收。
 
-![汤和与朱元璋的宫门对话](docs/screenshots/palace.png)
+旧版 [v1.0.0-rc.1](https://github.com/yangyi626/tanghe-watch/releases/tag/v1.0.0-rc.1) 的 Windows/Web 包、模型包和录像保留用于版本对照；该包不包含本轮视觉返工。旧版运行方法和验证范围见 [交付记录](docs/RELEASE.md)。
+
+![宫门对话的实际返工对比](docs/screenshots/rework/palace-comparison.jpg)
 
 ## 启动
 

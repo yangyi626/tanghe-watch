@@ -45,7 +45,7 @@ func _ready() -> void:
 	var capsule := CapsuleShape3D.new(); capsule.radius = 0.28; capsule.height = 1.8
 	collision.shape = capsule; collision.position.y = 0.9; player.add_child(collision)
 	actor = TangheCharacter.new(); player.add_child(actor); actor.build("hero")
-	camera = Camera3D.new(); camera.fov = 52; camera.far = 220; add_child(camera); camera.make_current()
+	camera = Camera3D.new(); camera.fov = 47; camera.far = 180; add_child(camera); camera.make_current()
 
 func build(act: Dictionary, story: TangheCampaign) -> void:
 	campaign = story; stage = act["world"]; points = act["interactions"]
@@ -57,6 +57,7 @@ func build(act: Dictionary, story: TangheCampaign) -> void:
 	ending_clock=-1
 	focus_id = ""; focused = false; yaw = float(story.state["yaw"]); pitch = 0.27
 	player.position = Vector3(story.state["position"][0], 0.05, story.state["position"][1])
+	player.rotation=Vector3.ZERO
 	player.velocity = Vector3.ZERO
 	actor.seated=false;actor.visible=true;actor.gesture=0;actor.rotation=Vector3.ZERO
 	_environment()
@@ -70,6 +71,9 @@ func build(act: Dictionary, story: TangheCampaign) -> void:
 	for side in [-1, 1]:
 		var barrier := g.box(Vector3(side * 11.2, 1, 0), Vector3(0.3, 2, 29), "485c61", true); barrier.hide()
 		barrier = g.box(Vector3(0, 1, side * 14.2), Vector3(23, 2, 0.3), "485c61", true); barrier.hide()
+	if stage in ["road","village"]:
+		# Close the walkable set with distant trees and low landscape instead of a flat horizon.
+		for i in range(14):g.tree(Vector3(-26+i*4.0,0,-20.0-(i%3)*4.0),0.95+(i%4)*0.15,stage=="road")
 	for point in points:
 		if not story.accessible(point): continue
 		var data: Array = point["position"]
@@ -99,31 +103,37 @@ func _environment() -> void:
 	var env := WorldEnvironment.new(); var e := Environment.new()
 	var sky := Sky.new(); var colors := ProceduralSkyMaterial.new()
 	var daytime: bool = stage in ["road", "village"]
-	colors.sky_top_color = Color("3d5666") if daytime else Color("081526")
-	colors.sky_horizon_color = Color("be9979") if stage == "road" else Color("a5b6b6") if stage == "village" else Color("354550")
+	colors.sky_top_color = Color("647e86") if daytime else Color("0b1a2b")
+	colors.sky_horizon_color = Color("c8ac88") if stage == "road" else Color("c5cdc5") if stage == "village" else Color("3b5364")
 	colors.ground_horizon_color = colors.sky_horizon_color
 	colors.ground_bottom_color = Color("252e36")
 	colors.sun_angle_max = 5
 	sky.sky_material = colors; e.sky = sky; e.background_mode = Environment.BG_SKY
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	e.ambient_light_color = Color("b4c4c7") if daytime else Color("8198b1")
-	e.ambient_light_energy = 0.36 if daytime else 0.20
-	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	e.ambient_light_color = Color("c2ccc6") if daytime else Color("8ca7bf")
+	e.ambient_light_energy = 0.55 if daytime else 0.50
+	e.tonemap_mode = Environment.TONE_MAPPER_ACES
+	e.fog_enabled = true
+	e.fog_light_color = Color("9faeaa") if daytime else Color("253a4a")
+	e.fog_density = 0.004 if daytime else 0.009
+	e.fog_sky_affect = 0.22
 	env.environment = e; geometry.add_child(env)
 	sun = DirectionalLight3D.new(); sun.rotation_degrees = Vector3(-32 if daytime else -48, -38, 0)
-	sun.light_energy = 0.60 if daytime else 0.16; sun.light_color = Color("f0d5b4") if daytime else Color("9cb8d4")
-	sun.shadow_enabled = not OS.has_feature("web") and "llvmpipe" not in RenderingServer.get_video_adapter_name().to_lower()
-	sun.directional_shadow_max_distance = 35; geometry.add_child(sun)
+	sun.light_energy = 1.0 if daytime else 0.85; sun.light_color = Color("f0d5b4") if daytime else Color("a9c7df")
+	sun.shadow_enabled = true
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	sun.directional_shadow_max_distance = 32
+	sun.shadow_bias = 0.035
+	if stage=="road":sun.rotation_degrees.x=-18;sun.light_color=Color("ecc493");sun.light_energy=0.8
+	geometry.add_child(sun)
 	if not daytime:
 		g.sphere(Vector3(-28, 33, -70), Vector3(3, 3, 3), "dcdfca").material_override = g.mat("b6c6cf", 0.4)
 	# Uneven ridgelines recede behind the village; the sea stays open in act four.
-	if stage != "wall":
-		for i in range(11):
-			var hill := g.cyl(Vector3(-105 + i * 21, -8, -105 - (i % 3) * 12), 28, 0, 23 + (i * 7) % 19, "4c666a" if daytime else "172b3c", 5)
-			hill.scale = Vector3(1.5, 1, 0.7)
-			hill.rotation.y = i * 1.7
+	if stage in ["road","village"]:
+		for i in range(3):g.ridge(Vector3((i%2)*-13,-4,-66-i*27),220,20+i*8,["65706b","7a8780","939d93"][i],i*3+2)
 
 func _ground(color: String = "747c79") -> void:
+	if stage in ["road","village"]:g.box(Vector3(0,-0.40,-35),Vector3(200,0.15,220),"686852")
 	g.box(Vector3(0, -0.22, 0), Vector3(40, 0.4, 42), color, true)
 
 func _palace() -> void:
@@ -131,28 +141,43 @@ func _palace() -> void:
 	for z in range(-13, 15, 2):
 		for x in range(-7, 8, 2):
 			g.box(Vector3(x, 0.005, z), Vector3(1.96, 0.035, 1.96), "5b686c" if (x + z) % 4 == 0 else "687575")
-	g.box(Vector3(0, 0.04, 0), Vector3(2.8, 0.06, 26), "5b3236")
-	for x in [-1.43, 1.43]: g.box(Vector3(x, 0.08, 0), Vector3(0.045, 0.02, 26), "aa8d58")
+	# The central stone walk stays clear; people and the sealed gate carry the eye.
+	for x in [-3.45,3.45]:g.box(Vector3(x,0.035,0),Vector3(0.18,0.06,28),"949790")
 	for side in [-1, 1]:
 		g.box(Vector3(side * 10.5, 2.3, 0), Vector3(0.4, 4.6, 31), "633c36", true)
 		for z in [-11, -6, -1, 4, 9, 14]:
-			var x: float = side * 8
+			var x: float = side * 6.8
 			g.cyl(Vector3(x, 0.2, z), 0.53, 0.45, 0.4, "949790")
 			g.cyl(Vector3(x, 2.35, z), 0.26, 0.23, 4.3, "864c40")
 			g.block_cylinder(Vector3(x,2.35,z),0.27,4.3)
 			for y in [0.5, 4.25]: g.cyl(Vector3(x, y, z), 0.28, 0.28, 0.07, "b6975c")
-			g.box(Vector3(x, 4.6, z), Vector3(1.6, 0.22, 0.5), "8d5b45")
-			if z in [-6, 4]: g.lantern(Vector3(side * 7.3, 2.65, z))
-			for y in [1.3, 1.65, 2, 2.35, 2.7, 3.05]:
-				g.box(Vector3(side * 10.25, y, z), Vector3(0.06, 0.035, 3.1), "aa8e66")
-		g.box(Vector3(side * 8, 4.6, 1), Vector3(0.35, 0.35, 30), "79483c")
-		g.roof(Vector3(side * 10, 4.8, 0), 5.5, 31)
+			for tier in range(3):
+				g.box(Vector3(x,4.30+tier*0.15,z),Vector3(0.7+tier*0.4,0.12,0.45+tier*0.18),"8d5b45")
+			for offset in [-1,1]:g.beam(Vector3(x,3.5,z),Vector3(x,4.4,z+offset*0.9),0.09,"79483c")
+			if z in [-11,-1,9]: g.lantern(Vector3(side * 6.1, 3.0, z))
+			# Recessed lattice openings, viewed along the cloister rather than a fence.
+			var panel:=Node3D.new();geometry.add_child(panel);panel.position=Vector3(side*10.26,2.5,z)
+			panel.rotation.y=-side*PI/2
+			var window:=TangheGeometry.new(panel);window.lattice(Vector3.ZERO,2.9,1.65);window.batch()
+		g.box(Vector3(side * 6.8, 4.6, 1), Vector3(0.35, 0.35, 30), "79483c")
+		var eave:=Node3D.new();geometry.add_child(eave);eave.position=Vector3(side*8.8,4.8,0);eave.rotation.y=PI/2
+		var roof_geometry:=TangheGeometry.new(eave);roof_geometry.roof(Vector3.ZERO,32,5.8);roof_geometry.batch()
+		# Stone curbs and a single old tree close the outer corners of the court.
+		g.box(Vector3(side*9.0,0.14,6),Vector3(1.8,0.28,3.5),"777c79")
+		g.tree(Vector3(side*9.0,0.30,6),0.78,true)
+		for i in range(14):
+			var leaf:=g.sphere(Vector3(side*(7.7+fmod(i*0.43,2.2)),0.05,3+fmod(i*1.27,6.0)),Vector3(0.13,0.008,0.08),"b4a574")
+			leaf.rotation.y=i*1.7
 	g.building(Vector3(0, 0, -17), 19, 8, true)
 	g.box(Vector3(0, 0.18, -11.8), Vector3(6, 0.36, 1.3), "8c9390")
 	for side in [-1, 1]:
 		g.lantern(Vector3(side * 3.5, 2.4, -10.7), false)
 		g.box(Vector3(side * 3.5, 0.9, -10.7), Vector3(0.2, 1.8, 0.2), "5a493c")
-	g.label("御 书 房", Vector3(0, 3.25, -12.9), 72, "d2b778")
+	g.box(Vector3(0,3.65,-12.70),Vector3(3.0,0.66,0.12),"302f30")
+	g.label("御 书 房", Vector3(0, 3.65, -12.60), 42, "d2b778")
+	for side in [-1,1]:
+		g.cyl(Vector3(side*4.8,0.35,-11),0.40,0.52,0.65,"526369",12)
+		g.cyl(Vector3(side*4.8,0.72,-11),0.54,0.54,0.10,"9a9277",12)
 
 func _road() -> void:
 	_ground("686852")
@@ -162,14 +187,16 @@ func _road() -> void:
 		g.tree(Vector3(side * (6.8 + (i % 4) * 1.6), 0, -15 + i * 1.3), 0.8 + (i % 3) * 0.15)
 	for i in range(22): g.grass(Vector3(sin(i * 2.3) * 8, 0, cos(i * 1.7) * 12))
 	for side in [-1, 1]:
-		var tent := g.box(Vector3(side * 6, 0.8, -4), Vector3(2.9, 1.6, 3.0), "666d60")
-		tent.rotation.z = side * 0.05
-		g.box(Vector3(side * 6, 1.65, -4), Vector3(3.4, 0.15, 3.5), "8a8c71").rotation.z = side * 0.15
-		g.box(Vector3(side * 4, 0.18, 0), Vector3(0.5, 0.36, 2.5), "594b3c")
-	g.cyl(Vector3(-1, 0.13, 1), 0.7, 0.65, 0.25, "514d42", 10)
-	fire = g.sphere(Vector3(-1, 0.48, 1), Vector3(0.5, 0.8, 0.5), "e29843")
-	fire.material_override = g.mat("f3ab4e", 2)
-	g.lantern(Vector3(-1, 0.5, 1), false)
+		g.tent(Vector3(side*7.0,0,-4),side)
+		g.beam(Vector3(side*4,0.20,-1),Vector3(side*4,0.20,1.5),0.20,"594b3c",9)
+		g.jar(Vector3(side*5.1,0,-1.4),0.8)
+	for i in range(11):
+		var stone:=g.sphere(Vector3(-1+cos(i*TAU/11)*0.65,0.10,1+sin(i*TAU/11)*0.65),Vector3(0.30,0.22,0.26),"888c80")
+		stone.rotation.y=i*1.3
+	for i in range(3):g.beam(Vector3(-1.4+i*0.2,0.12,0.65),Vector3(-0.8+i*0.12,0.18,1.4),0.09,"4f4942")
+	fire = g.cyl(Vector3(-1, 0.48, 1),0.24,0.015,0.72,"e29843",7)
+	var flame_material:=StandardMaterial3D.new();flame_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;flame_material.albedo_color=Color("e5a25d");fire.material_override=flame_material
+	var fire_light:=OmniLight3D.new();fire_light.position=Vector3(-1,0.8,1);fire_light.light_color=Color("f0b56b");fire_light.light_energy=1.8;fire_light.omni_range=5;geometry.add_child(fire_light)
 	g.box(Vector3(0, 0.5, -12), Vector3(1.2, 1, 0.3), "847b62")
 	g.label("浙 东", Vector3(0, 1.1, -11.8), 38)
 
@@ -193,6 +220,7 @@ func _village() -> void:
 	g.building(Vector3(0, 0, -16), 10, 6)
 	g.label("宁 村 所", Vector3(0, 3.1, -12.8), 58)
 	for i in range(8): g.box(Vector3(5.4 + i % 3 * 0.55, 0.2 + floori(i / 3.0) * 0.4, -1.5), Vector3(0.5, 0.36, 0.55), "959a8d")
+	for i in range(5):g.jar(Vector3(-7.0+fmod(i*0.8,1.7),0,-7.4+(i/3.0)*0.7),0.75+(i%2)*0.2)
 
 func _water() -> void:
 	var shader := Shader.new()
@@ -202,7 +230,7 @@ func _water() -> void:
 	sea = g.mesh(plane, Vector3(0, -4, -65), material)
 
 func _wall() -> void:
-	_ground("687678")
+	g.box(Vector3(0,-0.22,2),Vector3(26,0.4,28),"687678",true)
 	_water()
 	g.box(Vector3(0, -2.3, -11.8), Vector3(26, 4.5, 1.4), "617172")
 	for side in [-1, 1]:
@@ -233,21 +261,42 @@ func _wall() -> void:
 
 func _temple() -> void:
 	_ground("514e46")
-	g.building(Vector3(0, 0, -17), 17, 7)
+	g.box(Vector3(0,4.55,1),Vector3(14.3,0.20,26),"493f36")
+	# An actual bedside chamber, with a view through the rear window into the town.
+	for x in range(-6,7):g.box(Vector3(x,0.006,0),Vector3(0.97,0.025,27),"5f4937")
+	for x in [-5.2,5.2]:g.box(Vector3(x,2.2,-11),Vector3(3.8,4.4,0.3),"a69c86",true)
+	g.box(Vector3(0,0.45,-11),Vector3(6.8,0.9,0.3),"a69c86",true)
+	g.box(Vector3(0,3.9,-11),Vector3(6.8,1.1,0.3),"a69c86",true)
+	for x in [-3.5,3.5]:g.box(Vector3(x,2.2,-10.78),Vector3(0.16,2.5,0.18),"654b3c")
+	for y in [1.0,3.45]:g.box(Vector3(0,y,-10.78),Vector3(7.2,0.16,0.18),"654b3c")
+	for x in [-2.8,-1.4,0,1.4,2.8]:g.box(Vector3(x,2.2,-10.77),Vector3(0.035,2.4,0.07),"654b3c")
+	for y in [1.5,2.95]:g.box(Vector3(0,y,-10.77),Vector3(7,0.035,0.07),"654b3c")
+	for i in range(7):
+		var pos:=Vector3(-12+i*4,-3,-24-(i%2)*5)
+		g.building(pos,3.2,4)
+		var lit:=g.box(pos+Vector3(0,2.0,2.15),Vector3(0.6,0.7,0.04),"edc484",false,dynamic)
+		lit.material_override=g.mat("edc484",0.7);window_lights.append(lit)
+	g.box(Vector3(0,-1.6,-15.5),Vector3(26,1.8,0.8),"617172")
+	for x in range(-12,13,2):g.box(Vector3(x,-0.35,-15.5),Vector3(1,0.7,0.8),"84928a")
 	for side in [-1, 1]:
 		for z in [-10, -3, 4, 11]:
-			g.cyl(Vector3(side * 8, 2.2, z), 0.25, 0.23, 4.4, "654b3c")
-			g.block_cylinder(Vector3(side*8,2.2,z),0.26,4.4)
-			g.box(Vector3(side * 9.5, 2.1, z), Vector3(0.3, 4.2, 4), "493f36")
-		g.lantern(Vector3(side * 5, 1.7, -2), false)
-		g.box(Vector3(side * 5, 0.6, -2), Vector3(0.25, 1.2, 0.25), "6c5945")
+			g.cyl(Vector3(side * 6.7, 2.2, z), 0.18, 0.17, 4.4, "654b3c")
+			g.box(Vector3(side*7,2.2,z),Vector3(0.25,4.4,7.0),"493f36",true)
+			g.box(Vector3(0,4.35,z),Vector3(14,0.25,0.28),"654b3c")
+		g.lantern(Vector3(side * 5.6, 1.7, -5), false)
+		g.box(Vector3(side * 5.6, 0.6, -5), Vector3(0.25, 1.2, 0.25), "6c5945")
 	# The four mementos stand on one continuous table; no invisible raised floor.
 	g.box(Vector3(0, 0.5, -4), Vector3(7.8, 0.15, 0.8), "70573f",true)
 	for x in [-3.5, 3.5]: g.box(Vector3(x, 0.25, -4), Vector3(0.15, 0.5, 0.65), "584732")
-	g.label("守 望", Vector3(0, 3.0, -13.2), 78, "bda776")
+	g.candle(Vector3(-3.7,0.60,-4))
+	g.jar(Vector3(5.7,0,-8.5),1.15)
+	for side in [-1,1]:
+		g.box(Vector3(side*5.0,2.3,-10.75),Vector3(0.65,2.4,0.035),"c8ba91")
+		g.label("守\n望" if side==-1 else "海\n疆",Vector3(side*5.0,2.3,-10.68),33,"75684e")
 
 func person(role: String, pos: Vector3, solid: bool = false) -> TangheCharacter:
 	var npc := TangheCharacter.new(); dynamic.add_child(npc); npc.position = pos; npc.build(role)
+	npc.rotation.y=PI
 	if solid:
 		var body := StaticBody3D.new(); dynamic.add_child(body); body.position = pos + Vector3(0, 0.9, 0)
 		var collision := CollisionShape3D.new(); var capsule := CapsuleShape3D.new(); capsule.height = 1.7; capsule.radius = 0.33; collision.shape = capsule; body.add_child(collision)
@@ -289,7 +338,7 @@ func mark_found(id: String) -> void:
 
 func focus(point_id: String) -> void:
 	focus_id = point_id; focused = true
-	actor.visible = false
+	actor.visible = true
 	var point := campaign.find_interaction(point_id)
 	if point.get("role","")=="beacon":
 		target_camera=Vector3(8,6,1.5)
@@ -298,17 +347,24 @@ func focus(point_id: String) -> void:
 	var pos := Vector3.ZERO
 	if not point.is_empty(): pos = Vector3(point["position"][0],0,point["position"][2])
 	var is_person: bool = people.has(point_id)
-	target_look = pos + Vector3(0,1.25 if is_person else 0.4,0)
-	target_camera = pos + Vector3(2.6,1.8,3.0) if is_person else pos + Vector3(1.0,1.9,2.2)
+	target_look = pos + Vector3(0.32,1.18 if is_person else 0.4,0)
+	target_camera = pos + Vector3(2.1,1.72,3.3) if is_person else pos + Vector3(1.0,1.9,2.2)
 	if people.has(point_id):
 		people[point_id].look_at(Vector3(player.position.x, people[point_id].position.y, player.position.z))
 		people[point_id].speaking = true
+		actor.look_at(Vector3(pos.x,actor.global_position.y,pos.z))
 	actor.speaking = false
 
 func release_focus() -> void:
 	focused = false
 	actor.visible = true
 	for npc in people.values(): npc.speaking = false
+
+func title_view() -> void:
+	focused=true
+	actor.visible=true
+	target_camera=Vector3(-4.5,3.1,11.6)
+	target_look=Vector3(0.0,1.8,-7)
 
 func battle(progress: float) -> void:
 	focused = true
@@ -356,7 +412,7 @@ func ending(id: String) -> void:
 	else:
 		target_camera = Vector3(4,2.1,-1); target_look = Vector3(0,1.2,-6)
 		if people.has("visitor_arrival"):
-			people["visitor_arrival"].position=Vector3(1.0,-0.38,-6)
+			people["visitor_arrival"].position=Vector3(1.0,0,-6)
 			people["visitor_arrival"].rotation.y=PI/2
 			people["visitor_arrival"].sit_down()
 		else:people["last_friend"] = person("emperor",Vector3(1.0,0,-6))

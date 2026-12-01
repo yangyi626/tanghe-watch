@@ -48,6 +48,9 @@ write('timber', grain * .018 + fine * .08 + .5, wood, .65)
 plaster = .82 + noise(4) * .06 + noise(12) * .06 + fine * .6
 write('plaster', .5 + noise(32) * .03 + fine * .08, plaster, .94)
 
+soil = .66 + noise(7) * .17 + noise(32) * .10 + noise(128) * .08
+write('soil', .5 + noise(32) * .07 + fine * .13, soil, .95)
+
 # Curved clay roof tiles, staggered at the ends of each row.
 tx = (x + (y // 128 % 2) * 32) % 64
 ty = y % 128
@@ -64,4 +67,4 @@ rgba = np.zeros((n, n, 4), dtype=np.uint8)
 rgba[:, :, :3] = [13, 18, 23]
 rgba[:, :, 3] = np.uint8(alpha * 255)
 Image.fromarray(rgba).save(OUT / 'contact_shadow.png')
-print('Wrote 13 original surface/contact maps, seed1387.')
+print('Wrote 16 original surface/contact maps, seed1387.')

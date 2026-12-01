@@ -20,17 +20,28 @@ var base_poses: Dictionary = {}
 var animation_player: AnimationPlayer
 var seated := false
 var active_motion := ""
+var rest_height := 0.0
 
 func build(kind: String) -> void:
 	role = kind
 	var palette := {"hero": "253f53", "emperor": "a26735", "veteran": "485357", "general": "535965", "eunuch": "615461", "soldier": "5a6668", "young_soldier": "677a7b", "villager": "655e4e", "farmer": "7a6a4b", "grandmother": "6e665d", "child": "8a7659", "envoy": "64513f"}
 	var cloth: String = palette.get(role, "5f6765")
 	var g := TangheGeometry.new(self)
-	var model_path := "res://assets/models/" + ("tanghe_rig.glb" if role == "hero" else "emperor.glb" if role == "emperor" else "veteran.glb" if role == "veteran" else "")
+	var models := {"hero":"tanghe_rig", "emperor":"emperor", "veteran":"veteran", "general":"veteran", "eunuch":"eunuch", "grandmother":"grandmother", "soldier":"villager", "young_soldier":"villager", "villager":"villager", "farmer":"villager", "child":"villager", "envoy":"eunuch"}
+	var model_path := "res://assets/models/" + str(models.get(role,"")) + ".glb"
+	if not ResourceLoader.exists(model_path) and role in ["soldier","young_soldier","villager","farmer"]:
+		model_path = "res://assets/models/veteran.glb"
 	if model_path.ends_with(".glb") and ResourceLoader.exists(model_path):
 		imported = load(model_path).instantiate()
 		add_child(imported)
 		_normalize(imported)
+		rest_height=imported.position.y
+		_contact_shadow()
+		if role in ["soldier","young_soldier","general"]:
+			g.sphere(Vector3(0,1.75,0),Vector3(0.39,0.25,0.38),"535d5b")
+			for side in [-1,1]:g.sphere(Vector3(side*0.28,1.43,0),Vector3(0.22,0.15,0.30),"636c69")
+			for col in range(5):
+				for row in range(3):g.box(Vector3(-0.19+col*0.095,1.15+row*0.10,-0.20),Vector3(0.09,0.09,0.045),"636c69")
 		var players := imported.find_children("*", "AnimationPlayer", true, false)
 		if not players.is_empty():
 			animation_player = players[0]
@@ -84,6 +95,17 @@ func build(kind: String) -> void:
 		g.cyl(Vector3(0, 0.22, 0.02), 0.19, 0.15, 0.16, "252f33", 10, head)
 	if role in ["child", "young_soldier"]: scale *= 0.82 if role == "child" else 0.95
 	if role == "grandmother": torso.rotation.x = 0.15
+	_contact_shadow()
+
+func _contact_shadow() -> void:
+	var plane:=PlaneMesh.new();plane.size=Vector2(1.1,0.85)
+	var material:=StandardMaterial3D.new()
+	material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.albedo_texture=load("res://assets/materials/contact_shadow.png")
+	material.no_depth_test=false
+	var shadow:=MeshInstance3D.new();shadow.mesh=plane;shadow.material_override=material
+	shadow.position.y=0.014;shadow.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(shadow)
 
 func _joint(pos: Vector3) -> Node3D:
 	var node := Node3D.new()
@@ -96,22 +118,22 @@ func _normalize(node: Node3D) -> void:
 	var bounds := AABB()
 	var first := true
 	for mi in meshes:
-		if OS.has_feature("web") or "llvmpipe" in RenderingServer.get_video_adapter_name().to_lower():
-			for surface in range(mi.mesh.get_surface_count()):
-				var source: Material=mi.get_active_material(surface)
-				if source is StandardMaterial3D:
-					var efficient: StandardMaterial3D=source.duplicate()
-					efficient.shading_mode=BaseMaterial3D.SHADING_MODE_PER_VERTEX
-					mi.set_surface_override_material(surface,efficient)
+		for surface in range(mi.mesh.get_surface_count()):
+			var source: Material=mi.get_active_material(surface)
+			if source is StandardMaterial3D:
+				var detailed: StandardMaterial3D=source.duplicate()
+				detailed.shading_mode=BaseMaterial3D.SHADING_MODE_PER_PIXEL
+				detailed.roughness=maxf(0.72,detailed.roughness)
+				mi.set_surface_override_material(surface,detailed)
 		var local: AABB = (node.global_transform.affine_inverse() * mi.global_transform) * mi.get_aabb()
 		bounds = local if first else bounds.merge(local)
 		first = false
 	if not first and bounds.size.y > 0:
-		var ratio := 1.82 / bounds.size.y
+		var ratio := (1.12 if role=="child" else 1.60 if role=="grandmother" else 1.82) / bounds.size.y
 		node.scale = Vector3.ONE * ratio
 		node.position = -Vector3(bounds.get_center().x, bounds.position.y, bounds.get_center().z) * ratio
-		# Tripo front is +Z; our actors face -Z.
-		node.rotation.y = PI / 2 if role == "hero" else PI
+		# These delivered character meshes face +X; the actor's forward is -Z.
+		node.rotation.y = PI / 2
 
 func _skeleton(node: Node) -> Skeleton3D:
 	if node is Skeleton3D: return node
@@ -125,6 +147,10 @@ func _process(delta: float) -> void:
 	var stride := sin(clock * 7.5) * (0.38 if moving else 0.015)
 	var nod := sin(clock * 2.1) * 0.025
 	if imported != null:
+		imported.position.y=rest_height+sin(clock*1.8)*0.002
+		if animation_player==null and not seated:
+			imported.rotation.z=sin(clock*1.65)*0.004
+			imported.rotation.x=sin(clock*1.3)*0.006+(sin(clock*2.2)*0.012 if speaking else 0.0)
 		if animation_player != null:
 			var target := "sit" if seated else "walk" if moving else "idle"
 			for name in animation_player.get_animation_list():
@@ -152,24 +178,32 @@ func _process(delta: float) -> void:
 	if role == "veteran": head.rotation.x += 0.12
 
 func sit_down() -> void:
+	if seated:return
 	seated=true
 	if imported!=null and skeleton==null:
-		# Pose a rigid robe mesh at the hips/knees for the seated bedside tableau.
+		# The delivered figure faces +X: fold thighs forward, then shins down.
 		for mi in imported.find_children("*","MeshInstance3D",true,false):
 			var posed:=ArrayMesh.new()
 			for surface in range(mi.mesh.get_surface_count()):
 				var arrays:Array=mi.mesh.surface_get_arrays(surface)
 				var vertices:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+				var normals:PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
 				var bounds:AABB=mi.mesh.get_aabb()
 				var h:float=bounds.size.y
+				var hip:=Vector3(bounds.get_center().x,bounds.position.y+h*0.52,bounds.get_center().z)
+				var knee:=hip+Basis(Vector3.BACK,PI/2)*Vector3(0,-h*0.26,0)
 				for i in range(vertices.size()):
 					var p:Vector3=vertices[i]
 					var y:float=(p.y-bounds.position.y)/h
-					if y<0.51:
-						p.y-=minf(0.16,maxf(0,(y-0.15)*0.5))*h
-						p.z+=minf(0.20,maxf(0,(0.51-y)*0.8))*h
+					var hip_angle:float=PI/2*clampf((0.58-y)/0.10,0,1)
+					var knee_angle:float=-PI/2*clampf((0.30-y)/0.08,0,1)
+					p=hip+Basis(Vector3.BACK,hip_angle)*(p-hip)
+					if knee_angle!=0:p=knee+Basis(Vector3.BACK,knee_angle)*(p-knee)
+					p.y-=h*0.25
 					vertices[i]=p
+					if normals.size()==vertices.size():normals[i]=(Basis(Vector3.BACK,hip_angle+knee_angle)*normals[i]).normalized()
 				arrays[Mesh.ARRAY_VERTEX]=vertices
+				arrays[Mesh.ARRAY_NORMAL]=normals
 				posed.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
 				posed.surface_set_material(posed.get_surface_count()-1,mi.mesh.surface_get_material(surface))
 			mi.mesh=posed
