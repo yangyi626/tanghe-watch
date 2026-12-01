@@ -32,7 +32,8 @@ func resolve(source: Dictionary, state: Dictionary) -> Dictionary:
 		var flag: bool = state["flags"].get(variant.get("flag", ""), false)
 		var choice: bool = state["choices"].get(variant.get("act", ""), "") == variant.get("choice", "__none__")
 		var clue: bool = variant.get("clue", "__none__") in state["clues"]
-		if flag or choice or clue:
+		var outcome: bool = state["gate_outcomes"].get(variant.get("gate", ""), "") == variant.get("outcome", "__none__")
+		if flag or choice or clue or outcome:
 			result.merge(variant, true)
 	return result
 

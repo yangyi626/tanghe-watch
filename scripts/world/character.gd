@@ -19,6 +19,7 @@ var bone_ids: Dictionary = {}
 var base_poses: Dictionary = {}
 var animation_player: AnimationPlayer
 var seated := false
+var active_motion := ""
 
 func build(kind: String) -> void:
 	role = kind
@@ -34,7 +35,7 @@ func build(kind: String) -> void:
 		if not players.is_empty():
 			animation_player = players[0]
 			for name in animation_player.get_animation_list():
-				animation_player.get_animation(name).loop_mode = Animation.LOOP_LINEAR
+				animation_player.get_animation(name).loop_mode = Animation.LOOP_NONE if str(name).ends_with("sit") else Animation.LOOP_LINEAR
 		skeleton = _skeleton(imported)
 		if skeleton != null:
 			for index in range(skeleton.get_bone_count()):
@@ -127,8 +128,9 @@ func _process(delta: float) -> void:
 		if animation_player != null:
 			var target := "sit" if seated else "walk" if moving else "idle"
 			for name in animation_player.get_animation_list():
-				if str(name).ends_with(target) and animation_player.current_animation != name:
+				if str(name).ends_with(target) and active_motion != target:
 					animation_player.play(name, 0.18)
+					active_motion=target
 			return
 		if skeleton != null:
 			for name in bone_ids:

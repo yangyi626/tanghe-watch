@@ -71,6 +71,11 @@ func test_routes()->void:
 	check("all four endings reached",endings.size()==4)
 	var missing:=route("wait","ignore","promise_later","south",false)
 	check("no phantom objects on ordinary route",missing.state["memories"].is_empty())
+	var absent:=TangheCampaign.new();absent.state=missing.state.duplicate(true)
+	check("absent Wang Fu is not named as south defender",absent.find_interaction("gate_south")["label"]=="南门 · 值守士兵")
+	absent.state["memories"].append("folded_arrow");absent.advance()
+	var arrow:=absent.narrative.reading(absent.find_interaction("relic_arrow"),absent.state)
+	check("north loss memory describes withdrawal", "退进内街" in arrow[1]["text"])
 
 func test_reading()->void:
 	var c:=TangheCampaign.new()
