@@ -7,6 +7,16 @@
       "bytes": 942356
     },
     {
+      "file": "assets/models/eunuch.glb",
+      "sha256": "ab9ff05179e650ba2e55e292c2fc0afe12307555d7fad87c953ff4aacc90a7b2",
+      "bytes": 2279464
+    },
+    {
+      "file": "assets/models/grandmother.glb",
+      "sha256": "9b6365123899a627a97471f5717962a81c06ec3f390325b2e1ef75fc0e21a368",
+      "bytes": 3628596
+    },
+    {
       "file": "assets/models/tanghe.glb",
       "sha256": "c73c516127e75d42bd1f8559f8390b85c02d99904c7430ea94e47074a8284325",
       "bytes": 1095100
@@ -20,6 +30,11 @@
       "file": "assets/models/veteran.glb",
       "sha256": "34df7765ad5eaee47f99112423df9aebd2c538136edd83ca57cee1bdf54c3aab",
       "bytes": 1095120
+    },
+    {
+      "file": "assets/models/villager.glb",
+      "sha256": "b2692e3c82c68d5c3d998bd26a40d2967baf79f84c5584c16032fed3ff5e9bf3",
+      "bytes": 3739140
     }
   ],
   "processing": "Decoded meshopt and quantization; idle/walk/sit skeleton clips attached by bone identity, horizontal root motion removed."
