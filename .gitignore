@@ -1,0 +1,14 @@
+# Godot 4
+.godot/
+*.translation
+/android/
+/builds/
+/export/
+
+# Local testing artifacts
+*.log
+__pycache__/
+
+# OS files
+.DS_Store
+Thumbs.db

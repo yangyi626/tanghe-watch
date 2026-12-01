@@ -1,0 +1,85 @@
+{
+  "id": "ningcun",
+  "number": "三",
+  "title": "宁村所，第一道墙",
+  "place": "宁村所 · 议事厅外空地 · 白天",
+  "world": "village",
+  "background": "1e2a18",
+  "ground": "707e5e",
+  "light": "c8c09a",
+  "intro": "宁村所的空地上，围了一圈沉默的人。\n他们不信任你，就像他们不信任上一个来的人。\n\n老井旁边有块刻了字的石头。",
+  "objective": "走到空地，找找老井旁边的石头，再和里正说话。",
+  "interactions": [
+    {
+      "id": "inscribed_stone",
+      "kind": "clue",
+      "label": "井边刻字的石头",
+      "position": [-4, 0, -1],
+      "text": "洪武十年，倭寇至，无人救。\n他们等过一次，没等到。",
+      "memory": "stone_fragment"
+    },
+    {
+      "id": "grandma",
+      "kind": "npc",
+      "label": "老婆婆",
+      "position": [3, 0, 2],
+      "text": "上回朝廷来人，说要修墙，把我家的石头搬走了。墙没修起来，石头也没还。"
+    },
+    {
+      "id": "child",
+      "kind": "npc",
+      "label": "孩子",
+      "position": [5, 0, -3],
+      "text": "……（他跑开了，但在远处停下来看你。）"
+    },
+    {
+      "id": "chen_da",
+      "kind": "story",
+      "label": "里正陈大",
+      "position": [0, 0, -7],
+      "text": ""
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "陈大",
+      "text": "征徭役的事，能不能宽限些日子？",
+      "probe": "你们上次吃过亏？",
+      "reply": "陈大说出了洪武十年的事：朝廷来了人，走了，什么都没留下。",
+      "hint": "他说“宽限”不是“不征”——知道拒绝不了，在争条件。"
+    },
+    {
+      "speaker": "陈大",
+      "text": "将军是朝廷的人，我们信将军……",
+      "probe": "你信什么？",
+      "reply": "“我信将军打过仗，但打仗的人不一定记得我们。”",
+      "hint": "后半句没说完，他看了一眼老婆婆。"
+    },
+    {
+      "speaker": "陈大",
+      "text": "只要将军能守住这里，乡亲们……"
+    }
+  ],
+  "choices": [
+    {
+      "id": "return_stones",
+      "label": "先把老婆婆的石头还回来，再谈修墙",
+      "result": "汤和让亲兵当场去找石头，找不回来的用军队石料补。\n几天后，乡亲们主动来帮忙修墙。",
+      "flags": { "east_support": true }
+    },
+    {
+      "id": "promise_later",
+      "label": "承诺修墙后给补偿，先征徭役",
+      "result": "里正点头，百姓沉默地来了。\n墙修起来了，但有些事没有说开。",
+      "flags": {}
+    },
+    {
+      "id": "listen",
+      "label": "带我去听他们说",
+      "result": "汤和亲自去每家每户，三天后百姓主动来修墙。\n修墙晚了三天，但每个缺口旁边都有人主动守。",
+      "requires_clue": "inscribed_stone",
+      "gold": true,
+      "flags": { "all_neighbors": true }
+    }
+  ]
+}

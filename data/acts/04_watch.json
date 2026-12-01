@@ -1,0 +1,74 @@
+{
+  "id": "watch",
+  "number": "四",
+  "title": "倭寇来了",
+  "place": "宁村所城墙 · 深夜",
+  "world": "wall",
+  "background": "080f1a",
+  "ground": "3a3f45",
+  "light": "5070a0",
+  "intro": "深夜，城墙上风声很大。\n远处有船影。\n\n三个缺口各有人守，但他们都在等你。",
+  "objective": "先走到城墙上找找刻的名字，再看三个缺口旁边的人。",
+  "hold_seconds": 10,
+  "interactions": [
+    {
+      "id": "wall_name",
+      "kind": "clue",
+      "label": "墙上刻的名字",
+      "position": [4, 0, -8],
+      "text": "他来过这里，他在等他爹。",
+      "memory": "folded_arrow"
+    },
+    {
+      "id": "gate_east",
+      "kind": "npc",
+      "label": "东门 · 老婆婆的儿子",
+      "position": [-8, 0, -5],
+      "text": "将军，我不会打仗，但我能喊人。"
+    },
+    {
+      "id": "gate_south",
+      "kind": "npc",
+      "label": "南门 · 王福",
+      "position": [0, 0, -5],
+      "text": "将军，这里交给我。"
+    },
+    {
+      "id": "gate_north",
+      "kind": "npc",
+      "label": "北门 · 年轻士兵",
+      "position": [8, 0, -5],
+      "text": "将军……我能行的。"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "宁村所，深夜",
+      "text": "船影越来越近。\n三个缺口各有人守——但他们都在等你。"
+    },
+    {
+      "speaker": "宁村所，深夜",
+      "text": "你只能亲自去一个缺口。\n选好之后，按住空格或鼠标左键，守住它。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "east",
+      "label": "守东门",
+      "result": "",
+      "flags": {}
+    },
+    {
+      "id": "south",
+      "label": "守南门",
+      "result": "",
+      "flags": {}
+    },
+    {
+      "id": "north",
+      "label": "守北门",
+      "result": "",
+      "flags": {}
+    }
+  ]
+}

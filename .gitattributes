@@ -1,0 +1,15 @@
+# Normalize text files, keep line endings consistent.
+* text=auto
+
+# Godot resources
+*.gd text
+*.tscn text
+*.godot text
+*.import text
+
+# Binary assets
+*.otf binary
+*.png binary
+*.jpg binary
+*.ogg binary
+*.wav binary

@@ -1,0 +1,70 @@
+{
+  "id": "memories",
+  "number": "五",
+  "title": "最后一夜",
+  "place": "汤和庙内室 · 夜",
+  "world": "temple",
+  "background": "0a0906",
+  "ground": "2a2320",
+  "light": "b09060",
+  "intro": "桌上放着这一路收集到的旧物。\n你守过的地方，你帮过的人，都在这里了。",
+  "objective": "走到桌边，触碰这一路留下的旧物，然后回答那个问题。",
+  "interactions": [
+    {
+      "id": "relic_edict",
+      "kind": "memory",
+      "label": "未宣读的圣旨",
+      "position": [-3, 0, -4],
+      "text": "廊道那夜，你是唯一活着走出来的人。",
+      "requires_memory": "edict"
+    },
+    {
+      "id": "relic_sandals",
+      "kind": "memory",
+      "label": "王福儿子的草鞋",
+      "position": [-1, 0, -4],
+      "text": "王福找到儿子那天，没有告诉你，但你看见他笑了。",
+      "requires_memory": "sandals"
+    },
+    {
+      "id": "relic_stone",
+      "kind": "memory",
+      "label": "老婆婆还回来的石头碎片",
+      "position": [1, 0, -4],
+      "text": "她把补回来的石料刻了汤和的名字。",
+      "requires_memory": "stone_fragment"
+    },
+    {
+      "id": "relic_arrow",
+      "kind": "memory",
+      "label": "年轻士兵折的一支箭",
+      "position": [3, 0, -4],
+      "text": "他说：“将军，我守住了。”",
+      "requires_memory": "folded_arrow"
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "使者",
+      "text": "汤将军，皇上问，您最后想说什么？"
+    }
+  ],
+  "choices": [
+    {
+      "id": "lights",
+      "label": "守住了。",
+      "result": ""
+    },
+    {
+      "id": "retire",
+      "label": "替我谢谢他们。",
+      "result": ""
+    },
+    {
+      "id": "alone",
+      "label": "还不够。",
+      "result": "",
+      "requires_loss": true
+    }
+  ]
+}

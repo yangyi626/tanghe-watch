@@ -1,0 +1,76 @@
+{
+  "id": "road",
+  "number": "二",
+  "title": "回乡路上",
+  "place": "回乡官道 · 树林边营地 · 黄昏",
+  "world": "road",
+  "background": "1a1507",
+  "ground": "5c4a2a",
+  "light": "d4b06a",
+  "intro": "黄昏的光斜着打在路上。\n营地的火堆旁，有个人一直没有转过身来。",
+  "objective": "走到营地，看看路边草丛里有没有什么东西。",
+  "interactions": [
+    {
+      "id": "sandals",
+      "kind": "clue",
+      "label": "孩子的草鞋",
+      "position": [3, 0, 2],
+      "text": "这是他儿子的，他从来没提过。",
+      "memory": "sandals"
+    },
+    {
+      "id": "captain",
+      "kind": "npc",
+      "label": "亲兵队长",
+      "position": [-3, 0, -1],
+      "text": "将军，王福那边……他家在宁村所附近，但他儿子上个月的信说，村子被倭寇烧了。他自己不说。"
+    },
+    {
+      "id": "wang_fu",
+      "kind": "story",
+      "label": "王福",
+      "position": [0, 0, -8],
+      "text": ""
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "王福",
+      "text": "将军，您去宁村所，小的还能跟着吗？",
+      "probe": "你家里怎么了？",
+      "reply": "王福停顿了很久。\n“村子……不在了。”",
+      "hint": "他问“能跟着吗”——不是“我要跟着”，在给你退路。"
+    },
+    {
+      "speaker": "王福",
+      "text": "没事的，小的一个人惯了。",
+      "probe": "那封信给我看看。",
+      "reply": "信里写：“爹，村子没了，我在哪里等你？”",
+      "hint": "他手里的信纸边皱了，反复看过很多次。"
+    },
+    {
+      "speaker": "王福",
+      "text": "将军您别管我，我自己能……"
+    }
+  ],
+  "choices": [
+    {
+      "id": "bring_along",
+      "label": "带他一起去宁村所，帮他找儿子",
+      "result": "王福跪下来，没有说话。\n他跟着走了一路，一句多余的话都没有说。",
+      "flags": { "wang_fu": true }
+    },
+    {
+      "id": "give_money",
+      "label": "给他钱，让他自己去找儿子",
+      "result": "他接过钱，点头，转身就走，很快。\n你不知道他去了哪里。",
+      "flags": { "wang_returns": true }
+    },
+    {
+      "id": "ignore",
+      "label": "什么都不问，继续赶路",
+      "result": "营地熄了火，大家继续上路。\n王福没有再出现在队伍里。",
+      "flags": {}
+    }
+  ]
+}

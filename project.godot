@@ -1,0 +1,33 @@
+; Engine configuration file.
+; Generated for 守望·汤和 — do not edit manually.
+
+config_version=5
+
+[application]
+
+config/name="守望·汤和"
+config/name_localized={
+"zh_CN": "守望·汤和"
+}
+config/version="0.1.0"
+config/tags=PackedStringArray("narrative", "godot4", "osgj2026")
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.5", "Forward Plus")
+boot_splash/bg_color=Color(0.04, 0.07, 0.13, 1)
+boot_splash/show_image=false
+
+[autoload]
+
+CampaignState="*res://scripts/autoload/campaign_state.gd"
+
+[display]
+
+window/size/viewport_width=1440
+window/size/viewport_height=900
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"

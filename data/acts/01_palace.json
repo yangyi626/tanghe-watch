@@ -1,0 +1,84 @@
+{
+  "id": "palace",
+  "number": "一",
+  "title": "交出兵权那一夜",
+  "place": "南京皇宫 · 御书房外廊道 · 夜",
+  "world": "palace",
+  "background": "101e35",
+  "ground": "43494f",
+  "light": "99b0cc",
+  "intro": "御书房的门还关着。\n你和那些打过天下的人，都在等一道旨意。\n\n廊道尽头，宫门紧闭。",
+  "objective": "走到宫门方向，沿途看看柱子后面。",
+  "interactions": [
+    {
+      "id": "edict",
+      "kind": "clue",
+      "label": "未宣读的圣旨",
+      "position": [-5, 0, -3],
+      "text": "这个人昨天还在，今天就没了。",
+      "memory": "edict"
+    },
+    {
+      "id": "eunuch",
+      "kind": "npc",
+      "label": "宦官小李",
+      "position": [4, 0, 1],
+      "text": "今晚徐大将军也在里头……哦，不，徐大将军昨天就……唉。"
+    },
+    {
+      "id": "li_wenzhong",
+      "kind": "npc",
+      "label": "老将李文忠",
+      "position": [-4, 0, -5],
+      "text": "汤兄，你想好了吗？"
+    },
+    {
+      "id": "emperor",
+      "kind": "story",
+      "label": "朱元璋召见",
+      "position": [0, 0, -10],
+      "text": ""
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "朱元璋",
+      "text": "淮西的兄弟，就剩咱们了。",
+      "probe": "陛下是想要臣的剑？",
+      "reply": "朱元璋看着你腰间的佩剑，沉默了两秒，然后笑了。",
+      "hint": "他说“咱们”，眼神却落在你的剑上。"
+    },
+    {
+      "speaker": "朱元璋",
+      "text": "你这把老骨头，还能撑几年？",
+      "probe": "臣想为陛下守一方海疆。",
+      "reply": "朱元璋抬起头，第一次认真看向你。眼神变了。",
+      "hint": "太监悄悄看了一眼门口。"
+    },
+    {
+      "speaker": "朱元璋",
+      "text": "浙东沿海倭寇猖獗，朕愁啊。"
+    }
+  ],
+  "choices": [
+    {
+      "id": "volunteer",
+      "label": "主动交出兵权，请命去宁村所守海防",
+      "result": "汤和解下佩剑，双手奉上。\n朱元璋说：“去吧，替朕守好那片海。”",
+      "flags": { "imperial_support": true }
+    },
+    {
+      "id": "wait",
+      "label": "等陛下开口，被动交权",
+      "result": "“汤和，你的兵……”\n你把剑递过去，他没有说谢谢。"
+    },
+    {
+      "id": "show_edict",
+      "label": "把未宣读的圣旨放在桌上",
+      "result": "“陛下，臣不想成为那道旨意。”\n朱元璋第一次真的看着你的眼睛：\n“去宁村所吧，好好活着。”",
+      "requires_clue": "edict",
+      "gold": true,
+      "flags": { "imperial_aid": true }
+    }
+  ]
+}
