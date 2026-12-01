@@ -110,6 +110,11 @@ func _close_note() -> void:
 		_open_menu()
 		return
 	ui.dialogue.hide()
+	if _should_auto_begin_dialogue():
+		campaign.begin_dialogue()
+		_save()
+		_render()
+		return
 	world.input_enabled = campaign.state["phase"] in ["explore", "dialogue", "decision"]
 	ui.return_button.visible = campaign.state["phase"] in ["dialogue", "decision"]
 	ui.update_hud(campaign)
@@ -157,6 +162,31 @@ func _open_menu() -> void:
 	world.input_enabled = false
 	world.shake = 0.0
 	ui.show_menu(has_save or session_started)
+
+# ── helpers ───────────────────────────────────────────────────────────────────
+
+## In act 5, once all accessible memory relics have been collected, the visitor
+## should arrive automatically — the player does not need to walk to the story
+## point. Returns true only after the last collectible relic is marked.
+func _should_auto_begin_dialogue() -> bool:
+	if int(campaign.state["act_index"]) != 4:
+		return false
+	if campaign.state["phase"] != "explore":
+		return false
+	var act := campaign.current_act()
+	var accessible := 0
+	var collected := 0
+	for point in act["interactions"]:
+		if point["kind"] != "memory":
+			continue
+		var accessible_now := true
+		if point.has("requires_memory") and not campaign.state["memories"].has(point["requires_memory"]):
+			accessible_now = false
+		if accessible_now:
+			accessible += 1
+			if point["id"] in campaign.state["clues"]:
+				collected += 1
+	return accessible > 0 and collected >= accessible
 
 # ── input / hold mechanic ─────────────────────────────────────────────────────
 

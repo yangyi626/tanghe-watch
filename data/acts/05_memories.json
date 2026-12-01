@@ -41,6 +41,13 @@
       "position": [3, 0, -4],
       "text": "他说：“将军，我守住了。”",
       "requires_memory": "folded_arrow"
+    },
+    {
+      "id": "visitor_arrival",
+      "kind": "story",
+      "label": "门口",
+      "position": [0, 0, -8],
+      "text": ""
     }
   ],
   "dialogue": [
