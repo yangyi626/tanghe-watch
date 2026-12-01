@@ -1,15 +1,32 @@
-# 素材来源与许可
+# 素材与代码来源
 
-## Noto Sans CJK SC
+游戏离线运行。以下资产已随源码接入，不需要玩家登录 Tripo 或提供 API Key。
 
-- 文件：`assets/fonts/NotoSansCJKsc-Regular.otf`
-- 许可：SIL Open Font License 1.1（见 `assets/fonts/NotoSansCJK-OFL.txt`）
-- 来源：<https://github.com/notofonts/noto-cjk>
+| 资产 | 来源 / 版本 | 使用位置 |
+| --- | --- | --- |
+| 汤和原始模型 `assets/models/tanghe.glb` | Tripo Studio HD `v3.1-20260211`，任务 `01a23146-3f7e-7dc7-8168-5843eec2d669` | 原始角色参考；游戏使用下列带骨骼版本 |
+| 汤和 `tanghe_rig.glb` | 同一模型的绑定任务 `01a2314e-55a5-7235-b2e5-5a1afc8de566`，Mixamo 命名骨骼 | 玩家角色与守城 |
+| 汤和行走 / 待机 | Tripo 原生预设 `preset:biped:walk`、`preset:biped:idle`；重定向任务 `01a2316d-b978-7496-95e0-3ec0f592d992`、`01a2316e-edf5-7eea-93a7-3f1e23ecf13c` | 已按骨骼名合入角色 GLB，移除水平根运动，由实际移动输入驱动 |
+| 朱元璋 `emperor.glb` | Tripo Studio HD `v3.1-20260211`，任务 `01a23153-4df1-7b67-b94b-78122ad0f945` | 召见、故人来访 |
+| 王福 `veteran.glb` | Tripo Studio HD `v3.1-20260211`，任务 `01a23169-28d7-7f17-b651-4a5ad43e567a` | 官道、第三幕桥梁、南门支援 |
+| 其他角色、建筑、道具、植被、船只、水面和箭矢 | 本项目的 `character.gd`、`geometry.gd`、`tanghe_world.gd` 原创程序化资产 | 五幕场景与条件人物 |
+| `assets/battle/coast.png`、`impact.png`、`dawn.png` | 本项目三维场景渲染，含同一组已登记模型；由 `tools/render_battle.gd` 复现 | 守城静帧与 Tween。它们是三维渲染静帧，不冒称另一次在线图片生成 |
+| `assets/audio/` 中配乐和音效 | `tools/synthesize_audio.py` 原创合成，固定种子与音高；无外部录音采样 | 宫廷低弦、官道/村落笛声主题、战鼓、风浪、室内环境、脚步、衣料、冲击与提示 |
+| Noto Sans CJK SC 字体 | [Noto CJK](https://github.com/notofonts/noto-cjk)，原文件未修改 | 随包中文；[SIL OFL 1.1](../assets/fonts/NotoSansCJK-OFL.txt) |
+| 网格、材质、碰撞等基础辅助函数的模式 | [QIN.EXE](https://github.com/yangyi626/QIN.EXE)，`palace_world.gd`；分支组织参考 `rain_audience_core.gd` | 保留[原 MIT 声明](licenses/QIN-EXE-MIT.txt)，叙事核心独立实现 |
 
-## 程序化建模
+## 生成提示与处理
 
-全部 3D 场景由 GDScript 程序化生成（`scripts/world/tanghe_world.gd`），不依赖外部模型文件。建筑造型参考明代官式做法，做低多边形简化，非实测复原。
+汤和：年长、短灰须、深蓝明代交领军服与克制的甲片、黑色便帽、完整成人比例、独立人物、A 姿态、低多边形叙事游戏风格，排除清代辫发和西式奇幻装备。
 
-## 历史素材
+朱元璋：早明皇帝、短须、黑色折角帽、赭金衣饰、自然站姿、完整人物、与汤和一致的哑光低多边形风格，排除清式服饰与欧式奇幻风格。生成结果为带护肩的风格化形象，不宣称是严格服饰复原。
 
-历史人物、地名、事件取自公开史料与非遗名录，仅在叙事层面引用；剧情中的人物心理与对话均为虚构。
+王福：五十余岁的中国老兵、疲惫温和的脸、朴素灰褐交领衣、绑腿与草鞋、手持家书、肩背微垂、完整低多边形角色，无豪华铠甲或场景底座。
+
+原始交付包含 Godot 4.5 不支持的 meshopt 压缩和量化扩展。本项目解码同一交付文件，保留纹理、模型和骨骼；未为导入问题重新生成模型。`tools/normalize_glb.mjs` 与 `attach_motions.mjs` 记录处理方法，文件指纹见 `data/model_manifest.json`。开发期 Smart Mesh 请求被权限拒绝，未产生交付任务，未当成成功资产。
+
+## 许可边界
+
+本项目原创代码、程序化资产与合成音频使用根目录 [MIT](../LICENSE)。QIN.EXE 的原声明和字体的 OFL 随包保留。Tripo 生成模型的使用适用账号与服务条款（[Tripo 官网](https://www.tripo3d.ai/)）；本仓库不把服务生成资产自动改称 MIT，也不以代码许可替代其适用条款。所有生成内容为本作委托创建，未导入公共图库或他人工作区的模型。
+
+无素材任务授权 URL、OAuth 回调、上传签名、密钥或私有操作记录进入仓库。原始任务、失败记录和未公开的原始交付由作者私有开发账本保留。

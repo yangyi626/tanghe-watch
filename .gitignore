@@ -4,6 +4,11 @@
 /android/
 /builds/
 /export/
+**/node_modules/
+.env
+.env.*
+*.tmp
+*.bak
 
 # Local testing artifacts
 *.log

@@ -1,0 +1,26 @@
+{
+  "source": "Tripo Studio personal account, HD v3.1-20260211; rig v3.0-20260909; original generation prompts and task IDs in docs/ASSETS.md",
+  "models": [
+    {
+      "file": "assets/models/emperor.glb",
+      "sha256": "739355902462e8d7d03d491dda4dde600af6c91afa036c2578f214d7525e0e3e",
+      "bytes": 942356
+    },
+    {
+      "file": "assets/models/tanghe.glb",
+      "sha256": "c73c516127e75d42bd1f8559f8390b85c02d99904c7430ea94e47074a8284325",
+      "bytes": 1095100
+    },
+    {
+      "file": "assets/models/tanghe_rig.glb",
+      "sha256": "69890112502961624edaa4342f0088be46b0ba20382e9305300d67df664cf000",
+      "bytes": 1877988
+    },
+    {
+      "file": "assets/models/veteran.glb",
+      "sha256": "34df7765ad5eaee47f99112423df9aebd2c538136edd83ca57cee1bdf54c3aab",
+      "bytes": 1095120
+    }
+  ],
+  "processing": "Decoded meshopt/quantization; hero idle/walk clips bound by bone identity and horizontal root motion removed."
+}
