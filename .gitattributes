@@ -13,3 +13,6 @@
 *.jpg binary
 *.ogg binary
 *.wav binary
+
+# Preserve the imported tag byte-for-byte, including original line endings and whitespace.
+third_party/small-magic/** -text -whitespace

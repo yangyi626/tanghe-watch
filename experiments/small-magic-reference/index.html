@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>守望·汤和 · 战斗研究</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101923;color:#e4e4dc}
+body{max-width:880px;margin:9vh auto;padding:0 28px;line-height:1.8}small{color:#a2b1b9}h1{font-family:serif;font-size:42px;font-weight:500}a{color:#ddc294}nav{display:grid;gap:18px;margin:36px 0}nav a{padding:20px 24px;border:1px solid #45515a;text-decoration:none}nav a:hover{background:#263440}p{max-width:74ch}code{background:#202d38;padding:2px 5px}
+</style>
+<small>守望·汤和 / 独立战斗实验分支</small>
+<h1>Small Magic · v2.2.1</h1>
+<p>观察施放前的预兆、命中瞬间的动作和声音、烟尘散去后的环境变化。下面两个入口运行随仓库保留的原项目。</p>
+<nav>
+<a href="/small-magic/?sandbox">打开原版沙盒 →<br><small>完整原版渲染；建筑破坏需要支持 WebGPU 的浏览器与硬件。</small></a>
+<a href="/small-magic/?sandbox&amp;noruin&amp;slow">打开兼容参考 →<br><small>原项目内置参数关闭建筑物理，允许软件渲染；仍保留法术效果，速度取决于硬件。</small></a>
+</nav>
+<p>WASD 移动、鼠标观察，数字 1–9 切换法术，按住左键蓄力/施放，R 重置，P 暂停。原仓库没有包含正式版的 Mixamo 巫师和 Sonniss 录音，因此此快照提供沙盒与程序合成声音。</p>
+<p>Godot 中的移植实验：在本仓库根目录运行 <code>godot --path . scenes/combat_lab.tscn</code>。这是独立练习场，正式五幕仍由原主场景启动。</p>
+<small>Small Magic 游戏代码 © 2026 Patch，MIT。三方代码、CC BY 音乐与 CC0 脚步音保留原署名。完整清单见原项目的 <a href="/small-magic/LICENCE-NOTES.md">许可说明</a>和 <a href="/small-magic/CREDITS.md">署名</a>。</small>
+</html>
