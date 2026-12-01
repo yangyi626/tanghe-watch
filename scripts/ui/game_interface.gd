@@ -134,7 +134,7 @@ func _layout()->void:
 	var v:=get_viewport().get_visible_rect().size
 	var margin:=maxf(20,v.x*0.035)
 	var width:=minf(1180,v.x-margin*2)
-	var height:=390 if current_phase=="decision" else 310
+	var height:=390 if current_phase=="decision" else 400 if current_phase=="result" else 350 if current_phase=="ending" else 310
 	dialogue.position=Vector2((v.x-width)/2,v.y-height-22);dialogue.size=Vector2(width,height)
 	hold_panel.position=Vector2((v.x-minf(760,width))/2,v.y-155);hold_panel.size=Vector2(minf(760,width),120)
 	var menu_height:=minf(735,v.y-40)

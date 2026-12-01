@@ -119,6 +119,7 @@ func _render() -> void:
 			world.focus(id)
 			if campaign.state["phase"]=="result" and int(campaign.state["act_index"])==3:
 				world.sun.light_energy=1.2;world.sun.light_color=Color("efc9a1")
+				sound.music.stop()
 		"ending":_show_ending()
 		_:world.release_focus()
 

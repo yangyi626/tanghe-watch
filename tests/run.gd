@@ -151,6 +151,13 @@ func test_scene()->void:
 	scene.hold_progress=9.99;Input.action_press("hold_watch");scene._process(0.03);Input.action_release("hold_watch")
 	check("hold input completes production scene",scene.campaign.state["phase"]=="result")
 	check("result visible",scene.ui.dialogue.visible and "天亮" in scene.ui.speaker.text)
+	check("watch camera sees defenders instead of beacon",scene.world.target_camera.y>4)
+	var final:=route("show_edict","bring_along","listen","north")
+	final.advance();decision(final);final.choose("lights")
+	scene.campaign.state=final.state.duplicate(true);scene.world.build(scene.campaign.current_act(),scene.campaign);scene._render()
+	await process_frame
+	check("friendship tableau seats Tang He",scene.world.actor.seated)
+	check("friendship visitor remains one figure",scene.world.people.has("visitor_arrival") and not scene.world.people.has("last_friend"))
 	var test_path:String=service.save_path;scene.queue_free();await create_timer(0.2).timeout;await process_frame
 	for suffix in ["",".bak",".tmp"]:DirAccess.remove_absolute(test_path+suffix)
 	DirAccess.remove_absolute(test_path.get_base_dir());service.save_path=old

@@ -58,6 +58,7 @@ func build(act: Dictionary, story: TangheCampaign) -> void:
 	focus_id = ""; focused = false; yaw = float(story.state["yaw"]); pitch = 0.27
 	player.position = Vector3(story.state["position"][0], 0.05, story.state["position"][1])
 	player.velocity = Vector3.ZERO
+	actor.seated=false;actor.visible=true;actor.gesture=0;actor.rotation=Vector3.ZERO
 	_environment()
 	match stage:
 		"palace": _palace()
@@ -290,6 +291,10 @@ func focus(point_id: String) -> void:
 	focus_id = point_id; focused = true
 	actor.visible = false
 	var point := campaign.find_interaction(point_id)
+	if point.get("role","")=="beacon":
+		target_camera=Vector3(8,6,1.5)
+		target_look=Vector3(0,0.7,-7.5)
+		return
 	var pos := Vector3.ZERO
 	if not point.is_empty(): pos = Vector3(point["position"][0],0,point["position"][2])
 	var is_person: bool = people.has(point_id)
@@ -333,16 +338,26 @@ func ending(id: String) -> void:
 		# Looking inward from the sea: the town's lit windows, not a result-only textbox.
 		target_camera = Vector3(19, 13, 3)
 		target_look = Vector3(0, -2, 28)
-		if id == "alone": target_camera = Vector3(2.4, 1.8, 2); target_look = Vector3(0,1,-4)
+		if id == "alone":
+			target_camera = Vector3(3.5, 2.0, -1); target_look = Vector3(0,1,-6)
+			player.position=Vector3(0,0,-6);actor.visible=true
 	else:
 		target_camera = Vector3(4,2.1,-1); target_look = Vector3(0,1.2,-6)
 		if people.has("visitor_arrival"):
-			people["visitor_arrival"].position=Vector3(1.0,0,-6)
+			people["visitor_arrival"].position=Vector3(1.0,-0.38,-6)
 			people["visitor_arrival"].rotation.y=PI/2
+			people["visitor_arrival"].sit_down()
 		else:people["last_friend"] = person("emperor",Vector3(1.0,0,-6))
 		player.position = Vector3(-0.8,0,-6)
 		player.rotation.y = -PI/2
 		actor.visible = true
+		actor.sit_down()
+		var helper:=TangheGeometry.new(dynamic)
+		helper.box(Vector3(-0.8,0.28,-6.35),Vector3(1.1,0.56,1.9),"5f4937")
+		helper.box(Vector3(-0.8,0.59,-6.35),Vector3(1.08,0.10,1.86),"56666d")
+		for x in [-0.8,1.0]:
+			helper.box(Vector3(x,0.40,-6.0),Vector3(0.7,0.16,0.7),"5f4937")
+			for side in [-1,1]:helper.box(Vector3(x+side*0.25,0.2,-6.0),Vector3(0.10,0.4,0.5),"534232")
 	for i in range(window_lights.size()):
 		window_lights[i].visible=false
 	ending_clock=0

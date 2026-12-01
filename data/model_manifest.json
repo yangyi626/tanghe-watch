@@ -13,8 +13,8 @@
     },
     {
       "file": "assets/models/tanghe_rig.glb",
-      "sha256": "69890112502961624edaa4342f0088be46b0ba20382e9305300d67df664cf000",
-      "bytes": 1877988
+      "sha256": "c1c59fb270dfa3dd95ed10c2feb28938a33b043878c9e40ff794d94b8745b989",
+      "bytes": 2130664
     },
     {
       "file": "assets/models/veteran.glb",
@@ -22,5 +22,5 @@
       "bytes": 1095120
     }
   ],
-  "processing": "Decoded meshopt/quantization; hero idle/walk clips bound by bone identity and horizontal root motion removed."
+  "processing": "Decoded meshopt and quantization; idle/walk/sit skeleton clips attached by bone identity, horizontal root motion removed."
 }

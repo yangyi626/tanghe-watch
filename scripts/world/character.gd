@@ -18,6 +18,7 @@ var skeleton: Skeleton3D
 var bone_ids: Dictionary = {}
 var base_poses: Dictionary = {}
 var animation_player: AnimationPlayer
+var seated := false
 
 func build(kind: String) -> void:
 	role = kind
@@ -124,7 +125,7 @@ func _process(delta: float) -> void:
 	var nod := sin(clock * 2.1) * 0.025
 	if imported != null:
 		if animation_player != null:
-			var target := "walk" if moving else "idle"
+			var target := "sit" if seated else "walk" if moving else "idle"
 			for name in animation_player.get_animation_list():
 				if str(name).ends_with(target) and animation_player.current_animation != name:
 					animation_player.play(name, 0.18)
@@ -147,3 +148,32 @@ func _process(delta: float) -> void:
 	right_arm.rotation.x = stride * 0.6 - gesture
 	head.rotation.x = nod + (sin(clock * 3) * 0.025 if speaking else 0)
 	if role == "veteran": head.rotation.x += 0.12
+
+func sit_down() -> void:
+	seated=true
+	if imported!=null and skeleton==null:
+		# Pose a rigid robe mesh at the hips/knees for the seated bedside tableau.
+		for mi in imported.find_children("*","MeshInstance3D",true,false):
+			var posed:=ArrayMesh.new()
+			for surface in range(mi.mesh.get_surface_count()):
+				var arrays:Array=mi.mesh.surface_get_arrays(surface)
+				var vertices:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+				var bounds:AABB=mi.mesh.get_aabb()
+				var h:float=bounds.size.y
+				for i in range(vertices.size()):
+					var p:Vector3=vertices[i]
+					var y:float=(p.y-bounds.position.y)/h
+					if y<0.51:
+						p.y-=minf(0.16,maxf(0,(y-0.15)*0.5))*h
+						p.z+=minf(0.20,maxf(0,(0.51-y)*0.8))*h
+					vertices[i]=p
+				arrays[Mesh.ARRAY_VERTEX]=vertices
+				posed.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+				posed.surface_set_material(posed.get_surface_count()-1,mi.mesh.surface_get_material(surface))
+			mi.mesh=posed
+
+func _exit_tree()->void:
+	if animation_player!=null:animation_player.stop()
+	if imported!=null:
+		for mi in imported.find_children("*","MeshInstance3D",true,false):
+			for surface in range(mi.mesh.get_surface_count()):mi.set_surface_override_material(surface,null)

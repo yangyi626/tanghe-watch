@@ -36,7 +36,7 @@ for p in (ROOT/'assets/models').glob('*.glb'):
     n,_=struct.unpack_from('<II',b,12);d=json.loads(b[20:20+n])
     check(not {'EXT_meshopt_compression','KHR_mesh_quantization'} & set(d.get('extensionsRequired',[])),'unsupported Godot GLB extension')
 rig=(ROOT/'assets/models/tanghe_rig.glb').read_bytes();n,_=struct.unpack_from('<II',rig,12);g=json.loads(rig[20:20+n])
-check({'idle','walk'}<={x['name'] for x in g['animations']},'missing delivered motions')
+check({'idle','walk','sit'}<={x['name'] for x in g['animations']},'missing delivered motions')
 check(bool(g.get('skins')),'missing character rig')
 for name in ['palace.ogg','road.ogg','village.ogg','watch.ogg','sea_wind.ogg','room.ogg','step.wav','bell.wav','impact.wav','cloth.wav']:
     check((ROOT/'assets/audio'/name).stat().st_size>1000,'missing audio '+name)
