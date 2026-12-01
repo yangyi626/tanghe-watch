@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const files=new Map();let failWrite=false;
+const localStorage={getItem:k=>files.get(k)??null,setItem:(k,v)=>{if(failWrite)throw new DOMException('Storage full','QuotaExceededError');files.set(k,v)}};
+const window={};vm.runInNewContext(fs.readFileSync(new URL('../web/save-bridge.js',import.meta.url),'utf8'),{window,localStorage,JSON,Number});
+const store=window.TangheStorage;
+const key='tanghe_campaign_v1.json';
+const first=JSON.stringify({schema:2,act_index:0,flags:{},choices:{},line:1});
+const second=JSON.stringify({schema:2,act_index:1,flags:{wang_fu:true},choices:{road:'bring_along'},line:4});
+assert.equal(store.read(false),'');
+assert.equal(store.write(first),'ok');assert.equal(store.read(false),first);
+assert.equal(store.write(second),'ok');assert.equal(store.read(false),second);assert.equal(store.read(true),first);
+files.set(key,'{broken');assert.equal(store.write(second),'ok');assert.equal(store.read(true),first);
+assert.equal(store.write('null'),'invalid');assert.equal(store.read(false),second);
+failWrite=true;assert.equal(store.write(first),'QuotaExceededError');assert.equal(store.read(false),second);
+console.log('Web persistence: 12 synchronous write/readback, backup, corruption and quota assertions passed.');

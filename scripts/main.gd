@@ -196,7 +196,7 @@ func _input(event:InputEvent) -> void:
 	if event.keycode==KEY_ESCAPE:
 		if ui.journal_open:
 			ui.close_journal()
-			if not ui.is_menu:_render()
+			if not ui.is_menu:sound.paused(false);_render()
 		elif ui.is_menu and session_started:_resume_game()
 		elif note_open or (ui.dialogue.visible and campaign.state["phase"] in ["reading","dialogue","decision"]):_close_note()
 		else:_open_menu()

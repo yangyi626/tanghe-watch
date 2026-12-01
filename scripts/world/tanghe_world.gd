@@ -88,7 +88,8 @@ func build(act: Dictionary, story: TangheCampaign) -> void:
 		var label := g.label(point["label"], pos + Vector3(0, 2.05 if kind in ["npc", "story"] else 0.95, 0), 37, "d9bd83" if kind in ["clue", "memory"] else "e0d9c7")
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED; label.no_depth_test = true
 		labels[point["id"]] = label
-		if point["id"] in story.state["clues"]: triggered[point["id"]] = true
+		# A reload beside an already visited NPC must not restart its first sentence.
+		if point["id"] in story.state["clues"] or point["id"] in story.state["visited"]: triggered[point["id"]] = true
 	_supporting_people()
 	g.batch()
 	_update_camera(1)
@@ -326,6 +327,7 @@ func battle(progress: float) -> void:
 
 func ending(id: String) -> void:
 	focused = true
+	if ending_clock>=0:return
 	actor.visible = false
 	if id in ["lights", "retire", "alone"]:
 		# Looking inward from the sea: the town's lit windows, not a result-only textbox.
@@ -334,7 +336,10 @@ func ending(id: String) -> void:
 		if id == "alone": target_camera = Vector3(2.4, 1.8, 2); target_look = Vector3(0,1,-4)
 	else:
 		target_camera = Vector3(4,2.1,-1); target_look = Vector3(0,1.2,-6)
-		people["last_friend"] = person("emperor",Vector3(1.0,0,-6))
+		if people.has("visitor_arrival"):
+			people["visitor_arrival"].position=Vector3(1.0,0,-6)
+			people["visitor_arrival"].rotation.y=PI/2
+		else:people["last_friend"] = person("emperor",Vector3(1.0,0,-6))
 		player.position = Vector3(-0.8,0,-6)
 		player.rotation.y = -PI/2
 		actor.visible = true
@@ -353,12 +358,12 @@ func show_choice(id:String)->void:
 			helper.box(Vector3(0,0,0.3),Vector3(0.26,0.05,0.06),"af9662")
 			helper.box(Vector3(0,0,0.48),Vector3(0.07,0.05,0.28),"413c33")
 		prop.position=Vector3(0,1.1,-7.3)
-		var tween:=create_tween()
+		var tween:=prop.create_tween()
 		tween.tween_property(prop,"position",Vector3(0,0.9,-9.4),1.3).set_trans(Tween.TRANS_SINE)
 	elif stage=="village" and id in ["listen","return_stones"]:
 		for i in range(3):
 			var npc:=person("farmer",Vector3(4+i*0.8,0,-3))
-			var tween:=create_tween();tween.tween_property(npc,"position",Vector3(2+i*0.8,0,-6),1.6+i*0.2)
+			var tween:=npc.create_tween();tween.tween_property(npc,"position",Vector3(2+i*0.8,0,-6),1.6+i*0.2)
 			npc.moving=true
 			tween.tween_callback(func():npc.moving=false)
 

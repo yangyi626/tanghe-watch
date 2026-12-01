@@ -204,7 +204,7 @@ func restore(value: Variant) -> bool:
 	if not value is Dictionary: return false
 	var copy: Dictionary = value.duplicate(true)
 	if copy.get("schema", 0) == 1:
-		if not copy.get("choices") is Dictionary or not copy.get("flags") is Dictionary or not copy.get("asked") is Array: return false
+		if not copy.get("choices") is Dictionary or not copy.get("flags") is Dictionary or not copy.get("asked") is Array or not copy.get("clues") is Array: return false
 		var defaults := state.duplicate(true)
 		defaults.merge(copy, true)
 		copy = defaults

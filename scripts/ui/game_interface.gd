@@ -111,6 +111,7 @@ func _panel() -> PanelContainer:
 
 func _padded_stack(parent:Control,padding:int)->VBoxContainer:
 	var margin:=MarginContainer.new()
+	margin.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	for side in ["left","right","top","bottom"]:margin.add_theme_constant_override("margin_"+side,padding)
 	parent.add_child(margin);var stack:=VBoxContainer.new();stack.add_theme_constant_override("separation",10);margin.add_child(stack);return stack
 
