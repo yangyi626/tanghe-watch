@@ -41,6 +41,9 @@ var staged_moving := false
 var standing_meshes: Dictionary = {}
 var work_weight := 0.0
 var work_target := 0.0
+var handoff_weight := 0.0
+var handoff_targets: Dictionary = {}
+var handoff_contacts: Dictionary = {}
 
 func build(kind: String) -> void:
 	role = kind
@@ -299,10 +302,21 @@ func sync_weapon() -> void:
 
 func clear_combat_pose() -> void:
 	combat_enabled = false; combat_pose = "idle"; pose_progress = 0
+	clear_handoff()
 	staged_moving = false
 	work_weight=0;work_target=0
 	if weapon != null: weapon.hide()
 	if carried_object != null:carried_object.queue_free();carried_object = null
+
+func clear_handoff() -> void:
+	handoff_weight = 0
+	handoff_targets.clear()
+	handoff_contacts.clear()
+
+func hand_position(side: String) -> Vector3:
+	if handoff_contacts.has(side):return handoff_contacts[side]
+	if skeleton == null or not bone_ids.has(side+"hand"):return global_position+Vector3(0,1,0)
+	return skeleton.to_global(skeleton.get_bone_global_pose(bone_ids[side+"hand"]).origin)
 
 func sync_carried_object() -> void:
 	if not is_inside_tree() or is_queued_for_deletion() or carried_object == null or skeleton == null:return

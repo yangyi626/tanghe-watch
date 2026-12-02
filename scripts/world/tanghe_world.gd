@@ -40,6 +40,7 @@ var combat_stage: TangheGateStage
 var work_stone: MeshInstance3D
 var environment: Environment
 var sky_colors: ProceduralSkyMaterial
+var palace_offering: Node3D
 
 func _ready() -> void:
 	geometry = Node3D.new(); add_child(geometry)
@@ -62,6 +63,7 @@ func build(act: Dictionary, story: TangheCampaign) -> void:
 	g = TangheGeometry.new(geometry)
 	people.clear(); labels.clear(); triggered.clear(); sea = null; fire = null
 	work_stone=null
+	palace_offering=null
 	battle_arrows.clear(); signal_fires.clear(); window_lights.clear()
 	ending_clock=-1
 	focus_id = ""; focused = false; yaw = float(story.state["yaw"]); pitch = 0.27
@@ -194,8 +196,9 @@ func _palace() -> void:
 		for z in [-9.43,-8.97]:g.box(Vector3(x,0.43,z),Vector3(0.075,0.86,0.075),"584732")
 	g.candle(Vector3(0.65,0.96,-9.25))
 	if campaign.state["choices"].has("palace"):
-		var prop := Node3D.new();dynamic.add_child(prop);prop.position=Vector3(0,0.96,-9.2)
-		make_offering(prop,campaign.state["choices"]["palace"]=="show_edict")
+		palace_offering = Node3D.new();palace_offering.name="PalaceOffering"
+		dynamic.add_child(palace_offering);palace_offering.position=TanghePalaceHandoff.REST
+		make_offering(palace_offering,campaign.state["choices"]["palace"]=="show_edict")
 
 func _road() -> void:
 	_ground("686852")

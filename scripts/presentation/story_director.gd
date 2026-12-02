@@ -23,6 +23,7 @@ var detached := false
 var sequence_events: Array[Dictionary] = []
 var caption_speaker := ""
 var caption_text := ""
+var palace_handoff: TanghePalaceHandoff
 
 func configure(owner_world: TangheWorld, speaker_voice: TangheVoice, story: TangheCampaign) -> void:
 	world = owner_world;voice = speaker_voice;campaign = story
@@ -79,11 +80,8 @@ func choice(id: String) -> void:
 	npc = world.people.get("emperor" if world.stage == "palace" else "wang_fu" if world.stage == "road" else "chen_da")
 	if npc != null:npc_start = npc.position;npc.prepare_performance()
 	if world.stage == "palace":
-		world.actor.show_waist_blade(false)
-		world.actor.combat_enabled = true;world.actor.combat_pose = "offer"
-		offer = Node3D.new();world.actor.add_child(offer);world.actor.carried_object = offer
-		world.make_offering(offer,id == "show_edict")
-		world.target_camera = Vector3(2.0,1.72,-6.6);world.target_look = Vector3(0,1.20,-9.1);world.camera.fov = 47
+		palace_handoff = TanghePalaceHandoff.new()
+		offer=palace_handoff.begin(world,id=="show_edict")
 	elif world.stage == "road":
 		world.target_camera = Vector3(3.0,1.85,-3.8);world.target_look = Vector3(0,1.12,-7.2)
 		if id in ["bring_along","give_money"]:
@@ -128,18 +126,11 @@ func _process(delta: float) -> void:
 			if not voice.is_playing():busy = false;mode = "idle"
 		"choice":
 			if world.stage == "palace":
-				world.player.position = hero_start.lerp(hero_start+Vector3(0,0,-0.28),clampf(clock/1.2,0,1))
-				world.actor.staged_moving = clock < 1.2
-				world.actor.combat_pose = "offer";world.actor.pose_progress=clampf((clock-0.4)/1.6,0,1)
-				if clock >= 2.15 and offer != null and not detached:
-					offer_start = offer.global_position
-					offer.reparent(world.dynamic,true);world.actor.carried_object = null;detached = true
-					sequence_events.append({"type":"object_left_hands","act":0,"choice":choice_id})
-				if detached and offer != null:
-					offer.global_position = offer_start.lerp(Vector3(0,0.98,-9.2),clampf((clock-2.15)/0.65,0,1))
-					offer.global_rotation = offer.global_rotation.lerp(Vector3.ZERO,minf(delta*5,1))
-					if npc != null:npc.gaze_down = 0.8 if clock < 3.0 else 0
-				if clock >= 3.2:world.actor.clear_combat_pose()
+				if palace_handoff != null:
+					palace_handoff.advance(clock)
+					if palace_handoff.released and not detached:
+						detached=true
+						sequence_events.append({"type":"object_set_down","act":0,"choice":choice_id,"time":clock,"contactError":palace_handoff.contact_error})
 			elif world.stage == "road":
 				if choice_id == "bring_along":
 					world.player.position = hero_start.lerp(Vector3(-0.25,0.03,-7.1),clampf(clock/1.2,0,1))
@@ -153,12 +144,13 @@ func _process(delta: float) -> void:
 					world.player.position = hero_start.lerp(hero_start+Vector3(1.2,0,-1.0),clampf(clock/2.0,0,1))
 					world.actor.moving = clock < 2.0
 					world.actor.staged_moving = clock < 2.0
-			if clock > 3.2 and not voice.is_playing():finish_choice()
+			if clock > (TanghePalaceHandoff.FINISH_TIME if world.stage=="palace" else 3.2) and not voice.is_playing():finish_choice()
 
 func finish_choice() -> void:
-	if offer != null and not detached:
+	if palace_handoff != null:
+		palace_handoff.finish();palace_handoff=null;detached=true
+	elif offer != null and not detached:
 		offer.reparent(world.dynamic,true);world.actor.carried_object = null;detached = true
-		if world.stage == "palace":offer.global_position = Vector3(0,0.98,-9.2);offer.global_rotation = Vector3.ZERO
 	world.actor.clear_combat_pose();world.actor.moving = false
 	if npc != null:npc.offer_weight = 0;npc.bow_weight = 0;npc.gaze_down = 0
 	sequence_events.append({"type":"choice_finished","act":campaign.state["act_index"],"choice":choice_id})

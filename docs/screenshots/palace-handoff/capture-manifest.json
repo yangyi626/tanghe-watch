@@ -1,0 +1,57 @@
+{
+  "baselineSource": "3c8af2a5310e320aaba107dd26758c69fbaf8876",
+  "captureScope": "Controlled main scene reached from an unedited captured mainline save; choice invoked for fixed-shot inspection. Native keyboard/mouse recording is delivered separately.",
+  "imageScope": "Before/after use the same elapsed choice-clock samples, 960x600 Godot Compatibility/Mesa. Camera deliberately changes; this is staging comparison, not a face/material comparison.",
+  "runtimeFileSha256": {
+    "scripts/presentation/palace_handoff.gd": "74359024ad2fbde61c853cb10a104e26879c7b6486d0811f515c6ad4a5b716c0",
+    "scripts/presentation/story_director.gd": "7b3268a966dce64dc2cb8b5906765416319da0dcaa54614ef83e5c1131f1b8e2",
+    "scripts/world/character.gd": "44275c1d479ba697a945b93f2809451ff974189c81e8a806b6e3f502bab27743",
+    "scripts/world/pose_driver.gd": "7986522404553ce033234d621050225f5ee8808a86e860c1fcc643ec535789d3",
+    "scripts/world/tanghe_world.gd": "3e89d30d7c710523dd5c962f344e66743ad38f2d79c8bc6251301e388d69f3be"
+  },
+  "images": {
+    "before-1.80.jpg": {
+      "sha256": "41374a6f09842cba269b2084b6d1771539da9a461150e5565a5ee669287e47c6",
+      "bytes": 78247
+    },
+    "after-3.80.jpg": {
+      "sha256": "a24b41ffabd362a3764a2d6fd54bccb527044b9319ae3a1c297f6b5e7cae1e28",
+      "bytes": 72576
+    },
+    "before-2.70.jpg": {
+      "sha256": "1711e9274595f3fd99808479dd934f21aec43fe3558da5634baff39e9e3b05a2",
+      "bytes": 78870
+    },
+    "before-3.80.jpg": {
+      "sha256": "b9b7e846fbf10979bf71dcdb4d38ba093315b220525143bb62d735b720319962",
+      "bytes": 78508
+    },
+    "after-2.70.jpg": {
+      "sha256": "a823197f44e3ace1bd888053f382016cd1b2ae9a5aa4509466f8be3d36b3009b",
+      "bytes": 75315
+    },
+    "comparison.jpg": {
+      "sha256": "3fc1e98f8be312c0939f5ba3050f4db1f387b81fbaa4a5d5a91a592555ae0f78",
+      "bytes": 100154
+    },
+    "after-1.80.jpg": {
+      "sha256": "58c7b8c97e97f51a9bb1846a0977cab5163ed1f5a8c6a6eafba4d85a078b8028",
+      "bytes": 73064
+    }
+  },
+  "checks": {
+    "main": 2329,
+    "routes": 81,
+    "combat": 29,
+    "community": 15,
+    "presentation": 21,
+    "palaceHandoff": 42,
+    "content": 985,
+    "freshNormalInputHiddenRoute": true
+  },
+  "limitations": [
+    "Character and face precision not film grade; full facial acting incomplete.",
+    "Contact checks cover wrist targets, not all fingers or garment collision.",
+    "No physical Windows or target GPU validation in this increment."
+  ]
+}

@@ -69,6 +69,16 @@ func _process_modification() -> void:
 		_bend(skeleton, "head", Vector3.BACK, -0.06 if pose != "hurt" else 0.15)
 	elif actor.gaze_down > 0:
 		_bend(skeleton, "head", Vector3.BACK, -actor.gaze_down * 0.24)
+	# Solve contact after the native animation and ordinary action pose. Each arm
+	# keeps its two segment lengths; the elbow pole stays outside the torso.
+	if actor.handoff_weight > 0:
+		for side in ["left","right"]:
+			if actor.handoff_targets.has(side):
+				_reach(skeleton,side,actor.handoff_targets[side],actor.handoff_weight)
+				# SkeletonModifier poses are restored after skinning. Retain the
+				# actual solved wrist for subsequent contact checks, not idle pose.
+				if actor.bone_ids.has(side+"hand"):
+					actor.handoff_contacts[side]=skeleton.to_global(skeleton.get_bone_global_pose(actor.bone_ids[side+"hand"]).origin)
 	actor.sync_weapon()
 	actor.sync_carried_object()
 
@@ -89,3 +99,40 @@ func _aim(skeleton: Skeleton3D, key: String, child_key: String, desired: Vector3
 	var parent_basis := skeleton.get_bone_global_pose(parent).basis if parent >= 0 else Basis.IDENTITY
 	var local := parent_basis.inverse() * Basis(rotation) * pose.basis
 	skeleton.set_bone_pose_rotation(id, local.orthonormalized().get_rotation_quaternion())
+
+func _reach(skeleton: Skeleton3D, side: String, target_world: Vector3, weight: float) -> void:
+	for part in ["arm","forearm","hand"]:
+		if not actor.bone_ids.has(side+part):return
+	var upper: int = actor.bone_ids[side+"arm"]
+	var lower: int = actor.bone_ids[side+"forearm"]
+	var hand: int = actor.bone_ids[side+"hand"]
+	var shoulder := skeleton.get_bone_global_pose(upper).origin
+	var elbow := skeleton.get_bone_global_pose(lower).origin
+	var wrist := skeleton.get_bone_global_pose(hand).origin
+	var length_a := shoulder.distance_to(elbow)
+	var length_b := elbow.distance_to(wrist)
+	var offset := skeleton.to_local(target_world)-shoulder
+	if minf(length_a,length_b)<0.0001 or offset.length()<0.0001:return
+	var distance := clampf(offset.length(),absf(length_a-length_b)+0.001,length_a+length_b-0.001)
+	var direction := offset.normalized()
+	var pole_world := actor.to_global(Vector3(-0.65 if side=="left" else 0.65,1.05,0.15))
+	var pole := skeleton.to_local(pole_world)-shoulder
+	pole -= direction*pole.dot(direction)
+	if pole.length()<0.0001:pole=direction.cross(Vector3.UP)
+	if pole.length()<0.0001:pole=Vector3.RIGHT
+	var along := (length_a*length_a-length_b*length_b+distance*distance)/(2.0*distance)
+	var height := sqrt(maxf(0,length_a*length_a-along*along))
+	var goal_elbow := shoulder+direction*along+pole.normalized()*height
+	_rotate_to(skeleton,upper,lower,goal_elbow,weight)
+	_rotate_to(skeleton,lower,hand,shoulder+direction*distance,weight)
+
+func _rotate_to(skeleton: Skeleton3D, bone: int, child: int, goal: Vector3, weight: float) -> void:
+	var pose := skeleton.get_bone_global_pose(bone)
+	var from := skeleton.get_bone_global_pose(child).origin-pose.origin
+	var to := goal-pose.origin
+	if minf(from.length(),to.length())<0.0001:return
+	var delta := Quaternion(from.normalized(),to.normalized())
+	var parent := skeleton.get_bone_parent(bone)
+	var basis := skeleton.get_bone_global_pose(parent).basis if parent>=0 else Basis.IDENTITY
+	var local := (basis.inverse()*Basis(delta)*pose.basis).orthonormalized().get_rotation_quaternion()
+	skeleton.set_bone_pose_rotation(bone,skeleton.get_bone_pose_rotation(bone).slerp(local,clampf(weight,0,1)))
