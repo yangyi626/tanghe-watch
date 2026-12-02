@@ -47,6 +47,7 @@ func record()->void:
 	if not output.is_empty():
 		var name:=""
 		if int(s["act_index"])==0 and s["phase"]=="dialogue" and int(s["line"])==4 and "palace:4" not in s["asked"]:name="palace-question"
+		elif int(s["act_index"])==0 and s["phase"]=="decision":name="palace-decision"
 		elif s["phase"]=="work" and int(s["work_task"]["step"])==0:name="community-work"
 		elif s["phase"]=="combat_ready":name="combat-ready"
 		if not name.is_empty():
@@ -134,6 +135,7 @@ func choose(number:int)->void:
 			if asked_key not in game.campaign.state["asked"]:failures.append("Visible probe did not respond to the normal mouse click: "+asked_key);return
 			await wait_performance()
 		await press(KEY_ENTER)
+	await record()
 	await screenshot("act-%s-choice" % game.campaign.state["act_index"])
 	await press(KEY_1+number-1)
 
