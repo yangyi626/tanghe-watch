@@ -214,6 +214,7 @@ func _enter_dragon() -> void:
 	dragon_stage.configure(node_count, hero)
 	world.input_enabled = true
 	world.release_focus()
+	world.show_dragon(dragon_stage)
 	sound.music.stop()
 	ui.show_dragon(dragon_stage)
 
@@ -222,11 +223,13 @@ func _update_dragon(delta: float) -> void:
 	var player_pos := Vector2(world.player.position.x, world.player.position.z)
 	if delta > 0:
 		dragon_stage.advance(delta, Vector2.ZERO, player_pos)
+		world.update_dragon_actors(dragon_stage)
 	if dragon_stage.status == "arrived" and not dragon_overhead:
 		dragon_overhead = true
 		dragon_overhead_clock = 0.0
 		world.input_enabled = false
 		world.show_dragon_overhead(dragon_stage)
+		ui.update_dragon(dragon_stage)
 	if dragon_overhead:
 		dragon_overhead_clock += delta
 		if dragon_overhead_clock > 2.4:
@@ -240,8 +243,12 @@ func _update_dragon(delta: float) -> void:
 				ui.show_dragon(dragon_stage)
 			else:
 				world.release_dragon_overhead()
+				world.show_dragon_complete()
+				ui.hide_dragon()
 				_save()
+				await get_tree().create_timer(1.8).timeout
 				_render()
+			return
 	if dragon_stage.drum_signal:
 		sound.cue("bell", -12)
 	ui.update_dragon(dragon_stage)

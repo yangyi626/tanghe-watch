@@ -67,6 +67,10 @@ var assist_toggle: CheckButton
 var work_meter: ProgressBar
 var work_subtitle: Label
 var layout_frames := 0
+var dragon_panel: Control
+var dragon_char_label: Label
+var dragon_target_label: Label
+var dragon_progress_label: Label
 
 func _ready() -> void:
 	root=Control.new(); root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); root.mouse_filter=Control.MOUSE_FILTER_IGNORE; add_child(root)
@@ -153,6 +157,12 @@ func _ready() -> void:
 	add_button(jh,"返回 Esc",func():journal_requested.emit())
 	var scroll:=ScrollContainer.new();scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL;scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;js.add_child(scroll)
 	journal_body=VBoxContainer.new();journal_body.size_flags_horizontal=Control.SIZE_EXPAND_FILL;journal_body.add_theme_constant_override("separation",18);scroll.add_child(journal_body);journal_panel.hide()
+	# Dragon dance HUD: char display + walk-to-target hint. Built before the first _layout() call.
+	dragon_panel=Control.new();dragon_panel.mouse_filter=Control.MOUSE_FILTER_IGNORE;root.add_child(dragon_panel)
+	dragon_char_label=_label("",64);dragon_char_label.add_theme_font_override("font",story_font);dragon_char_label.modulate=Color("f5d87a");dragon_panel.add_child(dragon_char_label)
+	dragon_target_label=_label("",18);dragon_target_label.modulate=Color("e0c185");dragon_panel.add_child(dragon_target_label)
+	dragon_progress_label=_label("",17);dragon_progress_label.modulate=Color("a09070");dragon_panel.add_child(dragon_progress_label)
+	dragon_panel.hide()
 	get_viewport().size_changed.connect(_layout);_layout()
 
 func _panel() -> PanelContainer:
@@ -216,6 +226,9 @@ func _layout()->void:
 	work_meter.position=Vector2((v.x-240)/2,v.y-62);work_meter.size=Vector2(240,7)
 	var subtitle_width:=minf(width,880)
 	work_subtitle.position=Vector2((v.x-subtitle_width)/2,v.y-202);work_subtitle.size=Vector2(subtitle_width,90)
+	dragon_char_label.position=Vector2((v.x-90)/2,26);dragon_char_label.size=Vector2(90,96)
+	dragon_target_label.position=Vector2((v.x-720)/2,v.y-88);dragon_target_label.size=Vector2(720,34)
+	dragon_progress_label.position=Vector2((v.x-720)/2,v.y-54);dragon_progress_label.size=Vector2(720,30)
 
 func show_menu(has_save:bool,message:String="")->void:
 	is_menu=true;scrim.show();menu.show();continue_button.disabled=not has_save;dialogue.hide();hold_panel.hide();return_button.hide();toast_label.hide()
@@ -342,6 +355,35 @@ func update_work(work: TangheCommunityWork, position: Vector2) -> void:
 
 func show_work_speech(speaker_name: String, body: String) -> void:
 	work_subtitle.text=speaker_name+"\n"+body;work_subtitle.show()
+
+func show_dragon(stage_ref: TangheDragonStage) -> void:
+	current_phase = "dragon_dance"
+	dialogue.hide(); dialogue_shade.hide(); hold_panel.hide()
+	combat_panel.hide(); combat_task.hide(); combat_controls.hide()
+	work_meter.hide(); work_subtitle.hide(); clear_actions(); page.text = ""
+	dragon_panel.show()
+	dragon_char_label.text = stage_ref.current_char()
+	var done := stage_ref.all_chars_shown()
+	var total := mini(TangheDragonStage.CHARS.size(), stage_ref.node_count)
+	dragon_progress_label.text = "·  ".repeat(done) + "○  " + "·  ".repeat(maxi(0, total - done - 1))
+	dragon_target_label.text = "WASD 走到光圈" if stage_ref.status == "walking" else "举灯——"
+	objective.hide(); inventory.hide()
+	_layout()
+
+func update_dragon(stage_ref: TangheDragonStage) -> void:
+	if dragon_panel == null or not dragon_panel.visible: return
+	dragon_char_label.text = stage_ref.current_char()
+	var done := stage_ref.all_chars_shown()
+	var total := mini(TangheDragonStage.CHARS.size(), stage_ref.node_count)
+	dragon_progress_label.text = "·  ".repeat(done) + "○  " + "·  ".repeat(maxi(0, total - done - 1))
+	match stage_ref.status:
+		"walking": dragon_target_label.text = "WASD 走到光圈"
+		"arrived": dragon_target_label.text = "举灯——"
+		"complete": dragon_target_label.text = "天下太平"
+
+func hide_dragon() -> void:
+	if dragon_panel != null: dragon_panel.hide()
+	current_phase = "result"
 
 func show_journal(entries:Array,title:String="行记 · 留下的话")->void:
 	journal_open=true;scrim.color=Color(0.02,0.035,0.05,0.65);scrim.show();journal_panel.show()

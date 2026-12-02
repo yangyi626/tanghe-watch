@@ -498,7 +498,7 @@ var dragon_nodes: Array[MeshInstance3D] = []
 var dragon_overhead_active := false
 
 func show_dragon(stage_ref: TangheDragonStage) -> void:
-	if dragon_group != null:
+	if is_instance_valid(dragon_group):
 		dragon_group.queue_free()
 	dragon_group = Node3D.new(); dynamic.add_child(dragon_group)
 	dragon_sections = []
@@ -509,32 +509,36 @@ func show_dragon(stage_ref: TangheDragonStage) -> void:
 		combat_stage.set_paused(false)
 	focused = false
 	# Formation markers: one lantern-pole per section, red glow at the target.
+	var helper := TangheGeometry.new(dragon_group)
 	for i in range(stage_ref.node_count):
-		var person_actor := TangheCharacter.new()
-		dragon_group.add_child(person_actor)
-		var role := "hero" if i == 0 else "villager"
-		person_actor.build(role)
 		var p: Vector2 = stage_ref.sections[i]
-		person_actor.position = Vector3(p.x, 0, p.y)
-		person_actor.rotation.y = PI
-		dragon_sections.append(person_actor)
-		# Section pole: bamboo with a lantern
-		var helper := TangheGeometry.new(dragon_group)
-		var pole := helper.cyl(Vector3(p.x, 1.1, p.y), 0.04, 0.04, 2.2, "8a6d4a", 6)
-		dragon_nodes.append(pole)
-		var lamp := helper.sphere(Vector3(p.x, 2.35, p.y), Vector3(0.28, 0.34, 0.28), "d8b46a")
-		dragon_nodes.append(lamp)
+		if i == 0:
+			# Section 0 is the player's own actor; no second hero model.
+			dragon_sections.append(null)
+		else:
+			var person_actor := TangheCharacter.new()
+			dragon_group.add_child(person_actor)
+			person_actor.build("villager")
+			person_actor.position = Vector3(p.x, 0, p.y)
+			person_actor.rotation.y = PI
+			dragon_sections.append(person_actor)
+		# Section pole and lantern. Stored as pairs (pole, lamp) and moved by update_dragon_actors().
+		dragon_nodes.append(helper.cyl(Vector3(p.x, 1.1, p.y), 0.04, 0.04, 2.2, "8a6d4a", 6))
+		dragon_nodes.append(helper.sphere(Vector3(p.x, 2.35, p.y), Vector3(0.28, 0.34, 0.28), "d8b46a"))
 
 func update_dragon_actors(stage_ref: TangheDragonStage) -> void:
-	if dragon_group == null: return
-	for i in range(dragon_sections.size()):
-		if i < stage_ref.sections.size():
-			var p: Vector2 = stage_ref.sections[i]
-			dragon_sections[i].position = Vector3(p.x, 0, p.y)
-		if i < stage_ref.targets.size():
-			var t: Vector2 = stage_ref.targets[i]
-			if i < dragon_sections.size():
-				dragon_sections[i].rotation.y = atan2(t.x - dragon_sections[i].position.x, t.y - dragon_sections[i].position.z) + PI
+	if not is_instance_valid(dragon_group): return
+	for i in range(mini(dragon_sections.size(), stage_ref.sections.size())):
+		var p: Vector2 = stage_ref.sections[i]
+		var person := dragon_sections[i]
+		if person != null:
+			person.position = Vector3(p.x, 0, p.y)
+			if i < stage_ref.targets.size():
+				var t: Vector2 = stage_ref.targets[i]
+				person.rotation.y = atan2(t.x - p.x, t.y - p.y) + PI
+		if dragon_nodes.size() >= i * 2 + 2:
+			dragon_nodes[i * 2].position = Vector3(p.x, 1.1, p.y)
+			dragon_nodes[i * 2 + 1].position = Vector3(p.x, 2.35, p.y)
 
 func show_dragon_overhead(stage_ref: TangheDragonStage) -> void:
 	dragon_overhead_active = true
