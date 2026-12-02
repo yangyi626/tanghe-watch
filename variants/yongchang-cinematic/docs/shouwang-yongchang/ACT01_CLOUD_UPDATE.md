@@ -35,4 +35,12 @@
 
 ## 运行与复验
 
-在 `variants/yongchang-cinematic/` 作为项目根运行 Godot 4.5.1，第一幕入口为 `scenes/yongchang/act01.tscn`。先执行 `godot --headless --editor --path . --import`，再执行 `godot --headless --path . --script tests/yongchang/test_story.gd` 和 `godot --headless --path . --script tests/yongchang/test_act01.gd -- --verify`。第一幕测试必须带 `--verify` 隔离存档。播放器测试用 `tests/yongchang/test_cinematic.gd` 并在窗口环境提供 `--fixture=res://assets/yongchang/cinematics/v02-surrender.ogv`。
+在 `variants/yongchang-cinematic/` 作为项目根运行 Godot 4.5.1，第一幕入口为 `scenes/yongchang/act01.tscn`。先执行 `godot --headless --editor --path . --import`，再执行 `godot --headless --path . --script tests/yongchang/test_story.gd` 和 `godot --headless --path . --script tests/yongchang/test_act01.gd -- --verify`。第一幕测试必须带 `--verify` 隔离存档。
+
+播放器测试需要约一秒的动态 Theora 测试片，用来验证影片先于演出时间轴结束时的处理；不能用十二秒的正式成片替代该测试输入。可在工程根生成本地测试片，再在窗口环境复验（Linux 无显示器时用 Xvfb）：
+
+```bash
+mkdir -p .local
+ffmpeg -f lavfi -i testsrc2=size=128x72:rate=12 -t 1 -an -c:v libtheora -y .local/player-test-motion.ogv
+xvfb-run -a godot --path . --rendering-method gl_compatibility --audio-driver Dummy --script tests/yongchang/test_cinematic.gd -- --fixture=res://.local/player-test-motion.ogv
+```
