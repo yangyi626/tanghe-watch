@@ -7,6 +7,7 @@ extends RefCounted
 const CHARS := ["天", "下", "太", "平"]
 const BEATS_PER_CHAR := 4   # sections that form one character
 const SECTION_RADIUS := 0.35
+const SECTION_SPACING := 1.6  # metres between carriers while walking
 const ARRIVE_DIST := 0.55   # metres until a section counts as arrived
 const DRUM_INTERVAL := 2.4  # seconds between beat cues
 
@@ -47,7 +48,7 @@ func _init_sections(hero: Vector2) -> void:
 	sections = []
 	# Stagger sections behind the hero along +Z
 	for i in range(node_count):
-		sections.append(hero + Vector2(0, i * 1.6))
+		sections.append(hero + Vector2(0, i * SECTION_SPACING))
 
 func _set_targets() -> void:
 	if char_index >= CHARS.size():
@@ -78,8 +79,10 @@ func advance(delta: float, move_input: Vector2, player_pos: Vector2) -> void:
 		var ahead: Vector2 = sections[i - 1]
 		var current: Vector2 = sections[i]
 		var diff := ahead - current
-		if diff.length() > 0.01:
-			sections[i] = current + diff.normalized() * minf(diff.length(), delta * 2.8)
+		var gap := diff.length()
+		# Close up on the section ahead but keep one carrier's spacing, so a standing player does not stack the dragon.
+		if gap > SECTION_SPACING:
+			sections[i] = current + diff / gap * minf(gap - SECTION_SPACING, delta * 2.8)
 
 	# Check if player section is close enough to its target
 	if sections.size() > 0 and targets.size() > 0:

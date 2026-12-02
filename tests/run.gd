@@ -234,8 +234,26 @@ func test_scene()->void:
 	DirAccess.remove_absolute(test_path.get_base_dir());service.save_path=old
 	scene_checks_finished=true
 
+func test_dragon_stage()->void:
+	for count in [1,2,3,4]:
+		var stage:=TangheDragonStage.new();stage.configure(count,Vector2(0,-4))
+		for i in range(900):stage.advance(1.0/60.0,Vector2.ZERO,Vector2(0,-4))
+		check("dragon with %d sections stays one chain while the player stands still"%count,stage.status=="walking" and stage.sections.size()==count)
+		for i in range(1,stage.sections.size()):
+			check("dragon section %d keeps its spacing"%i,absf((stage.sections[i-1]-stage.sections[i]).length()-TangheDragonStage.SECTION_SPACING)<0.05)
+	var stage:=TangheDragonStage.new();stage.configure(4,Vector2(0,-4))
+	var seen:=0
+	while stage.status!="complete" and seen<8:
+		stage.advance(1.0/60.0,Vector2.ZERO,stage.player_target());check("player on target arrives",stage.status=="arrived")
+		stage.confirm();seen+=1
+	check("four confirmations reveal four characters",seen==4 and stage.status=="complete" and stage.all_chars_shown()==4)
+	var short:=TangheDragonStage.new();short.configure(2,Vector2(0,-4));seen=0
+	while short.status!="complete" and seen<8:
+		short.advance(1.0/60.0,Vector2.ZERO,short.player_target());short.confirm();seen+=1
+	check("two sections stop after two characters, matching campaign",seen==2 and seen==mini(TangheCampaign.DRAGON_CHARS.size(),2))
+
 func run()->void:
-	test_spec();test_routes();test_reading();test_persistence()
+	test_spec();test_routes();test_reading();test_persistence();test_dragon_stage()
 	await test_scene()
 	check("production scene checks finished",scene_checks_finished)
 	print("TangHe verification: %d passed, %d failed, %d complete choice routes" % [passed,failed,tested_routes])
