@@ -1,0 +1,175 @@
+{
+  "runtimeSource": "2054dd826370a13bf048edc89cf352eafb4ccfcd",
+  "recordingSource": "a5f3d66abac3e10ebe584f5ec7b49d27c7801db5",
+  "video": {
+    "path": "palace-handoff-2054dd8.mp4",
+    "sha256": "8799bc6da53ade25de57291c697c5cf32bca7af9c632d4037da8d823dd6e3d1f",
+    "bytes": 4997616,
+    "resolution": [
+      960,
+      600
+    ],
+    "outputFPS": 24,
+    "frames": 856,
+    "durationSeconds": 35.687667,
+    "audio": "Native game mix, AAC 48k stereo"
+  },
+  "segments": [
+    {
+      "name": "sword",
+      "choice": "wait",
+      "startsAtSeconds": 0,
+      "durationSeconds": 15.208333,
+      "originalFrames": 365,
+      "normalInputPassed": true,
+      "checkpointSha256": "139c4e451a495dd99ccd205ee4f5c8d2b7dd4b1b21e7f2d34ca05f0afc6da949",
+      "inputDriverSha256": "ea1d73d953cbdafd2e2d26d9f113a687d856480979c587f5a3cb83ce5e9b1cc2",
+      "originalMp4Sha256": "c50b48f55f2de8eef43b4638541aa1638d82e33da43afc4f6cd5a2cb1ba9369d",
+      "rawNativeMovieSha256": "5fa38bc080e13b2c0a2b58bf9753f8b22f1597f727e18e6bab94fbe4ddef09c6",
+      "inputReportSha256": "29896dd6564acec6039c7c8cde043459c6001bf0a7f24aee941219eafee69ad6",
+      "performedEvents": [
+        {
+          "act": 0,
+          "choice": "wait",
+          "type": "choice_started"
+        },
+        {
+          "act": 0,
+          "choice": "wait",
+          "contactError": 9.61557930168055e-07,
+          "time": 3.29166666666666,
+          "type": "object_set_down"
+        },
+        {
+          "act": 0,
+          "choice": "wait",
+          "type": "choice_finished"
+        }
+      ],
+      "voiceRequests": [
+        {
+          "audio_enabled": true,
+          "id": "715ca92078b6c89b868e9af3",
+          "speaker": "朱元璋"
+        },
+        {
+          "audio_enabled": true,
+          "id": "4f78a6f87c48c110dd5b3ab5",
+          "speaker": "汤和"
+        }
+      ],
+      "completedVoiceClips": [
+        "715ca92078b6c89b868e9af3",
+        "4f78a6f87c48c110dd5b3ab5"
+      ],
+      "recordedVoiceMatches": [
+        {
+          "id": "715ca92078b6c89b868e9af3",
+          "speaker": "朱元璋",
+          "correlation": 0.9417476077065101,
+          "matchedSampleStartSeconds": 4.429375,
+          "referenceOffsetSeconds": 3.052,
+          "scope": "Exact FFT cross-correlation of shipped voice waveform excerpt against native game mix, with local-mean energy normalization; callbacks are separate evidence."
+        },
+        {
+          "id": "4f78a6f87c48c110dd5b3ab5",
+          "speaker": "汤和",
+          "correlation": 0.9614607193977835,
+          "matchedSampleStartSeconds": 9.108125,
+          "referenceOffsetSeconds": 0.52,
+          "scope": "Exact FFT cross-correlation of shipped voice waveform excerpt against native game mix, with local-mean energy normalization; callbacks are separate evidence."
+        }
+      ],
+      "wallRenderSeconds": 104.518
+    },
+    {
+      "name": "edict",
+      "choice": "show_edict",
+      "startsAtSeconds": 15.208333,
+      "durationSeconds": 20.458333,
+      "originalFrames": 491,
+      "normalInputPassed": true,
+      "checkpointSha256": "139c4e451a495dd99ccd205ee4f5c8d2b7dd4b1b21e7f2d34ca05f0afc6da949",
+      "inputDriverSha256": "ea1d73d953cbdafd2e2d26d9f113a687d856480979c587f5a3cb83ce5e9b1cc2",
+      "originalMp4Sha256": "fe8fe71c947a37e0b3c31a70f150bf7747265d62f6df2626dc246b2c8e8b1489",
+      "rawNativeMovieSha256": "481bd1f67396a1ef4c86fe410cddf7a2aa79ae7f58bd33e5b62952cf09955c66",
+      "inputReportSha256": "e2e15416c99cf03d7a54f267369af6c9dfbb37096ac779f4054907c822b81441",
+      "performedEvents": [
+        {
+          "act": 0,
+          "choice": "show_edict",
+          "type": "choice_started"
+        },
+        {
+          "act": 0,
+          "choice": "show_edict",
+          "contactError": 9.62135118243168e-07,
+          "time": 3.29166666666666,
+          "type": "object_set_down"
+        },
+        {
+          "act": 0,
+          "choice": "show_edict",
+          "type": "choice_finished"
+        }
+      ],
+      "voiceRequests": [
+        {
+          "audio_enabled": true,
+          "id": "547fa2db47bc9cfb8620c1b3",
+          "speaker": "汤和"
+        },
+        {
+          "audio_enabled": true,
+          "id": "753e4383e4c6fe79768a5375",
+          "speaker": "朱元璋"
+        }
+      ],
+      "completedVoiceClips": [
+        "547fa2db47bc9cfb8620c1b3",
+        "753e4383e4c6fe79768a5375"
+      ],
+      "recordedVoiceMatches": [
+        {
+          "id": "547fa2db47bc9cfb8620c1b3",
+          "speaker": "汤和",
+          "correlation": 0.9599206547951773,
+          "matchedSampleStartSeconds": 5.485375,
+          "referenceOffsetSeconds": 4.108,
+          "scope": "Exact FFT cross-correlation of shipped voice waveform excerpt against native game mix, with local-mean energy normalization; callbacks are separate evidence."
+        },
+        {
+          "id": "753e4383e4c6fe79768a5375",
+          "speaker": "朱元璋",
+          "correlation": 0.9762388237100381,
+          "matchedSampleStartSeconds": 12.77875,
+          "referenceOffsetSeconds": 2.068,
+          "scope": "Exact FFT cross-correlation of shipped voice waveform excerpt against native game mix, with local-mean energy normalization; callbacks are separate evidence."
+        }
+      ],
+      "wallRenderSeconds": 138.755
+    }
+  ],
+  "editing": "Two complete scene recordings concatenated with codec copy; all 856 decoded frame hashes equal the original segment frames in order. Visible scene cut at about 15.21 seconds; no frame substitution or extra sound/effects.",
+  "checkpointOrigin": "Unedited palace decision save captured during a fresh normal-input current-source hidden-ending route, loaded through normal continue UI.",
+  "scope": "Actual native keyboard/mouse InputEvents choose wait (2) then, in a separate take, show_edict (3). Recordings include actual game voices. These are scene segments, not one continuous narrative path, fresh whole-game footage, or real-time performance evidence.",
+  "checks": {
+    "mainAssertions": 2329,
+    "choiceRoutes": 81,
+    "combat": 29,
+    "community": 15,
+    "presentation": 21,
+    "handoffContactAndLifecycle": 42,
+    "content": 985,
+    "freshNormalInputHiddenEnding": true,
+    "videoFullDecode": true,
+    "originalVideoFramesPreserved": true
+  },
+  "retainedFailure": "Initial coarse voice waveform search missed the edict alignment. Exact normalized FFT comparison on unchanged recording/assets resolved it; no audio was replaced.",
+  "remaining": [
+    "Film-grade face/finger/cloth precision and full facial acting.",
+    "Wrist contact does not prove every finger/sleeve is collision free.",
+    "Physical Windows/target GPU and current package verification.",
+    "Independent artistic and full-playthrough pacing acceptance."
+  ]
+}

@@ -2,6 +2,8 @@
 
 这次继续主线的宫中召见。原有交剑在离手后把物件插值移动到桌上；新演出让双臂跟随实际托举位置，完成抬起、伸出、落桌、松手与收回。剑和圣旨使用同一接触流程，保留三个选择的原剧情含义。
 
+[查看约 36 秒正常操作实机录屏](videos/palace-handoff-2054dd8.mp4) · [源码与声画证据](videos/palace-handoff-2054dd8.json)。视频保留游戏原声，分段展示交剑和出示圣旨，运行源码 `2054dd8`。
+
 ![相同动作时间点的实际前后画面](screenshots/palace-handoff/comparison.jpg)
 
 左侧为之前的主线，右侧为本次演出。画面来自实际 Godot 场景的固定时间检查；新镜头有意切到手与桌面的细部，随后切回朱元璋的反应。这组图用于比较动作与构图，不能证明人物面部或材质精度已经提高。源文件、图片指纹与检查范围见 [capture-manifest.json](screenshots/palace-handoff/capture-manifest.json)。
