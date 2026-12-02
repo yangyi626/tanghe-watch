@@ -252,8 +252,23 @@ func test_dragon_stage()->void:
 		short.advance(1.0/60.0,Vector2.ZERO,short.player_target());short.confirm();seen+=1
 	check("two sections stop after two characters, matching campaign",seen==2 and seen==mini(TangheCampaign.DRAGON_CHARS.size(),2))
 
+func test_dragon_lantern()->void:
+	check("single carrier holds the head",TangheWorld.dragon_piece(0,1)=="head")
+	check("head, body and tail for three carriers",[TangheWorld.dragon_piece(0,3),TangheWorld.dragon_piece(1,3),TangheWorld.dragon_piece(2,3)]==["head","body","tail"])
+	check("four carriers add a second body",TangheWorld.dragon_piece(1,4)=="body" and TangheWorld.dragon_piece(2,4)=="body" and TangheWorld.dragon_piece(3,4)=="tail")
+	for kind in ["head","body","tail"]:
+		var lantern:=TangheDragonLantern.new();root.add_child(lantern);lantern.build(kind)
+		check("%s lantern has geometry and a light"%kind,lantern.get_child_count()>8 and lantern.glow!=null and lantern.shells.size()>0)
+		var top:=0.0
+		for child in lantern.get_children():
+			if child is MeshInstance3D:top=maxf(top,child.position.y)
+		check("%s lantern stays under 4 m"%kind,top<4.0)
+		lantern.set_lit(true);check("%s lantern lights up"%kind,lantern.lit and lantern.glow.light_energy>2.0 and lantern.shells[0].material_override==lantern.bright_material)
+		lantern.set_lit(false);check("%s lantern dims again"%kind,not lantern.lit and lantern.shells[0].material_override==lantern.dim_material)
+		lantern.queue_free()
+
 func run()->void:
-	test_spec();test_routes();test_reading();test_persistence();test_dragon_stage()
+	test_spec();test_routes();test_reading();test_persistence();test_dragon_stage();test_dragon_lantern()
 	await test_scene()
 	check("production scene checks finished",scene_checks_finished)
 	print("TangHe verification: %d passed, %d failed, %d complete choice routes" % [passed,failed,tested_routes])

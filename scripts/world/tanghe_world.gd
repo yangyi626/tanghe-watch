@@ -493,16 +493,23 @@ func ending(id: String) -> void:
 	ending_clock=0
 
 var dragon_group: Node3D
-var dragon_sections: Array[TangheCharacter] = []
-var dragon_nodes: Array[MeshInstance3D] = []
+var dragon_sections: Array[TangheCharacter] = []   # carriers; index 0 is the player's own actor (null)
+var dragon_lanterns: Array[TangheDragonLantern] = []
 var dragon_overhead_active := false
+const LANTERN_OFFSET := Vector3(0.5, 0, 0)         # the pole stands beside its carrier
+
+## First carrier holds the head, the last holds the tail (when there is more than one), the rest hold body pieces.
+static func dragon_piece(index: int, count: int) -> String:
+	if index == 0: return "head"
+	if index == count - 1: return "tail"
+	return "body"
 
 func show_dragon(stage_ref: TangheDragonStage) -> void:
 	if is_instance_valid(dragon_group):
 		dragon_group.queue_free()
 	dragon_group = Node3D.new(); dynamic.add_child(dragon_group)
 	dragon_sections = []
-	dragon_nodes = []
+	dragon_lanterns = []
 	dragon_overhead_active = false
 	# The finished battle stage would keep resetting the player position and block walking.
 	# _render() rebuilds the aftermath from combat_report once the dance is over.
@@ -511,8 +518,6 @@ func show_dragon(stage_ref: TangheDragonStage) -> void:
 		dynamic.remove_child(combat_stage);combat_stage.queue_free();combat_stage = null
 	actor.rotation = Vector3.ZERO;actor.visible = true
 	focused = false
-	# Formation markers: one lantern-pole per section, red glow at the target.
-	var helper := TangheGeometry.new(dragon_group)
 	for i in range(stage_ref.node_count):
 		var p: Vector2 = stage_ref.sections[i]
 		if i == 0:
@@ -525,9 +530,11 @@ func show_dragon(stage_ref: TangheDragonStage) -> void:
 			person_actor.position = Vector3(p.x, 0, p.y)
 			person_actor.rotation.y = PI
 			dragon_sections.append(person_actor)
-		# Section pole and lantern. Stored as pairs (pole, lamp) and moved by update_dragon_actors().
-		dragon_nodes.append(helper.cyl(Vector3(p.x, 1.1, p.y), 0.04, 0.04, 2.2, "8a6d4a", 6))
-		dragon_nodes.append(helper.sphere(Vector3(p.x, 2.35, p.y), Vector3(0.28, 0.34, 0.28), "d8b46a"))
+		var lantern := TangheDragonLantern.new()
+		dragon_group.add_child(lantern)
+		lantern.build(dragon_piece(i, stage_ref.node_count))
+		lantern.position = Vector3(p.x, 0, p.y) + LANTERN_OFFSET
+		dragon_lanterns.append(lantern)
 
 func update_dragon_actors(stage_ref: TangheDragonStage) -> void:
 	if not is_instance_valid(dragon_group): return
@@ -539,33 +546,26 @@ func update_dragon_actors(stage_ref: TangheDragonStage) -> void:
 			if i < stage_ref.targets.size():
 				var t: Vector2 = stage_ref.targets[i]
 				person.rotation.y = atan2(t.x - p.x, t.y - p.y) + PI
-		if dragon_nodes.size() >= i * 2 + 2:
-			dragon_nodes[i * 2].position = Vector3(p.x, 1.1, p.y)
-			dragon_nodes[i * 2 + 1].position = Vector3(p.x, 2.35, p.y)
+		if i < dragon_lanterns.size():
+			dragon_lanterns[i].position = Vector3(p.x, 0, p.y) + LANTERN_OFFSET
 
-func show_dragon_overhead(stage_ref: TangheDragonStage) -> void:
+func show_dragon_overhead(_stage_ref: TangheDragonStage) -> void:
 	dragon_overhead_active = true
 	focused = true
 	# High overhead look at the formation centre (0, -6)
 	target_camera = Vector3(0.0, 14.0, -1.5)
 	target_look = Vector3(0.0, 1.5, -6.0)
 	camera.fov = 60
-	# Light every section lantern: the character reads from the sky.
-	if dragon_group == null: return
-	var helper := TangheGeometry.new(dragon_group)
-	for i in range(stage_ref.node_count):
-		var t: Vector2 = stage_ref.targets[i]
-		helper.sphere(Vector3(t.x, 2.45, t.y), Vector3(0.40, 0.46, 0.40), "ffcf7a")
+	# Light every section: the character reads from the sky.
+	for lantern in dragon_lanterns:
+		lantern.set_lit(true)
 
 func release_dragon_overhead() -> void:
 	dragon_overhead_active = false
 	focused = false
 	camera.fov = 52
-	# Remove the brightened overhead lamps
-	if dragon_group == null: return
-	for child in dragon_group.get_children():
-		if child is MeshInstance3D and child.position.y > 2.4:
-			child.queue_free()
+	for lantern in dragon_lanterns:
+		lantern.set_lit(false)
 
 func show_dragon_complete() -> void:
 	# Final wide view: all four characters in the sky, dawn light

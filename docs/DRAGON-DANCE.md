@@ -72,7 +72,7 @@ campaign.advance_dragon() → phase = "result"
 | `release_dragon_overhead()` | 恢复镜头，清除俯视灯笼 |
 | `show_dragon_complete()` | 四字全部完成后的大全景（待接） |
 
-新增成员变量：`dragon_group`、`dragon_sections`、`dragon_nodes`、`dragon_overhead_active`
+新增成员变量：`dragon_group`、`dragon_sections`、`dragon_lanterns`、`dragon_overhead_active`
 
 ### `scripts/main.gd`
 
