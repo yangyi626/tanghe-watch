@@ -1,0 +1,26 @@
+{
+  "name": "act01-v02-surrender",
+  "kind": "video",
+  "purpose": "Approved V02: emperor reaction after the player returns the bronze tally; deterministic surrender consequence",
+  "output": "assets/yongchang/cinematics/source/v02-surrender.mp4",
+  "reference": "mm-363164a9555d4d6690108dcda81dcba4",
+  "created_at": "2026-12-01T19:05:41.990426+00:00",
+  "status": "succeeded",
+  "model": "MiniMax-H3",
+  "cost_risk": "Reserves one of at most 8 billable videos globally, 768P, <=15s; uncertain charges stay reserved",
+  "approval_round": "act01-2026-12-02",
+  "shot": "V02",
+  "video_slot": 2,
+  "task_id": "469397690462806",
+  "usage": {
+    "total_seconds": 12,
+    "input_seconds": 0,
+    "output_seconds": 12,
+    "input_image_count": 1,
+    "total_tokens": 403608,
+    "prompt_tokens": 13020,
+    "completion_tokens": 390588
+  },
+  "sha256": "c31ef72a54c5eb6e1addbc22ca7a5b06a108a0e8359c9c2dc37a6e55c8b9c123",
+  "bytes": 1820977
+}

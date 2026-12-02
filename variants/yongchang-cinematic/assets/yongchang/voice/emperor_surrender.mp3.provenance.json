@@ -1,0 +1,13 @@
+{
+  "name": "act01-voice-emperor_surrender",
+  "kind": "voice",
+  "purpose": "Act I cinematic response: emperor_surrender",
+  "output": "assets/yongchang/voice/emperor_surrender.mp3",
+  "reference": "mm-c1a2044f9c534fff91c0979144885501",
+  "created_at": "2026-12-01T17:56:52.163220+00:00",
+  "status": "succeeded",
+  "model": "speech-2.8-hd",
+  "cost_risk": "Authorized image/voice generation",
+  "sha256": "90e0e466c3ff99df50e949aa6cf99cd1f7b4c44bfa1a5b5fcb60950bf29f2745",
+  "bytes": 48372
+}

@@ -1,0 +1,21 @@
+{
+  "name": "act01-v01-arrival",
+  "kind": "video",
+  "purpose": "Approved V01: rain courtyard arrival, spatial bridge into first-person exploration",
+  "approval_round": "act01-2026-12-02",
+  "shot": "V01",
+  "output": "assets/yongchang/cinematics/source/v01-arrival.mp4",
+  "payload": {
+    "model": "MiniMax-H3",
+    "content": [
+      {"type": "text", "text": "One continuous restrained historical cinema shot, first-person arrival at a Ming palace courtyard at rainy dusk. Begin exactly on the first image and finish on the last image. Slowly move forward at a tired old man's walking pace, centered on the same far doorway. Preserve the exact courtyard geometry: paired low covered corridors, red timber columns, warm paper lanterns, wet grey stone paving, central open courtyard, far audience hall. Natural rain falls and ripples in puddles, lantern reflections shimmer, cool rain meets warm light. No people enter frame, no hands, no floating objects. No new buildings or decorative gates, no camera turn, no dramatic crane or zoom, no cuts, no dialogue, no text, no subtitles, no watermark. Real physical materials, calm breathing room, quiet anticipation. End in a steady first-person eye-level view to match gameplay."},
+      {"type": "image_url", "image_url": {"local_path": "assets/yongchang/cinematics/references/v01-start-v2.png"}, "role": "first_frame"},
+      {"type": "image_url", "image_url": {"local_path": "assets/yongchang/cinematics/references/v01-end-v1.png"}, "role": "last_frame"}
+    ],
+    "duration": 8,
+    "resolution": "768P",
+    "aspect_ratio": "16:9",
+    "generate_audio": false,
+    "response_format": "task"
+  }
+}

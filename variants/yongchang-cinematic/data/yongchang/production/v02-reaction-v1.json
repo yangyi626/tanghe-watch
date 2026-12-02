@@ -1,0 +1,18 @@
+{
+  "name": "v02-reaction-v1",
+  "kind": "image_edit",
+  "purpose": "Consistent cinematic emperor reaction for approved Act I decision",
+  "output": "assets/yongchang/cinematics/references/v02-reaction-v1.png",
+  "references": [
+    "assets/yongchang/cinematics/references/emperor_layout_3d.png",
+    "assets/yongchang/visuals/emperor_cinematic.png",
+    "assets/yongchang/cinematics/references/v02_layout_3d.png"
+  ],
+  "payload": {
+    "model": "MiniMax-H3-Image",
+    "prompt": "Production still, photorealistic restrained early Ming historical cinema, no text, no subtitles or watermark, no fantasy. Picture 1 is the actual game audience hall: preserve the golden paper lattice screen directly behind the seated emperor, dark timber table, red round columns and warm left lantern light. Picture 2 fixes the emperor identity: same weathered older Chinese man, short grey beard, black winged gauze cap and ochre round-collar silk robe. Preserve his exact face, costume and age. Picture 3 fixes table surface and tiny bronze tally shape; do not copy the standing figure or camera from it. Compose a medium close shot from the old friend standing opposite the table, emperor in right third, enough foreground table along lower edge, no cutout borders. Fine real skin, believable hands, cool rainy side fill, warm paper-screen light. A small aged bronze tiger tally already rests motionless at the lower LEFT of the table, well separated from the emperor hands resting naturally on his lap. Emperor looks down at it, tired and tender. No handover, no grasping. Only ONE bronze tally, no gold bars.",
+    "size": "1536x864",
+    "n": 1,
+    "response_format": "url"
+  }
+}

@@ -5,7 +5,9 @@
 ## 从哪里看
 
 - [制作方法、五幕用途、实测规格及验收步骤](../../variants/yongchang-cinematic/docs/shouwang-yongchang/MODELING_WORKFLOW.md)
-- [当前文件指纹、面数、贴图尺寸、骨骼与动作清单](../../variants/yongchang-cinematic/docs/shouwang-yongchang/MODELING_SNAPSHOT.json)
+- [首次同步的历史文件指纹、面数、贴图尺寸、骨骼与动作清单](../../variants/yongchang-cinematic/docs/shouwang-yongchang/MODELING_SNAPSHOT.json)
+- [第一幕人物修订后的模型审计快照](../../variants/yongchang-cinematic/docs/shouwang-yongchang/MODELING_ACT01_SNAPSHOT.json)
+- [第一幕人物、视频演出及本次云端同步说明](../../variants/yongchang-cinematic/docs/shouwang-yongchang/ACT01_CLOUD_UPDATE.md)
 - [本轮同步与验证结果](../../variants/yongchang-cinematic/docs/shouwang-yongchang/MODELING_VALIDATION.md)
 - [可编辑 Blender 源文件](../../variants/yongchang-cinematic/art-source/yongchang/)
 - [运行模型](../../variants/yongchang-cinematic/assets/yongchang/models/)

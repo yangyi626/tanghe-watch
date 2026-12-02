@@ -1,0 +1,29 @@
+{
+  "name": "act01-v02-surrender",
+  "kind": "video",
+  "purpose": "Approved V02: emperor reaction after the player returns the bronze tally; deterministic surrender consequence",
+  "approval_round": "act01-2026-12-02",
+  "shot": "V02",
+  "output": "assets/yongchang/cinematics/source/v02-surrender.mp4",
+  "payload": {
+    "model": "MiniMax-H3",
+    "content": [
+      {
+        "type": "text",
+        "text": "A single 12-second historical drama shot continuing this exact reference frame. Keep the same elderly Chinese man, face, short grey beard, black gauze cap, ochre silk robe, wooden chair, lattice screen, red pillar and rainy side window. He sits quietly behind this wooden desk; the small bronze tiger tally is already resting on the desk at lower left and stays still throughout. Hands stay naturally resting on his lap. From 0 to 4 seconds he looks down at the tally, with restrained tired breathing. From 4 to 5 seconds he slowly lifts his eyes toward his old friend just outside frame. From 5 to 9 seconds he quietly says in Mandarin, 回去吧。路上，慢些走。, with gentle natural facial motion. From 9 to 12 seconds he holds the gaze in a long silence. Camera makes a very slow subtle push forward, preserving the framing and setting. Real skin texture, fine cloth weave, soft amber lantern light and cool rainy fill, understated period film cinematography. No cuts. Do not add text or subtitles. Preserve all objects and the original costume."
+      },
+      {
+        "type": "image_url",
+        "image_url": {
+          "local_path": "assets/yongchang/cinematics/references/v02-reaction-v1.png"
+        },
+        "role": "first_frame"
+      }
+    ],
+    "duration": 12,
+    "resolution": "768P",
+    "aspect_ratio": "16:9",
+    "generate_audio": false,
+    "response_format": "task"
+  }
+}

@@ -100,6 +100,9 @@ func _run() -> void:
 	await capture("01-title")
 	act._start_fresh()
 	press("进入雨中  →")
+	check(act.screen == "cinematic" and not act.world.enabled, "arrival controls locked during camera passage")
+	check(not act.cinematic.using_movie, "missing arrival movie uses real-time scene")
+	act.cinematic.skip()
 	await frames(30)
 	await capture("02-courtyard")
 	var old_look: Vector2 = act.world.look
@@ -107,6 +110,17 @@ func _run() -> void:
 	await frames(15)
 	key(KEY_LEFT, false)
 	check(act.world.look.x > old_look.x + 0.05, "arrow key looking")
+	# Headless DisplayServer cannot capture a mouse; check this on X11 as well.
+	if DisplayServer.get_name() != "headless":
+		var mouse_look_before: Vector2 = act.world.look
+		var mouse_motion := InputEventMouseMotion.new()
+		mouse_motion.position = Vector2(720, 405)
+		mouse_motion.relative = Vector2(40, 0)
+		Input.parse_input_event(mouse_motion)
+		await frames()
+		check(act.world.look.x < mouse_look_before.x - 0.05, "mouse motion reaches exploration through HUD")
+	else:
+		print("SKIP: captured mouse requires a windowed DisplayServer")
 
 	# The courtyard route must really reach every clue and the audience.
 	await walk_to(Vector3(-5.5, 0, 5.7))
@@ -183,7 +197,32 @@ func _run() -> void:
 			act._show_decision()
 		act._confirm_choice(route)
 		press("就这样说")
+		check(act.screen == "cinematic", route + " cinematic follows committed choice")
+		var saved = act._new_state()
+		check(saved.load_save() and saved.phase == "response" and saved.decision == route, route + " choice saved before cinematic")
+		var sequence = act.cinematic
+		var before: float = sequence.elapsed
+		var clock: float = act.world.time
+		sequence.set_paused(true)
+		await frames(5)
+		check(sequence.elapsed == before and act.world.time == clock, route + " pause freezes score and scene")
+		check(act.music.stream_paused and act.rain.stream_paused, route + " pause freezes ambient audio")
+		sequence.set_paused(false)
+		# The decoder needs real time even when headless frames are batched.
+		var resume_deadline := Time.get_ticks_msec() + 1500
+		while (sequence.elapsed <= before or act.world.time <= clock) and Time.get_ticks_msec() < resume_deadline:
+			await process_frame
+		check(sequence.elapsed > before and act.world.time > clock, route + " resume advances once")
+		check(act.state.inventory == saved.inventory, route + " cinematic preserves collected objects")
+		if route == "surrender":
+			sequence.skip()
+			sequence.skip()
+		else:
+			sequence.elapsed = sequence.duration - 0.001
+			sequence._process(0.01)
 		check(act.screen == "response", route + " response")
+		check(act.world.gesture_actor == null, route + " response does not repeat handover")
+		check(not act.music.stream_paused and not act.rain.stream_paused and not act.cinematic_mix_active, route + " mix restored on exit")
 		check(act.world.surrendered_tally.visible == (route == "surrender"), route + " tally on emperor desk")
 		check(not act.world.carried_tally.visible, route + " tally removed from side tray")
 		check(act.world.attendant.visible == (route == "petition_before_surrender"), route + " attendant consequence")

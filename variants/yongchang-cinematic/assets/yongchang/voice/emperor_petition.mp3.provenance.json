@@ -1,0 +1,13 @@
+{
+  "name": "act01-voice-emperor_petition",
+  "kind": "voice",
+  "purpose": "Act I cinematic response: emperor_petition",
+  "output": "assets/yongchang/voice/emperor_petition.mp3",
+  "reference": "mm-7e686182026c469892070262331f3b3b",
+  "created_at": "2026-12-01T17:56:53.627863+00:00",
+  "status": "succeeded",
+  "model": "speech-2.8-hd",
+  "cost_risk": "Authorized image/voice generation",
+  "sha256": "828934398ae7ac4ab7cd2870fae40aa42d77739f3e9438e1ccb3f86b6223abad",
+  "bytes": 43764
+}

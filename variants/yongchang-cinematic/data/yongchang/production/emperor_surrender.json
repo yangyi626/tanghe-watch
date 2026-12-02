@@ -1,0 +1,24 @@
+{
+  "name": "act01-voice-emperor_surrender",
+  "kind": "voice",
+  "purpose": "Act I cinematic response: emperor_surrender",
+  "output": "assets/yongchang/voice/emperor_surrender.mp3",
+  "payload": {
+    "model": "speech-2.8-hd",
+    "text": "回去吧。路上，慢些走。",
+    "stream": false,
+    "language_boost": "Chinese",
+    "voice_setting": {
+      "voice_id": "Chinese (Mandarin)_Reliable_Executive",
+      "speed": 0.88,
+      "vol": 1,
+      "pitch": -2
+    },
+    "audio_setting": {
+      "sample_rate": 32000,
+      "bitrate": 128000,
+      "format": "mp3",
+      "channel": 1
+    }
+  }
+}

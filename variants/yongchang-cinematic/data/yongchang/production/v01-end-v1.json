@@ -1,0 +1,16 @@
+{
+  "name": "v01-end-v1",
+  "kind": "image_edit",
+  "purpose": "Act I approved cinematic reference, spatially matched to playable palace",
+  "output": "assets/yongchang/cinematics/references/v01-end-v1.png",
+  "references": [
+    "assets/yongchang/cinematics/references/v01_end_3d.png"
+  ],
+  "payload": {
+    "model": "MiniMax-H3-Image",
+    "prompt": "Historical period cinema production still for 守望·永昌, early Ming Nanjing on a rainy evening. Natural light, aged real timber, wet stone reflecting soft amber lanterns, fine natural grain, restrained cool shadows. No fantasy, Qing clothing, modern objects, text, captions, logos or UI. Preserve the spatial design and camera of picture 1 exactly: same roof shapes, red pillars, square paving, central hall and barren tree planter at right. Do not add buildings, people or props. Replace the visibly game-rendered materials with believable photographed physical materials; preserve all geometry and the 16:9 framing. End frame of a three-metre slow push into the courtyard; same eye height and centered symmetrical composition. Maintain legible open walkway, realistic fine rain, not bright white lines.",
+    "size": "1536x864",
+    "n": 1,
+    "response_format": "url"
+  }
+}

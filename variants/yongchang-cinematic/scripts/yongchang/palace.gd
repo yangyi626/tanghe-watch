@@ -40,6 +40,8 @@ var gesture_name := ""
 var contact_time := 0.0
 var collected_piece := false
 var attendant: Node3D
+var cinematic_speaking := false
+var veteran_voice_bound := false
 var veteran: StaticBody3D
 var veteran_animation: AnimationPlayer
 
@@ -199,6 +201,7 @@ func build_light() -> void:
 	moon.light_color = Color("b0c6d5")
 	moon.light_energy = 0.32
 	moon.shadow_enabled = true
+	moon.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	moon.directional_shadow_max_distance = 45
 	add_child(moon)
 
@@ -206,7 +209,10 @@ func build_court() -> void:
 	box(Vector3(0, -0.2, -2), Vector3(22, 0.4, 34), stone, true)
 	for x in range(-8, 9, 4):
 		for z in range(-16, 13, 4):
-			kit("A04", Vector3(x,0.012,z))
+			var paving := kit("A04", Vector3(x,0.012,z))
+			# Flush paving receives shadows; the continuous slab casts below.
+			for surface in paving.find_children("*", "MeshInstance3D", true, false):
+				surface.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for side in [-1,1]:
 		for z in range(-15,14,4):
 			kit("A05",Vector3(side*10.25,0,z), -side*PI/2)
@@ -308,17 +314,36 @@ func roof(center: Vector3, width: float, depth: float, along_z := false) -> void
 		ceiling_size = Vector3(ceiling_size.z, ceiling_size.y, ceiling_size.x)
 	box(center + Vector3(0,0.07,0), ceiling_size, wood)
 	for side in [-1, 1]:
+		var beams: Array[MeshInstance3D] = []
+		var rafters: Array[MeshInstance3D] = []
 		for t in [0.0, 0.45, 1.0]:
 			var pa := center + roof_point(t, -depth/2, side, width, depth, along_z)
 			var pb := center + roof_point(t, depth/2, side, width, depth, along_z)
 			var beam := cylinder((pa+pb)/2, 0.055 if t > 0 else 0.115, pa.distance_to(pb), dark)
 			beam.quaternion = Quaternion(Vector3.UP, (pb-pa).normalized())
+			beams.append(beam)
 		for row in range(0, tile_count, 4):
 			var z := -depth/2 + row * depth/tile_count
 			var a := center + roof_point(0.78,z,side,width,depth,along_z) - Vector3(0,0.13,0)
 			var b := center + roof_point(1,z,side,width,depth,along_z) - Vector3(0,0.13,0)
 			var rafter := cylinder((a+b)/2, 0.035, a.distance_to(b), wood)
 			rafter.quaternion = Quaternion(Vector3.UP,(b-a).normalized())
+			rafters.append(rafter)
+		merge_static_parts(beams)
+		merge_static_parts(rafters)
+
+# Parts in each architectural group share a parent, a material and a static pose.
+# Parts in each architectural group share a parent, a material and a static pose.
+func merge_static_parts(parts: Array[MeshInstance3D]) -> void:
+	var surface := SurfaceTool.new()
+	for part in parts:
+		surface.append_from(part.mesh, 0, part.transform)
+	var batch := MeshInstance3D.new()
+	batch.mesh = surface.commit()
+	batch.material_override = parts[0].material_override
+	parts[0].get_parent().add_child(batch)
+	for part in parts:
+		part.free()
 
 func lattice(pos: Vector3, width: float, height: float, along_z := false) -> void:
 	var frame := Node3D.new()
@@ -332,19 +357,25 @@ func lattice(pos: Vector3, width: float, height: float, along_z := false) -> voi
 	pale.emission_energy_multiplier = 0.22
 	var backing := box(Vector3.ZERO, Vector3(width, height, 0.035), pale)
 	backing.reparent(frame, false)
+	var bars: Array[MeshInstance3D] = []
 	for x in [-width / 2, width / 2]:
 		var beam := box(Vector3(x, 0, -0.04), Vector3(0.10, height + 0.15, 0.09), wood)
 		beam.reparent(frame, false)
+		bars.append(beam)
 	for y in [-height / 2, height / 2]:
 		var beam := box(Vector3(0, y, -0.04), Vector3(width + 0.1, 0.10, 0.09), wood)
 		beam.reparent(frame, false)
+		bars.append(beam)
 	var count := int(width / 0.25)
 	for i in range(1, count):
 		var beam := box(Vector3(-width / 2 + i * width / count, 0, -0.07), Vector3(0.035, height, 0.05), wood)
 		beam.reparent(frame, false)
+		bars.append(beam)
 	for i in range(1, int(height / 0.30)):
 		var beam := box(Vector3(0, -height / 2 + i * 0.30, -0.075), Vector3(width, 0.035, 0.05), wood)
 		beam.reparent(frame, false)
+		bars.append(beam)
+	merge_static_parts(bars)
 
 func build_colonnades() -> void:
 	for side in [-1, 1]:
@@ -395,7 +426,7 @@ func build_hall() -> void:
 	var warm := OmniLight3D.new()
 	warm.position = Vector3(-1.4, 3, -13.0)
 	warm.light_color = Color("ffca87")
-	warm.light_energy = 1.4
+	warm.light_energy = 0.8
 	warm.omni_attenuation = 0.6
 	warm.omni_range = 7
 	add_child(warm)
@@ -556,9 +587,10 @@ void fragment(){ vec2 p=UV; float e=min(min(p.x,1.0-p.x),min(p.y,1.0-p.y));
 		cylinder(Vector3(side*2.6,1.2,-14.6),0.045,1.3,lacquer)
 	# Focused lighting on faces and the tabletop, without flattening the courtyard.
 	var key := OmniLight3D.new()
-	key.position=Vector3(0,2.6,-12.4)
-	key.light_color=Color("ffddab")
-	key.light_energy=2.0
+	key.position=Vector3(-1.4,2.5,-13.0)
+	key.light_color=Color("ffe5c6")
+	key.light_energy=1.25
+	key.shadow_enabled=true
 	key.omni_range=6
 	key.omni_attenuation=0.55
 	add_child(key)
@@ -627,10 +659,14 @@ func build_weather_details() -> void:
 	# Low inset drainage channels, paving borders and wet wall bases.
 	for side in [-1, 1]:
 		box(Vector3(side*4.62,0.047,1),Vector3(0.18,0.018,22.5),dark)
+		var grate: Array[MeshInstance3D] = []
 		for z in range(-10,13):
-			box(Vector3(side*4.62,0.06,z),Vector3(0.20,0.025,0.025),stair)
+			grate.append(box(Vector3(side*4.62,0.06,z),Vector3(0.20,0.025,0.025),stair))
+		merge_static_parts(grate)
+		var bases: Array[MeshInstance3D] = []
 		for z in [-7.0,-3.0,1.0,5.0,9.0]:
-			box(Vector3(side*10.19,0.65,z),Vector3(0.04,0.7,3.8),stone)
+			bases.append(box(Vector3(side*10.19,0.65,z),Vector3(0.04,0.7,3.8),stone))
+		merge_static_parts(bases)
 	# A quiet round moon gate on the far wall, framed as recessed stonework.
 	var plaque := Label3D.new()
 	plaque.text = "慎  终  如  始"
@@ -793,14 +829,24 @@ func set_consequence(decision: String) -> void:
 	if attendant:
 		attendant.visible = decision == "petition_before_surrender"
 
-func play_veteran_dialogue(decision := "") -> void:
+func play_veteran_dialogue(decision := "", follow_voice := false) -> void:
+	veteran_voice_bound = decision.is_empty() and follow_voice
 	veteran_animation.clear_queue()
+	veteran_animation.get_animation("Speak").loop_mode = Animation.LOOP_LINEAR if veteran_voice_bound else Animation.LOOP_NONE
 	if decision.is_empty():
-		veteran_animation.play("Speak")
-		veteran_animation.queue("Tighten")
+		veteran_animation.play("Speak" if follow_voice else "Wait")
 	else:
 		veteran_animation.play("LookDown" if decision == "surrender" else "GlanceAside")
 		veteran_animation.queue("Speak")
+		veteran_animation.queue("Wait")
+
+func finish_veteran_speech() -> void:
+	if not veteran_voice_bound:
+		return
+	veteran_voice_bound = false
+	veteran_animation.get_animation("Speak").loop_mode = Animation.LOOP_NONE
+	veteran_animation.clear_queue()
+	veteran_animation.play("Tighten",0.15)
 	veteran_animation.queue("Wait")
 
 func present(id: String, animate := true) -> void:
@@ -813,12 +859,13 @@ func present(id: String, animate := true) -> void:
 		_: motion(emperor,"Sit",true)
 	var shots := {
 		"emperor": [Vector3(-0.24,1.47,-13.64),Vector3(0,1.31,-14.86),31.5,0.29],
-		"veteran": [veteran.position + Vector3(0.58,1.52,1.14),veteran.position + Vector3(0,1.28,0),43.0,0.40],
+		"veteran": [veteran.to_global(Vector3(0.30,1.50,1.72)),veteran.to_global(Vector3(0.02,1.12,0.05)),42.0,0.0],
 		"chess": [Vector3(6.81,1.09,-1.65),Vector3(6.59,0.65,-1.98),36.0,0.14],
 		"tally": [Vector3(-1.02,1.02,-10.43),Vector3(-1.2,0.81,-10.9),32.0,0.13],
 		"chairs": [Vector3(2.6,1.9,-11.4),Vector3(3.1,1.15,-13.4),46.0,0.66],
 		"surrender": [Vector3(0.67,1.58,-12.37),Vector3(-0.62,1.24,-13.26),41.0,0.38],
-		"petition_before_surrender": [Vector3(1.8,1.85,-12.2),Vector3(4.9,1.65,-16.0),44.0,0.7]
+		"response": [Vector3(0.24,1.47,-13.48),Vector3(0,1.31,-14.86),34.0,0.10],
+		"petition_before_surrender": [Vector3(0.24,1.47,-13.48),Vector3(0,1.31,-14.86),34.0,0.29]
 	}
 	var shot: Array = shots.get(id,shots.emperor)
 	if camera_tween:
@@ -835,11 +882,50 @@ func present(id: String, animate := true) -> void:
 		camera_tween.tween_property(stage_camera,"fov",shot[2],0.65).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 func end_presentation() -> void:
+	veteran_voice_bound = false
+	if veteran_animation:
+		veteran_animation.get_animation("Speak").loop_mode = Animation.LOOP_NONE
+		veteran_animation.clear_queue()
+		veteran_animation.play("Wait",0.15)
 	clear_gesture()
 	if camera_tween:
 		camera_tween.kill()
 	if camera:
 		camera.current=true
+
+func begin_cinematic(id: String) -> void:
+	set_active(false)
+	end_presentation()
+	cinematic_speaking = false
+	if id == "surrender":
+		present("surrender", false)
+	else:
+		motion(emperor, "Sit", true)
+	cinematic_frame(id, 0.0)
+
+func cinematic_frame(id: String, seconds: float) -> void:
+	var progress := clampf(seconds / (8.0 if id == "arrival" else 12.0), 0, 1)
+	var eased := progress * progress * (3.0 - 2.0 * progress)
+	if id == "arrival":
+		# End at the player's actual view, without moving their saved transform.
+		stage_camera.global_transform = camera.global_transform
+		stage_camera.global_position += Vector3(0, 0.08, 3.0) * (1.0 - eased)
+		stage_camera.fov = camera.fov
+	else:
+		var petition := id == "petition_before_surrender"
+		# Keep the same emperor, set, light and eyeline in both responses.
+		var start := Vector3(0.38, 1.49, -13.05) if petition else Vector3(0.67, 1.58, -12.37)
+		var end := Vector3(0.24, 1.47, -13.48)
+		stage_camera.position = start.lerp(end, eased)
+		var target := Vector3(0, 1.31, -14.86)
+		stage_camera.look_at(target)
+		stage_camera.look_at(target - stage_camera.basis.x * 0.10)
+		stage_camera.fov = lerpf(36.0 if petition else 41.0, 34.0, eased)
+		if not cinematic_speaking and seconds >= (6.0 if petition else 5.0):
+			cinematic_speaking = true
+			motion(emperor, "SpeakSeated")
+			emperor.find_child("AnimationPlayer", true, false).queue("Sit")
+	stage_camera.current = true
 
 func sync_state(inventory: Array, decision: String) -> void:
 	clear_gesture()

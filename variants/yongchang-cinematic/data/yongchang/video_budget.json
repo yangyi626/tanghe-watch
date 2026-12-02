@@ -1,9 +1,28 @@
 {
   "product": "shouwang-yongchang",
-  "authorization_date": "2026-12-01",
-  "maximum_submissions": 8,
-  "duration_seconds": 15,
+  "authorization_date": "2026-12-02",
+  "maximum_duration_seconds": 15,
   "resolution": "768P",
-  "policy": "Reserve before POST. An uncertain submission consumes a slot. Never retry a create request automatically.",
-  "note": "Actual reservations are persisted in ignored .local/ai-jobs/minimax-video-budget.json, with events in the registered project ledger. This file is the authorization baseline, not a counter."
+  "policy": "Maximum 8 actually billed video outputs globally. Reserve pending/unknown charges before POST. Keep every attempt; reconciled input rejections with empty provider usage release billing reserve. Never retry POST automatically.",
+  "note": "Actual reservations are persisted in ignored .local/ai-jobs/minimax/video-budget.json, with events in the registered project ledger. This file is the authorization baseline, not a counter.",
+  "rounds": {
+    "act01-2026-12-02": {
+      "approved": true,
+      "estimated_output_cny": 16,
+      "shots": {
+        "V01": {
+          "duration_seconds": 8
+        },
+        "V02": {
+          "duration_seconds": 12
+        },
+        "V03": {
+          "duration_seconds": 12
+        }
+      },
+      "maximum_billable_videos": 8,
+      "authorization_update": "User clarified 8 actually charged videos, not 8 submissions; complete Act I recording using the already chosen 3D plus video format."
+    }
+  },
+  "maximum_billable_videos": 8
 }

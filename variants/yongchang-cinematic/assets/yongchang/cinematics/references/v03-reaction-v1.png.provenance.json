@@ -1,0 +1,15 @@
+{
+  "name": "v03-reaction-v1",
+  "kind": "image_edit",
+  "purpose": "Consistent cinematic emperor reaction for approved Act I decision",
+  "output": "assets/yongchang/cinematics/references/v03-reaction-v1.png",
+  "reference": "mm-f4363b8193f848a49c30b831a9097112",
+  "created_at": "2026-12-01T17:45:34.435864+00:00",
+  "status": "succeeded",
+  "model": "MiniMax-H3-Image",
+  "cost_risk": "Authorized image/voice generation",
+  "sha256": "c9833a5fc6facf58d17d7694dcd50ede73111462333d075914bb5c253617d01e",
+  "bytes": 1658858,
+  "source_sha256": "760f4babd93b3a04a30eefbeaf08c020a04d604db5e6cc37b93030582375407d",
+  "normalization": "Decoded provider image and encoded losslessly as PNG; no new generation."
+}

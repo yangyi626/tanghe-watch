@@ -1,0 +1,15 @@
+{
+  "name": "v01-start-v1",
+  "kind": "image_edit",
+  "purpose": "Act I approved cinematic reference, spatially matched to playable palace",
+  "output": "assets/yongchang/cinematics/references/v01-start-v1.png",
+  "reference": "mm-57aebba2d59649f38d0874bcb14c3956",
+  "created_at": "2026-12-01T17:35:41.246900+00:00",
+  "status": "succeeded",
+  "model": "MiniMax-H3-Image",
+  "cost_risk": "Authorized image/voice generation",
+  "sha256": "570d1f418867bcf7a1e976d13357df2ca711b758964c86e830e4f66df4ef297d",
+  "bytes": 1708194,
+  "source_sha256": "ff9c198a8e468ed799f80706d35c8314026e08f4238752733891c5e12a2f6e03",
+  "normalization": "Decoded provider image and encoded losslessly as PNG; no new generation."
+}

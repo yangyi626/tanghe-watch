@@ -1,0 +1,5503 @@
+{
+  "schema": 1,
+  "model_count": 60,
+  "errors": [],
+  "notes": [
+    "Triangle totals describe mesh definitions/all mesh nodes in each file, not a frame's draw count.",
+    "Joint counts are exported skin entries, not counts of weighted or deform bones.",
+    "Encoded bytes are disk sizes, not GPU memory or download compression sizes.",
+    "Structural audit does not certify appearance, animation collisions, LOD or performance."
+  ],
+  "models": {
+    "assets/yongchang/models/architecture/YC-A01.gltf": {
+      "bytes": 10581,
+      "sha256": "da385719fa225c6b6d206ad1a4c69e0324ed8c4e61f8c3b43f8b9548d004837b",
+      "mesh_definitions": 3,
+      "triangles_mesh_definitions": 8192,
+      "triangles_all_mesh_nodes": 8192,
+      "materials": 4,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T01-lacquer-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 452107
+        },
+        {
+          "name": "../../materials/workshop/T01-lacquer-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1771792
+        },
+        {
+          "name": "../../materials/workshop/T01-lacquer-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 412209
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 799072
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1741858
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377884
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        },
+        {
+          "name": "../../materials/workshop/T01-bronze-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 641732
+        },
+        {
+          "name": "../../materials/workshop/T01-bronze-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1687234
+        },
+        {
+          "name": "../../materials/workshop/T01-bronze-mr.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 434510
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-bronze-color.jpg",
+        "assets/yongchang/materials/workshop/T01-bronze-mr.jpg",
+        "assets/yongchang/materials/workshop/T01-bronze-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T01-lacquer-color.jpg",
+        "assets/yongchang/materials/workshop/T01-lacquer-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-lacquer-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-color.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A01.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A02.gltf": {
+      "bytes": 4775,
+      "sha256": "24559690dec06c4e30367053e00934c66fddcd82c68be5b682448a24326aeb54",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 1760,
+      "triangles_all_mesh_nodes": 1760,
+      "materials": 3,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-granite-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 799072
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1741858
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377884
+        },
+        {
+          "name": "../../materials/workshop/T01-lacquer-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 452107
+        },
+        {
+          "name": "../../materials/workshop/T01-lacquer-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1771792
+        },
+        {
+          "name": "../../materials/workshop/T01-lacquer-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 412209
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T01-lacquer-color.jpg",
+        "assets/yongchang/materials/workshop/T01-lacquer-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-lacquer-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-color.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A02.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A03.gltf": {
+      "bytes": 1671,
+      "sha256": "e1afa2ee13f3b504a722473c1535848a4753db00243b3a0d39192c351b2b4744",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 9196,
+      "triangles_all_mesh_nodes": 9196,
+      "materials": 1,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T01-tile-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 452905
+        },
+        {
+          "name": "../../materials/workshop/T01-tile-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742352
+        },
+        {
+          "name": "../../materials/workshop/T01-tile-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 378109
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-tile-color.jpg",
+        "assets/yongchang/materials/workshop/T01-tile-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-tile-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A03.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A04.gltf": {
+      "bytes": 1682,
+      "sha256": "a869b41b448c33ee3a85d98a3e13c921ac3a0671e6d96a66fe4df4da66cca9f9",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 11620,
+      "triangles_all_mesh_nodes": 11620,
+      "materials": 1,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T01-paving-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 664435
+        },
+        {
+          "name": "../../materials/workshop/T01-paving-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742540
+        },
+        {
+          "name": "../../materials/workshop/T01-paving-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377327
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-paving-color.jpg",
+        "assets/yongchang/materials/workshop/T01-paving-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-paving-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A04.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A05.gltf": {
+      "bytes": 4346,
+      "sha256": "322b35c1e63604540b1ce15ee730856c173e3c1b0d1ea08780431f9e3b347c0b",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 3384,
+      "triangles_all_mesh_nodes": 3384,
+      "materials": 3,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T01-plaster-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 877029
+        },
+        {
+          "name": "../../materials/workshop/T01-plaster-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1687766
+        },
+        {
+          "name": "../../materials/workshop/T01-plaster-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 357394
+        },
+        {
+          "name": "../../materials/workshop/T01-lacquer-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 452107
+        },
+        {
+          "name": "../../materials/workshop/T01-lacquer-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1771792
+        },
+        {
+          "name": "../../materials/workshop/T01-lacquer-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 412209
+        },
+        {
+          "name": "../../materials/workshop/T01-tile-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 452905
+        },
+        {
+          "name": "../../materials/workshop/T01-tile-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742352
+        },
+        {
+          "name": "../../materials/workshop/T01-tile-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 378109
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-lacquer-color.jpg",
+        "assets/yongchang/materials/workshop/T01-lacquer-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-lacquer-rough.jpg",
+        "assets/yongchang/materials/workshop/T01-plaster-color.jpg",
+        "assets/yongchang/materials/workshop/T01-plaster-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-plaster-rough.jpg",
+        "assets/yongchang/materials/workshop/T01-tile-color.jpg",
+        "assets/yongchang/materials/workshop/T01-tile-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-tile-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A05.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A06.gltf": {
+      "bytes": 4759,
+      "sha256": "66f7cef9f216e507c6a2a29e2d18412ae1d98b717f7c7b4468b35c166e97d766",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 2768,
+      "triangles_all_mesh_nodes": 2768,
+      "materials": 3,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-granite-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 799072
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1741858
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377884
+        },
+        {
+          "name": "../../materials/workshop/T01-lacquer-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 452107
+        },
+        {
+          "name": "../../materials/workshop/T01-lacquer-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1771792
+        },
+        {
+          "name": "../../materials/workshop/T01-lacquer-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 412209
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T01-lacquer-color.jpg",
+        "assets/yongchang/materials/workshop/T01-lacquer-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-lacquer-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-color.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A06.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A07.gltf": {
+      "bytes": 3046,
+      "sha256": "9194189d16f6a8f807d8b1fb42622899f8ea0a9a677b36d7c425bf3797208be6",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 940,
+      "triangles_all_mesh_nodes": 940,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-granite-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 799072
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1741858
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377884
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 504181
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742376
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 378339
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T02-granite-color.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-color.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A07.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A08.gltf": {
+      "bytes": 3020,
+      "sha256": "9bc0411d78bf4ce6ff56e308840648a1c83f05249b4aa27a9b355e869802a430",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 22008,
+      "triangles_all_mesh_nodes": 22008,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T03-earth-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 163199
+        },
+        {
+          "name": "../../materials/workshop/T03-earth-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 455571
+        },
+        {
+          "name": "../../materials/workshop/T03-earth-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 102456
+        },
+        {
+          "name": "../../materials/workshop/T03-gravel-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 198832
+        },
+        {
+          "name": "../../materials/workshop/T03-gravel-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 455136
+        },
+        {
+          "name": "../../materials/workshop/T03-gravel-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 102594
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T03-earth-color.jpg",
+        "assets/yongchang/materials/workshop/T03-earth-normal.jpg",
+        "assets/yongchang/materials/workshop/T03-earth-rough.jpg",
+        "assets/yongchang/materials/workshop/T03-gravel-color.jpg",
+        "assets/yongchang/materials/workshop/T03-gravel-normal.jpg",
+        "assets/yongchang/materials/workshop/T03-gravel-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A08.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A09.gltf": {
+      "bytes": 5870,
+      "sha256": "6fc3703b96115eed1fad6dd190bdc03be9497013718dc93f5f45614252904ebd",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 17484,
+      "triangles_all_mesh_nodes": 17484,
+      "materials": 4,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 263895
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 553785
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 147372
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 929420
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1685593
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 356790
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 636052
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742669
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377811
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-color.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-color.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-rough.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-color.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A09.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A10.gltf": {
+      "bytes": 9917,
+      "sha256": "f8a53da0c662f63078fafd834f4a9fcf77bd0c734483531b4d1efe5bd562312a",
+      "mesh_definitions": 3,
+      "triangles_mesh_definitions": 11200,
+      "triangles_all_mesh_nodes": 11200,
+      "materials": 4,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-granite-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 799072
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1741858
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377884
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        },
+        {
+          "name": "../../materials/workshop/T01-bronze-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 641732
+        },
+        {
+          "name": "../../materials/workshop/T01-bronze-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1687234
+        },
+        {
+          "name": "../../materials/workshop/T01-bronze-mr.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 434510
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-bronze-color.jpg",
+        "assets/yongchang/materials/workshop/T01-bronze-mr.jpg",
+        "assets/yongchang/materials/workshop/T01-bronze-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-color.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A10.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A11.gltf": {
+      "bytes": 4407,
+      "sha256": "67ab62d0fdafafeb08f8604aeef543da0ef02305e431890e86d20d2c10274d9a",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 9400,
+      "triangles_all_mesh_nodes": 9400,
+      "materials": 3,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-lime-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 929420
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1685593
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 356790
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 636052
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742669
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377811
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 799072
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1741858
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377884
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T02-granite-color.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-color.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-color.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A11.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A12.gltf": {
+      "bytes": 3335,
+      "sha256": "c1297f437e5d73d3a927fcfd2e0a58b2f08bb9a421f03b70c0e4e5ebe710bfe7",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 17772,
+      "triangles_all_mesh_nodes": 17772,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-granite-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 799072
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1741858
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377884
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 504181
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742376
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 378339
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T02-granite-color.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-color.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A12.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A13-shutter.gltf": {
+      "bytes": 7873,
+      "sha256": "215d39cd4c104ea7cafbc887683afe3e37a1863b95ad67ca2f6906d4da60a6c5",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 21284,
+      "triangles_all_mesh_nodes": 21284,
+      "materials": 5,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-lime-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 929420
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1685593
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 356790
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 504181
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742376
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 378339
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 799072
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1741858
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377884
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-color.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-color.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-color.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A13-shutter.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A13.gltf": {
+      "bytes": 6363,
+      "sha256": "8a6dc95d6b7a81816e33ff3efcd06b8d521b44f3b576759b5d3e45acb56c2a52",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 19028,
+      "triangles_all_mesh_nodes": 19028,
+      "materials": 4,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-lime-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 929420
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1685593
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 356790
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 504181
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742376
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 378339
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-color.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-color.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A13.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A14.gltf": {
+      "bytes": 3166,
+      "sha256": "5a9087f4b23a1dae709086e8b0928908c5d95c9fcfab486a4d6fd35ac1610371",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 1880,
+      "triangles_all_mesh_nodes": 1880,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A14.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A15.gltf": {
+      "bytes": 4808,
+      "sha256": "8097998669d4661bea2500fd6337d5f32815737e7e9ff7c7d536635377b29a43",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 10024,
+      "triangles_all_mesh_nodes": 10024,
+      "materials": 3,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-granite-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 799072
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1741858
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377884
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 929420
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1685593
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 356790
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 636052
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742669
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377811
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T02-granite-color.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-color.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-color.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A15.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A16.gltf": {
+      "bytes": 4780,
+      "sha256": "e323f470e531c579cae331b29de0580355791818adb6e9069b09ecd2975efdab",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 15980,
+      "triangles_all_mesh_nodes": 15980,
+      "materials": 3,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-granite-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 799072
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1741858
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377884
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 504181
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742376
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 378339
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-color.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-color.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A16.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A17.gltf": {
+      "bytes": 8544,
+      "sha256": "a8f297be18d08fe8dd10b14943577a2ab762faa1cfcd038b25d9ebf0e93d2770",
+      "mesh_definitions": 2,
+      "triangles_mesh_definitions": 15540,
+      "triangles_all_mesh_nodes": 15540,
+      "materials": 5,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-lime-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 929420
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1685593
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 356790
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 636052
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742669
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377811
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 263895
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 553785
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 147372
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 231917
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 532924
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 136036
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-color.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-color.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-rough.jpg",
+        "assets/yongchang/materials/workshop/T04-cord-color.jpg",
+        "assets/yongchang/materials/workshop/T04-cord-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-cord-rough.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-color.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A17.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A18.gltf": {
+      "bytes": 8869,
+      "sha256": "ce9b5b05cf4ec01e8f631eec830e881e894857ecc5ff1b9529219e92d9278e42",
+      "mesh_definitions": 2,
+      "triangles_mesh_definitions": 9024,
+      "triangles_all_mesh_nodes": 9024,
+      "materials": 5,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-granite-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 799072
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1741858
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377884
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 929420
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1685593
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 356790
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 636052
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742669
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377811
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-color.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-color.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-color.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A18.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A19.gltf": {
+      "bytes": 3037,
+      "sha256": "48123e04ec22264a5b1bb9bd1d9f99d2024c72efda330dec62acdf1d713dab66",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 1504,
+      "triangles_all_mesh_nodes": 1504,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-granite-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 799072
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1741858
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377884
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-color.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A19.bin"
+      ]
+    },
+    "assets/yongchang/models/architecture/YC-A20.gltf": {
+      "bytes": 6273,
+      "sha256": "c3add69af1629f8721f8fb7a2bb2db12fe7fa8ce1efcb2a3330c12abb44b0480",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 40596,
+      "triangles_all_mesh_nodes": 40596,
+      "materials": 4,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T01-paving-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 664435
+        },
+        {
+          "name": "../../materials/workshop/T01-paving-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742540
+        },
+        {
+          "name": "../../materials/workshop/T01-paving-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377327
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 929420
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1685593
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 356790
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T01-paving-color.jpg",
+        "assets/yongchang/materials/workshop/T01-paving-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-paving-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-color.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-rough.jpg",
+        "assets/yongchang/models/architecture/YC-A20.bin"
+      ]
+    },
+    "assets/yongchang/models/characters/YC-C01.glb": {
+      "bytes": 14155236,
+      "sha256": "6b26b477fc1886ca58d97fcf90db20635bd78671e3696900688e89b8874fd920",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 42790,
+      "triangles_all_mesh_nodes": 42790,
+      "materials": 9,
+      "skin_joint_counts": [
+        164
+      ],
+      "animations": [
+        "Wait",
+        "Speak",
+        "LookDown",
+        "GlanceAside",
+        "Walk",
+        "SitDown",
+        "Sit",
+        "StandUp",
+        "Present",
+        "PickUp"
+      ],
+      "images": [
+        {
+          "name": "Face",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 4551452
+        },
+        {
+          "name": "Iris",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 87993
+        },
+        {
+          "name": "Brow",
+          "width": 512,
+          "height": 512,
+          "encoded_bytes": 230800
+        },
+        {
+          "name": "Cloth-normal",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1457788
+        },
+        {
+          "name": "Court-cloth",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1229287
+        },
+        {
+          "name": "Cloth-roughness",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 2895416
+        }
+      ],
+      "dependencies": []
+    },
+    "assets/yongchang/models/characters/YC-C02.glb": {
+      "bytes": 8354444,
+      "sha256": "8a1201ba6bd99bdcdbc27b45c550ef72efdbc828b506102fd2ad032d27b62384",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 13126,
+      "triangles_all_mesh_nodes": 13126,
+      "materials": 2,
+      "skin_joint_counts": [
+        164
+      ],
+      "animations": [
+        "Wait",
+        "Speak",
+        "LookDown",
+        "GlanceAside",
+        "Walk",
+        "SitDown",
+        "Sit",
+        "StandUp",
+        "Present",
+        "PickUp"
+      ],
+      "images": [
+        {
+          "name": "Skin",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 854900
+        },
+        {
+          "name": "Cloth-normal",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1457788
+        },
+        {
+          "name": "Court-cloth",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1229287
+        },
+        {
+          "name": "Cloth-roughness",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 2895416
+        }
+      ],
+      "dependencies": []
+    },
+    "assets/yongchang/models/characters/YC-C03.glb": {
+      "bytes": 14340760,
+      "sha256": "cddf958b0d297d1ffdb4b4575a7cfaf7e60377c933c1f894ecc7fbaf5b0ebb61",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 43572,
+      "triangles_all_mesh_nodes": 43572,
+      "materials": 9,
+      "skin_joint_counts": [
+        164
+      ],
+      "animations": [
+        "Wait",
+        "Speak",
+        "LookDown",
+        "GlanceAside",
+        "Walk",
+        "SitDown",
+        "Sit",
+        "StandUp",
+        "Receive",
+        "SpeakSeated"
+      ],
+      "images": [
+        {
+          "name": "Face",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 4552258
+        },
+        {
+          "name": "Iris",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 87993
+        },
+        {
+          "name": "Brow",
+          "width": 512,
+          "height": 512,
+          "encoded_bytes": 230800
+        },
+        {
+          "name": "Cloth-normal",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1457788
+        },
+        {
+          "name": "Court-cloth",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1273392
+        },
+        {
+          "name": "Cloth-roughness",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 2895416
+        }
+      ],
+      "dependencies": []
+    },
+    "assets/yongchang/models/characters/YC-C04-veteran.glb": {
+      "bytes": 14035896,
+      "sha256": "d92da4168d31c20ae931ebc147312cceba5f581b1e746db9d0856ca41710465e",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 51756,
+      "triangles_all_mesh_nodes": 51756,
+      "materials": 6,
+      "skin_joint_counts": [
+        164
+      ],
+      "animations": [
+        "Wait",
+        "Speak",
+        "Tighten",
+        "LookDown",
+        "GlanceAside",
+        "Walk",
+        "SitDown",
+        "Sit",
+        "StandUp"
+      ],
+      "images": [
+        {
+          "name": "Face",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 4579608
+        },
+        {
+          "name": "Iris",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 87993
+        },
+        {
+          "name": "Brow",
+          "width": 512,
+          "height": 512,
+          "encoded_bytes": 230800
+        },
+        {
+          "name": "Cloth-normal",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1457788
+        },
+        {
+          "name": "Travel-cloth",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1118032
+        },
+        {
+          "name": "Cloth-roughness",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 2895416
+        }
+      ],
+      "dependencies": []
+    },
+    "assets/yongchang/models/characters/YC-C05.glb": {
+      "bytes": 13288068,
+      "sha256": "7bf25fb718e8ded651ef2dbb5a066bd4113f06cd609f1a3729aaa50fc7023f98",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 40752,
+      "triangles_all_mesh_nodes": 40752,
+      "materials": 7,
+      "skin_joint_counts": [
+        164
+      ],
+      "animations": [
+        "Wait",
+        "Speak",
+        "LookDown",
+        "GlanceAside",
+        "Walk",
+        "SitDown",
+        "Sit",
+        "StandUp"
+      ],
+      "images": [
+        {
+          "name": "Face",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 4492671
+        },
+        {
+          "name": "Iris",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 87993
+        },
+        {
+          "name": "Brow",
+          "width": 512,
+          "height": 512,
+          "encoded_bytes": 230800
+        },
+        {
+          "name": "Cloth-normal",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1457788
+        },
+        {
+          "name": "Court-cloth",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1153149
+        },
+        {
+          "name": "Cloth-roughness",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 2895416
+        }
+      ],
+      "dependencies": []
+    },
+    "assets/yongchang/models/characters/YC-C06-work.glb": {
+      "bytes": 9836936,
+      "sha256": "e22e240cdaa5b48672f122a45412ce067ac210baf4d172a19ae6191eeacbd4e7",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 39512,
+      "triangles_all_mesh_nodes": 39512,
+      "materials": 6,
+      "skin_joint_counts": [
+        164
+      ],
+      "animations": [
+        "Wait",
+        "Speak",
+        "LookDown",
+        "GlanceAside",
+        "Walk",
+        "SitDown",
+        "Sit",
+        "StandUp",
+        "BraceBeam"
+      ],
+      "images": [
+        {
+          "name": "Skin",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 854900
+        },
+        {
+          "name": "Iris",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 87993
+        },
+        {
+          "name": "Brow",
+          "width": 512,
+          "height": 512,
+          "encoded_bytes": 230800
+        },
+        {
+          "name": "Cloth-normal",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1457788
+        },
+        {
+          "name": "Court-cloth",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1277500
+        },
+        {
+          "name": "Cloth-roughness",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 2895416
+        }
+      ],
+      "dependencies": []
+    },
+    "assets/yongchang/models/characters/YC-C06.glb": {
+      "bytes": 9957044,
+      "sha256": "c222a6762baac7eed6070bb9dc483702288ccf6ac50f41bbfdeffce9e514146f",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 39512,
+      "triangles_all_mesh_nodes": 39512,
+      "materials": 6,
+      "skin_joint_counts": [
+        164
+      ],
+      "animations": [
+        "Wait",
+        "Speak",
+        "LookDown",
+        "GlanceAside",
+        "Walk",
+        "SitDown",
+        "Sit",
+        "StandUp",
+        "BraceBeam",
+        "TakeHand"
+      ],
+      "images": [
+        {
+          "name": "Skin",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 854900
+        },
+        {
+          "name": "Iris",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 87993
+        },
+        {
+          "name": "Brow",
+          "width": 512,
+          "height": 512,
+          "encoded_bytes": 230800
+        },
+        {
+          "name": "Cloth-normal",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1457788
+        },
+        {
+          "name": "Court-cloth",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1247606
+        },
+        {
+          "name": "Cloth-roughness",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 2895416
+        }
+      ],
+      "dependencies": []
+    },
+    "assets/yongchang/models/characters/YC-C07-work.glb": {
+      "bytes": 9815932,
+      "sha256": "71044beb502eefeb85673c182d3763a778eb9b3342817b50c3f8a5285a642983",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 39556,
+      "triangles_all_mesh_nodes": 39556,
+      "materials": 7,
+      "skin_joint_counts": [
+        164
+      ],
+      "animations": [
+        "Wait",
+        "Speak",
+        "LookDown",
+        "GlanceAside",
+        "Walk",
+        "SitDown",
+        "Sit",
+        "StandUp",
+        "Weave"
+      ],
+      "images": [
+        {
+          "name": "Skin",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 854900
+        },
+        {
+          "name": "Iris",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 87993
+        },
+        {
+          "name": "Brow",
+          "width": 512,
+          "height": 512,
+          "encoded_bytes": 230800
+        },
+        {
+          "name": "Cloth-normal",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1457788
+        },
+        {
+          "name": "Court-cloth",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1258294
+        },
+        {
+          "name": "Cloth-roughness",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 2895416
+        }
+      ],
+      "dependencies": []
+    },
+    "assets/yongchang/models/characters/YC-C07.glb": {
+      "bytes": 9907716,
+      "sha256": "4b95192ce7cffe4bbe52150fa8bc799ca975581d539602c1d94e73597e0b9478",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 39556,
+      "triangles_all_mesh_nodes": 39556,
+      "materials": 7,
+      "skin_joint_counts": [
+        164
+      ],
+      "animations": [
+        "Wait",
+        "Speak",
+        "LookDown",
+        "GlanceAside",
+        "Walk",
+        "SitDown",
+        "Sit",
+        "StandUp",
+        "Weave",
+        "ReachBelow"
+      ],
+      "images": [
+        {
+          "name": "Skin",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 854900
+        },
+        {
+          "name": "Iris",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 87993
+        },
+        {
+          "name": "Brow",
+          "width": 512,
+          "height": 512,
+          "encoded_bytes": 230800
+        },
+        {
+          "name": "Cloth-normal",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1457788
+        },
+        {
+          "name": "Court-cloth",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1200047
+        },
+        {
+          "name": "Cloth-roughness",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 2895416
+        }
+      ],
+      "dependencies": []
+    },
+    "assets/yongchang/models/characters/YC-C08.glb": {
+      "bytes": 10022364,
+      "sha256": "fb5d8dbba4a3dbf3f4bedf8f450f9791ab06f87353d29d3fc12a0f77a16bb9f8",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 40316,
+      "triangles_all_mesh_nodes": 40316,
+      "materials": 8,
+      "skin_joint_counts": [
+        164
+      ],
+      "animations": [
+        "Wait",
+        "Speak",
+        "LookDown",
+        "GlanceAside",
+        "Walk",
+        "SitDown",
+        "Sit",
+        "StandUp",
+        "Signal",
+        "BraceDoor"
+      ],
+      "images": [
+        {
+          "name": "Skin",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 854900
+        },
+        {
+          "name": "Iris",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 87993
+        },
+        {
+          "name": "Brow",
+          "width": 512,
+          "height": 512,
+          "encoded_bytes": 230800
+        },
+        {
+          "name": "Cloth-normal",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1457788
+        },
+        {
+          "name": "Court-cloth",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1180307
+        },
+        {
+          "name": "Cloth-roughness",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 2895416
+        }
+      ],
+      "dependencies": []
+    },
+    "assets/yongchang/models/characters/YC-C09.glb": {
+      "bytes": 9939864,
+      "sha256": "51cb7c00a7ebc276afef765d97496053698526955e7b7a082446efcc601d4307",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 40148,
+      "triangles_all_mesh_nodes": 40148,
+      "materials": 6,
+      "skin_joint_counts": [
+        164
+      ],
+      "animations": [
+        "Wait",
+        "Speak",
+        "LookDown",
+        "GlanceAside",
+        "Walk",
+        "SitDown",
+        "Sit",
+        "StandUp",
+        "CradleArm",
+        "ReachAbove"
+      ],
+      "images": [
+        {
+          "name": "Skin",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 854900
+        },
+        {
+          "name": "Iris",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 87993
+        },
+        {
+          "name": "Brow",
+          "width": 512,
+          "height": 512,
+          "encoded_bytes": 230800
+        },
+        {
+          "name": "Cloth-normal",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1457788
+        },
+        {
+          "name": "Court-cloth",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1182814
+        },
+        {
+          "name": "Cloth-roughness",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 2895416
+        }
+      ],
+      "dependencies": []
+    },
+    "assets/yongchang/models/characters/YC-C11.glb": {
+      "bytes": 10105652,
+      "sha256": "671a8ab9abe9287fd84485185ef5e0de17261989d02ab3aab61c6603609562f2",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 39512,
+      "triangles_all_mesh_nodes": 39512,
+      "materials": 6,
+      "skin_joint_counts": [
+        164
+      ],
+      "animations": [
+        "Wait",
+        "Speak",
+        "LookDown",
+        "GlanceAside",
+        "Walk",
+        "SitDown",
+        "Sit",
+        "StandUp",
+        "RestHand"
+      ],
+      "images": [
+        {
+          "name": "Skin-beard",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1117665
+        },
+        {
+          "name": "Iris",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 87993
+        },
+        {
+          "name": "Brow",
+          "width": 512,
+          "height": 512,
+          "encoded_bytes": 230800
+        },
+        {
+          "name": "Cloth-normal",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1457788
+        },
+        {
+          "name": "Court-cloth",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1291738
+        },
+        {
+          "name": "Cloth-roughness",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 2895416
+        }
+      ],
+      "dependencies": []
+    },
+    "assets/yongchang/models/characters/YC-C12.glb": {
+      "bytes": 10653672,
+      "sha256": "0e65762618df00c79968b7baec3337ea6e70fd635998ccae0020e5ddbfe91054",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 50384,
+      "triangles_all_mesh_nodes": 50384,
+      "materials": 5,
+      "skin_joint_counts": [
+        164
+      ],
+      "animations": [
+        "Wait",
+        "Speak",
+        "Tighten",
+        "LookDown",
+        "GlanceAside",
+        "Walk",
+        "SitDown",
+        "Sit",
+        "StandUp",
+        "GatherPack"
+      ],
+      "images": [
+        {
+          "name": "Skin-beard",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1117665
+        },
+        {
+          "name": "Iris",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 87993
+        },
+        {
+          "name": "Brow",
+          "width": 512,
+          "height": 512,
+          "encoded_bytes": 230800
+        },
+        {
+          "name": "Cloth-normal",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1457788
+        },
+        {
+          "name": "Court-cloth",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1186827
+        },
+        {
+          "name": "Cloth-roughness",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 2895416
+        }
+      ],
+      "dependencies": []
+    },
+    "assets/yongchang/models/environment/YC-E01.gltf": {
+      "bytes": 1669,
+      "sha256": "6b3238abf9b4d5b0689ef7c3f98b7febd4223f9a3adc9a269cefbfba6123be0c",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 1892,
+      "triangles_all_mesh_nodes": 1892,
+      "materials": 1,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/models/environment/YC-E01.bin"
+      ]
+    },
+    "assets/yongchang/models/environment/YC-E02.gltf": {
+      "bytes": 9051,
+      "sha256": "76c3f630e5d36be596a49ebc985f03226da2af74b14e0bd6b59f182d3ed6bf76",
+      "mesh_definitions": 4,
+      "triangles_mesh_definitions": 38288,
+      "triangles_all_mesh_nodes": 38288,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T03-leaf-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 134139
+        },
+        {
+          "name": "../../materials/workshop/T03-leaf-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 441788
+        },
+        {
+          "name": "../../materials/workshop/T03-leaf-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 98261
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/materials/workshop/T03-leaf-color.jpg",
+        "assets/yongchang/materials/workshop/T03-leaf-normal.jpg",
+        "assets/yongchang/materials/workshop/T03-leaf-rough.jpg",
+        "assets/yongchang/models/environment/YC-E02.bin"
+      ]
+    },
+    "assets/yongchang/models/environment/YC-E03.gltf": {
+      "bytes": 9650,
+      "sha256": "302eb8036b24e52337153b96f3b60d247cfd8b6ba170d005975f13116dfe00bd",
+      "mesh_definitions": 4,
+      "triangles_mesh_definitions": 792,
+      "triangles_all_mesh_nodes": 792,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-lime-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 929420
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1685593
+        },
+        {
+          "name": "../../materials/workshop/T02-lime-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 356790
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 504181
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742376
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 378339
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T02-lime-color.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-lime-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-color.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-rough.jpg",
+        "assets/yongchang/models/environment/YC-E03.bin"
+      ]
+    },
+    "assets/yongchang/models/environment/YC-E05.gltf": {
+      "bytes": 10713,
+      "sha256": "5298509ab6b4a7ee06ff332d303734f59f88265f298bc2b8b1446b373f45fe92",
+      "mesh_definitions": 8,
+      "triangles_mesh_definitions": 3808,
+      "triangles_all_mesh_nodes": 3808,
+      "materials": 4,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-granite-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 799072
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1741858
+        },
+        {
+          "name": "../../materials/workshop/T02-granite-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377884
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 504181
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742376
+        },
+        {
+          "name": "../../materials/workshop/T02-slate-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 378339
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 636052
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742669
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377811
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-color.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-granite-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-color.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-color.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-slate-rough.jpg",
+        "assets/yongchang/models/environment/YC-E05.bin"
+      ]
+    },
+    "assets/yongchang/models/props/YC-P01.glb": {
+      "bytes": 117656,
+      "sha256": "d79230ad1cf79e06721ebaca24b0254f1d55566ae061a15b5604e113164c05a9",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 2028,
+      "triangles_all_mesh_nodes": 2028,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [],
+      "dependencies": []
+    },
+    "assets/yongchang/models/props/YC-P02.glb": {
+      "bytes": 41256,
+      "sha256": "b00278f8c1dcb7fba91a165fef7ec2f9108b6f0d67ea3231d9f50842cb212933",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 1212,
+      "triangles_all_mesh_nodes": 1212,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [],
+      "dependencies": []
+    },
+    "assets/yongchang/models/props/YC-P03.glb": {
+      "bytes": 974404,
+      "sha256": "0e16e57e6e5e610886ac42be7efa0c7ba7ae55a69c7c1044432b607d5a08096c",
+      "mesh_definitions": 2,
+      "triangles_mesh_definitions": 4224,
+      "triangles_all_mesh_nodes": 4224,
+      "materials": 5,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "wood_planks_grey_nor_gl",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 157419
+        },
+        {
+          "name": "Chestnut heartwood",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 234903
+        },
+        {
+          "name": "Dark lacquer",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 217707
+        }
+      ],
+      "dependencies": []
+    },
+    "assets/yongchang/models/props/YC-P04.glb": {
+      "bytes": 949292,
+      "sha256": "28e2bd58fa8c77f79c614de3283ebfbc300429267ea549b65eb905667cf83fef",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 4028,
+      "triangles_all_mesh_nodes": 4028,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "wood_planks_grey_nor_gl",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 157419
+        },
+        {
+          "name": "Chestnut heartwood",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 234903
+        },
+        {
+          "name": "Dark lacquer",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 217707
+        }
+      ],
+      "dependencies": []
+    },
+    "assets/yongchang/models/props/YC-P05.glb": {
+      "bytes": 1061300,
+      "sha256": "7a91d30a951aac8cad13e9056029a9c4090926918d811c1fa811e9259e33a9c8",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 6148,
+      "triangles_all_mesh_nodes": 6148,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "wood_planks_grey_nor_gl",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 157419
+        },
+        {
+          "name": "Chestnut heartwood",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 234903
+        },
+        {
+          "name": "Dark lacquer",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 217707
+        }
+      ],
+      "dependencies": []
+    },
+    "assets/yongchang/models/props/YC-P06.gltf": {
+      "bytes": 10310,
+      "sha256": "06d493d7f71e5d0e1acbbe3b033c9c5cb19910d6c97b37bc4aa069d0ff73e10f",
+      "mesh_definitions": 3,
+      "triangles_mesh_definitions": 11280,
+      "triangles_all_mesh_nodes": 11280,
+      "materials": 3,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 263895
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 553785
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 147372
+        },
+        {
+          "name": "../../materials/workshop/T01-lacquer-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 452107
+        },
+        {
+          "name": "../../materials/workshop/T01-lacquer-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1771792
+        },
+        {
+          "name": "../../materials/workshop/T01-lacquer-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 412209
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-lacquer-color.jpg",
+        "assets/yongchang/materials/workshop/T01-lacquer-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-lacquer-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-color.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-rough.jpg",
+        "assets/yongchang/models/props/YC-P06.bin"
+      ]
+    },
+    "assets/yongchang/models/props/YC-P07.gltf": {
+      "bytes": 2975,
+      "sha256": "6425dd3a7cd2bd68256635cabf3a269166cde0d48b9d2f579d4d86eecc7cb47c",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 1384,
+      "triangles_all_mesh_nodes": 1384,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 263895
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 553785
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 147372
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-color.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-rough.jpg",
+        "assets/yongchang/models/props/YC-P07.bin"
+      ]
+    },
+    "assets/yongchang/models/props/YC-P09.gltf": {
+      "bytes": 5886,
+      "sha256": "076e0fec6875e46a402921e64483ebcff40b00eb51637b7bd25282967a632e7e",
+      "mesh_definitions": 3,
+      "triangles_mesh_definitions": 1820,
+      "triangles_all_mesh_nodes": 1820,
+      "materials": 3,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T01-plaster-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 877029
+        },
+        {
+          "name": "../../materials/workshop/T01-plaster-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1687766
+        },
+        {
+          "name": "../../materials/workshop/T01-plaster-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 357394
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 263895
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 553785
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 147372
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T01-plaster-color.jpg",
+        "assets/yongchang/materials/workshop/T01-plaster-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-plaster-rough.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-color.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-rough.jpg",
+        "assets/yongchang/models/props/YC-P09.bin"
+      ]
+    },
+    "assets/yongchang/models/props/YC-P10.gltf": {
+      "bytes": 6290,
+      "sha256": "165752a0f91f8339d9548b51d61f8ef90f000e222d5f4fd1c9ad0a8f0f52abb2",
+      "mesh_definitions": 2,
+      "triangles_mesh_definitions": 5412,
+      "triangles_all_mesh_nodes": 5412,
+      "materials": 3,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T04-hemp-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 263895
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 553785
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 147372
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 231917
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 532924
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 136036
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/materials/workshop/T04-cord-color.jpg",
+        "assets/yongchang/materials/workshop/T04-cord-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-cord-rough.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-color.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-rough.jpg",
+        "assets/yongchang/models/props/YC-P10.bin"
+      ]
+    },
+    "assets/yongchang/models/props/YC-P11-cabinet.gltf": {
+      "bytes": 4875,
+      "sha256": "15020e17c21eddb4fbdfe3405f7995575417288eeebb0faeb8999c4a3fa4a1b5",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 2376,
+      "triangles_all_mesh_nodes": 2376,
+      "materials": 3,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        },
+        {
+          "name": "../../materials/workshop/T01-bronze-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 641732
+        },
+        {
+          "name": "../../materials/workshop/T01-bronze-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1687234
+        },
+        {
+          "name": "../../materials/workshop/T01-bronze-mr.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 434510
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-bronze-color.jpg",
+        "assets/yongchang/materials/workshop/T01-bronze-mr.jpg",
+        "assets/yongchang/materials/workshop/T01-bronze-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/models/props/YC-P11-cabinet.bin"
+      ]
+    },
+    "assets/yongchang/models/props/YC-P11-shelf.gltf": {
+      "bytes": 3082,
+      "sha256": "7fb316f1e8a7af4ee6571488014d3b49d5055401b8700b8f016591e295b04a0f",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 1316,
+      "triangles_all_mesh_nodes": 1316,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/models/props/YC-P11-shelf.bin"
+      ]
+    },
+    "assets/yongchang/models/props/YC-P11.glb": {
+      "bytes": 949296,
+      "sha256": "c7ae266e8f063766238d6a682f846ec50ad7012a8ebd11403d872b4ce7b7e569",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 4028,
+      "triangles_all_mesh_nodes": 4028,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "wood_planks_grey_nor_gl",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 157419
+        },
+        {
+          "name": "Chestnut heartwood",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 234903
+        },
+        {
+          "name": "Dark lacquer",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 217707
+        }
+      ],
+      "dependencies": []
+    },
+    "assets/yongchang/models/props/YC-P12.gltf": {
+      "bytes": 6483,
+      "sha256": "0ae2275d376026cc157a490f22f3b1f23f52e737c955a7aa6918723b089f6c5f",
+      "mesh_definitions": 3,
+      "triangles_mesh_definitions": 7232,
+      "triangles_all_mesh_nodes": 7232,
+      "materials": 3,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T04-hemp-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 263895
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 553785
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 147372
+        },
+        {
+          "name": "../../materials/workshop/T04-hide-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 136454
+        },
+        {
+          "name": "../../materials/workshop/T04-hide-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 455139
+        },
+        {
+          "name": "../../materials/workshop/T04-hide-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 102497
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 231917
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 532924
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 136036
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T04-cord-color.jpg",
+        "assets/yongchang/materials/workshop/T04-cord-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-cord-rough.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-color.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-rough.jpg",
+        "assets/yongchang/materials/workshop/T04-hide-color.jpg",
+        "assets/yongchang/materials/workshop/T04-hide-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-hide-rough.jpg",
+        "assets/yongchang/models/props/YC-P12.bin"
+      ]
+    },
+    "assets/yongchang/models/props/YC-P13.gltf": {
+      "bytes": 4522,
+      "sha256": "a04a62e6fd1bb1f1e8ebd13eb22cd17b0f3429eb728bec3328d4231f049828f3",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 3008,
+      "triangles_all_mesh_nodes": 3008,
+      "materials": 3,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T01-bronze-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 641732
+        },
+        {
+          "name": "../../materials/workshop/T01-bronze-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1687234
+        },
+        {
+          "name": "../../materials/workshop/T01-bronze-mr.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 434510
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-bronze-color.jpg",
+        "assets/yongchang/materials/workshop/T01-bronze-mr.jpg",
+        "assets/yongchang/materials/workshop/T01-bronze-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/models/props/YC-P13.bin"
+      ]
+    },
+    "assets/yongchang/models/props/YC-P14.gltf": {
+      "bytes": 8953,
+      "sha256": "14077b04f0cc3493dc008b283cc5041e74999697427ec260d6547cc8450039c1",
+      "mesh_definitions": 4,
+      "triangles_mesh_definitions": 10328,
+      "triangles_all_mesh_nodes": 10328,
+      "materials": 4,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T01-tile-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 452905
+        },
+        {
+          "name": "../../materials/workshop/T01-tile-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742352
+        },
+        {
+          "name": "../../materials/workshop/T01-tile-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 378109
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 263895
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 553785
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 147372
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 231917
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 532924
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 136036
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T01-tile-color.jpg",
+        "assets/yongchang/materials/workshop/T01-tile-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-tile-rough.jpg",
+        "assets/yongchang/materials/workshop/T04-cord-color.jpg",
+        "assets/yongchang/materials/workshop/T04-cord-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-cord-rough.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-color.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-rough.jpg",
+        "assets/yongchang/models/props/YC-P14.bin"
+      ]
+    },
+    "assets/yongchang/models/props/YC-P15.gltf": {
+      "bytes": 4836,
+      "sha256": "8421f0220e11227d56daaeb74bd000c6f88705f555cad45628d33c2af5660a3d",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 4104,
+      "triangles_all_mesh_nodes": 4104,
+      "materials": 3,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 636052
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1742669
+        },
+        {
+          "name": "../../materials/workshop/T02-rubble-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 377811
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 231917
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 532924
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 136036
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-color.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-rubble-rough.jpg",
+        "assets/yongchang/materials/workshop/T04-cord-color.jpg",
+        "assets/yongchang/materials/workshop/T04-cord-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-cord-rough.jpg",
+        "assets/yongchang/models/props/YC-P15.bin"
+      ]
+    },
+    "assets/yongchang/models/props/YC-P16.gltf": {
+      "bytes": 4500,
+      "sha256": "8c03bfac38aa4b82321cbba37262a59f96b9e28cc83da12b2830e9486f6b10d0",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 1316,
+      "triangles_all_mesh_nodes": 1316,
+      "materials": 3,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        },
+        {
+          "name": "../../materials/workshop/T01-lacquer-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 452107
+        },
+        {
+          "name": "../../materials/workshop/T01-lacquer-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1771792
+        },
+        {
+          "name": "../../materials/workshop/T01-lacquer-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 412209
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T01-lacquer-color.jpg",
+        "assets/yongchang/materials/workshop/T01-lacquer-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-lacquer-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/models/props/YC-P16.bin"
+      ]
+    },
+    "assets/yongchang/models/props/YC-P17.gltf": {
+      "bytes": 4864,
+      "sha256": "6095839c4138bf7744ca681d31c93b34aa2fe7d36684c876acbefa177da2c7cb",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 4212,
+      "triangles_all_mesh_nodes": 4212,
+      "materials": 3,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 263895
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 553785
+        },
+        {
+          "name": "../../materials/workshop/T04-hemp-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 147372
+        },
+        {
+          "name": "../../materials/workshop/T04-indigo-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 186549
+        },
+        {
+          "name": "../../materials/workshop/T04-indigo-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 553878
+        },
+        {
+          "name": "../../materials/workshop/T04-indigo-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 147261
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-color.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-hemp-rough.jpg",
+        "assets/yongchang/materials/workshop/T04-indigo-color.jpg",
+        "assets/yongchang/materials/workshop/T04-indigo-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-indigo-rough.jpg",
+        "assets/yongchang/models/props/YC-P17.bin"
+      ]
+    },
+    "assets/yongchang/models/props/YC-P18.gltf": {
+      "bytes": 3072,
+      "sha256": "9e3bbb18fff61a533d45007a00da8aa46f588e60ef96fcc012a4bd5a213334a7",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 940,
+      "triangles_all_mesh_nodes": 940,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/models/props/YC-P18.bin"
+      ]
+    },
+    "assets/yongchang/models/props/YC-P19.gltf": {
+      "bytes": 3017,
+      "sha256": "dc87d487139bbf5b9dad227af642f7dd4cd46a1402411b01f4395a8c1fe4066e",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 2204,
+      "triangles_all_mesh_nodes": 2204,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        },
+        {
+          "name": "../../materials/workshop/T04-indigo-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 186549
+        },
+        {
+          "name": "../../materials/workshop/T04-indigo-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 553878
+        },
+        {
+          "name": "../../materials/workshop/T04-indigo-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 147261
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T04-indigo-color.jpg",
+        "assets/yongchang/materials/workshop/T04-indigo-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-indigo-rough.jpg",
+        "assets/yongchang/models/props/YC-P19.bin"
+      ]
+    },
+    "assets/yongchang/models/props/YC-P20.gltf": {
+      "bytes": 3000,
+      "sha256": "9c88c060fc3341423981d6d84ee77e7e362c9fd04e0d9213de0671cbe4ef3284",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 272,
+      "triangles_all_mesh_nodes": 272,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 520241
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1767745
+        },
+        {
+          "name": "../../materials/workshop/T02-beam-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 409860
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-color.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-normal.jpg",
+        "assets/yongchang/materials/workshop/T02-beam-rough.jpg",
+        "assets/yongchang/models/props/YC-P20.bin"
+      ]
+    },
+    "assets/yongchang/models/props/YC-P21.gltf": {
+      "bytes": 2997,
+      "sha256": "00edf7252d1a31678c5a8d0423c890af2c1493ea23f8fdd6ff2ed9b5b104f21e",
+      "mesh_definitions": 1,
+      "triangles_mesh_definitions": 796,
+      "triangles_all_mesh_nodes": 796,
+      "materials": 2,
+      "skin_joint_counts": [],
+      "animations": [],
+      "images": [
+        {
+          "name": "../../materials/workshop/T01-cypress-color.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 578680
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-normal.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 1769880
+        },
+        {
+          "name": "../../materials/workshop/T01-cypress-rough.jpg",
+          "width": 2048,
+          "height": 2048,
+          "encoded_bytes": 411358
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-color.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 231917
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-normal.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 532924
+        },
+        {
+          "name": "../../materials/workshop/T04-cord-rough.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encoded_bytes": 136036
+        }
+      ],
+      "dependencies": [
+        "assets/yongchang/materials/workshop/T01-cypress-color.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-normal.jpg",
+        "assets/yongchang/materials/workshop/T01-cypress-rough.jpg",
+        "assets/yongchang/materials/workshop/T04-cord-color.jpg",
+        "assets/yongchang/materials/workshop/T04-cord-normal.jpg",
+        "assets/yongchang/materials/workshop/T04-cord-rough.jpg",
+        "assets/yongchang/models/props/YC-P21.bin"
+      ]
+    }
+  },
+  "inventory": {
+    "assets/yongchang/models/architecture/YC-A01.bin": {
+      "bytes": 882672,
+      "sha256": "eb1e3c9b3ae4b7521c75902f04771d38069a3f201f5628cf836ce5ecae9d4df0"
+    },
+    "assets/yongchang/models/architecture/YC-A01.gltf": {
+      "bytes": 10581,
+      "sha256": "da385719fa225c6b6d206ad1a4c69e0324ed8c4e61f8c3b43f8b9548d004837b"
+    },
+    "assets/yongchang/models/architecture/YC-A02.bin": {
+      "bytes": 203760,
+      "sha256": "d40bb5909771487686a9b2b847005591501cd6662f857831fcb8b0aff10a1d63"
+    },
+    "assets/yongchang/models/architecture/YC-A02.gltf": {
+      "bytes": 4775,
+      "sha256": "24559690dec06c4e30367053e00934c66fddcd82c68be5b682448a24326aeb54"
+    },
+    "assets/yongchang/models/architecture/YC-A03.bin": {
+      "bytes": 461256,
+      "sha256": "15081f7705ee76491f4bee6c8db7c91cf9d20c8305d925c3cf40628be6dabf65"
+    },
+    "assets/yongchang/models/architecture/YC-A03.gltf": {
+      "bytes": 1671,
+      "sha256": "e1afa2ee13f3b504a722473c1535848a4753db00243b3a0d39192c351b2b4744"
+    },
+    "assets/yongchang/models/architecture/YC-A04.bin": {
+      "bytes": 1604520,
+      "sha256": "4824ac42582fdecadaafce3148e79801a001581797e86a6dc7dd4ce27e34c70a"
+    },
+    "assets/yongchang/models/architecture/YC-A04.gltf": {
+      "bytes": 1682,
+      "sha256": "a869b41b448c33ee3a85d98a3e13c921ac3a0671e6d96a66fe4df4da66cca9f9"
+    },
+    "assets/yongchang/models/architecture/YC-A05.bin": {
+      "bytes": 459024,
+      "sha256": "2397701621476f2a478ea49f70b8fe49eb91d95865bb50d1e23a549ffc089054"
+    },
+    "assets/yongchang/models/architecture/YC-A05.gltf": {
+      "bytes": 4346,
+      "sha256": "322b35c1e63604540b1ce15ee730856c173e3c1b0d1ea08780431f9e3b347c0b"
+    },
+    "assets/yongchang/models/architecture/YC-A06.bin": {
+      "bytes": 301760,
+      "sha256": "0a0281e1a9fdb8e66f885cf2898b377b19ff9cfe799094d68fb6a1de4f68a1ca"
+    },
+    "assets/yongchang/models/architecture/YC-A06.gltf": {
+      "bytes": 4759,
+      "sha256": "66f7cef9f216e507c6a2a29e2d18412ae1d98b717f7c7b4468b35c166e97d766"
+    },
+    "assets/yongchang/models/architecture/YC-A07.bin": {
+      "bytes": 122856,
+      "sha256": "777ffb685cd68b4c5a3f7aef06fcc6e3a18a05147b727d014b5d96b2061bcb8c"
+    },
+    "assets/yongchang/models/architecture/YC-A07.gltf": {
+      "bytes": 3046,
+      "sha256": "9194189d16f6a8f807d8b1fb42622899f8ea0a9a677b36d7c425bf3797208be6"
+    },
+    "assets/yongchang/models/architecture/YC-A08.bin": {
+      "bytes": 3149328,
+      "sha256": "adb7765a55e1493e59192894c6046c31992819e83f13317fc87c1980713dfee8"
+    },
+    "assets/yongchang/models/architecture/YC-A08.gltf": {
+      "bytes": 3020,
+      "sha256": "9bc0411d78bf4ce6ff56e308840648a1c83f05249b4aa27a9b355e869802a430"
+    },
+    "assets/yongchang/models/architecture/YC-A09.bin": {
+      "bytes": 2354088,
+      "sha256": "4f42e332998eba1b454c50843686448fd11ac170ae086afd517680f24ece647c"
+    },
+    "assets/yongchang/models/architecture/YC-A09.gltf": {
+      "bytes": 5870,
+      "sha256": "6fc3703b96115eed1fad6dd190bdc03be9497013718dc93f5f45614252904ebd"
+    },
+    "assets/yongchang/models/architecture/YC-A10.bin": {
+      "bytes": 1367680,
+      "sha256": "a9df0b376153244016c1e8cde6ffc91f9b3453371a6a222a405b1e456f065716"
+    },
+    "assets/yongchang/models/architecture/YC-A10.gltf": {
+      "bytes": 9917,
+      "sha256": "f8a53da0c662f63078fafd834f4a9fcf77bd0c734483531b4d1efe5bd562312a"
+    },
+    "assets/yongchang/models/architecture/YC-A11.bin": {
+      "bytes": 1211376,
+      "sha256": "3cb71b2a5ded46664d67c7ea7e646a3bba18dad4075837571522b4a98a649c89"
+    },
+    "assets/yongchang/models/architecture/YC-A11.gltf": {
+      "bytes": 4407,
+      "sha256": "67ab62d0fdafafeb08f8604aeef543da0ef02305e431890e86d20d2c10274d9a"
+    },
+    "assets/yongchang/models/architecture/YC-A12.bin": {
+      "bytes": 2846040,
+      "sha256": "336f944654ac2c873771ebe4fc496fe6c8d826b152e05fdc81205f6d3edfefda"
+    },
+    "assets/yongchang/models/architecture/YC-A12.gltf": {
+      "bytes": 3335,
+      "sha256": "c1297f437e5d73d3a927fcfd2e0a58b2f08bb9a421f03b70c0e4e5ebe710bfe7"
+    },
+    "assets/yongchang/models/architecture/YC-A13-shutter.bin": {
+      "bytes": 2157256,
+      "sha256": "5bc187802db3a5daa79f09c2c97154b81899fe40bff189cb91ab685db95cd6f3"
+    },
+    "assets/yongchang/models/architecture/YC-A13-shutter.gltf": {
+      "bytes": 7873,
+      "sha256": "215d39cd4c104ea7cafbc887683afe3e37a1863b95ad67ca2f6906d4da60a6c5"
+    },
+    "assets/yongchang/models/architecture/YC-A13.bin": {
+      "bytes": 1805368,
+      "sha256": "e60860d89a82cecab6325fb791297f6070da50955dbb0bb66614dbcb79d17015"
+    },
+    "assets/yongchang/models/architecture/YC-A13.gltf": {
+      "bytes": 6363,
+      "sha256": "8a6dc95d6b7a81816e33ff3efcd06b8d521b44f3b576759b5d3e45acb56c2a52"
+    },
+    "assets/yongchang/models/architecture/YC-A14.bin": {
+      "bytes": 252144,
+      "sha256": "a2f7f3f25734acb870b7d193ee89ce2d0dcfc1252b08505f77af35963090f92c"
+    },
+    "assets/yongchang/models/architecture/YC-A14.gltf": {
+      "bytes": 3166,
+      "sha256": "5a9087f4b23a1dae709086e8b0928908c5d95c9fcfab486a4d6fd35ac1610371"
+    },
+    "assets/yongchang/models/architecture/YC-A15.bin": {
+      "bytes": 1545600,
+      "sha256": "b19e04ba35a0c998b2e1a4f8aec97fd9dfebee6a6aa33d9e76740a6815593fd3"
+    },
+    "assets/yongchang/models/architecture/YC-A15.gltf": {
+      "bytes": 4808,
+      "sha256": "8097998669d4661bea2500fd6337d5f32815737e7e9ff7c7d536635377b29a43"
+    },
+    "assets/yongchang/models/architecture/YC-A16.bin": {
+      "bytes": 1123592,
+      "sha256": "ac4b004d32c4653cc0e477cd82ebcb95f0c40e3b16e560580faec6ab006e3ee5"
+    },
+    "assets/yongchang/models/architecture/YC-A16.gltf": {
+      "bytes": 4780,
+      "sha256": "e323f470e531c579cae331b29de0580355791818adb6e9069b09ecd2975efdab"
+    },
+    "assets/yongchang/models/architecture/YC-A17.bin": {
+      "bytes": 1726824,
+      "sha256": "6ea17486e114e0a57bf8ff0c467434867562fcf10aede90332d8abf1fcfa1525"
+    },
+    "assets/yongchang/models/architecture/YC-A17.gltf": {
+      "bytes": 8544,
+      "sha256": "a8f297be18d08fe8dd10b14943577a2ab762faa1cfcd038b25d9ebf0e93d2770"
+    },
+    "assets/yongchang/models/architecture/YC-A18.bin": {
+      "bytes": 1328776,
+      "sha256": "02daba84ba05307393e78172bdf618cd8c140a11e1ae3eb046f19fcf1da6325a"
+    },
+    "assets/yongchang/models/architecture/YC-A18.gltf": {
+      "bytes": 8869,
+      "sha256": "ce9b5b05cf4ec01e8f631eec830e881e894857ecc5ff1b9529219e92d9278e42"
+    },
+    "assets/yongchang/models/architecture/YC-A19.bin": {
+      "bytes": 192096,
+      "sha256": "f3e76a5923780145358cce8d0186f98888b1a41a6c86a6ba77ec4aebdcb43e2c"
+    },
+    "assets/yongchang/models/architecture/YC-A19.gltf": {
+      "bytes": 3037,
+      "sha256": "48123e04ec22264a5b1bb9bd1d9f99d2024c72efda330dec62acdf1d713dab66"
+    },
+    "assets/yongchang/models/architecture/YC-A20.bin": {
+      "bytes": 6713280,
+      "sha256": "ed2bd21019563a8d96ef9a274014e658ed1989067f99899ddd8abe5c048d624c"
+    },
+    "assets/yongchang/models/architecture/YC-A20.gltf": {
+      "bytes": 6273,
+      "sha256": "c3add69af1629f8721f8fb7a2bb2db12fe7fa8ce1efcb2a3330c12abb44b0480"
+    },
+    "assets/yongchang/models/characters/YC-C01.glb": {
+      "bytes": 14155236,
+      "sha256": "6b26b477fc1886ca58d97fcf90db20635bd78671e3696900688e89b8874fd920"
+    },
+    "assets/yongchang/models/characters/YC-C01_Brow.png": {
+      "bytes": 230800,
+      "sha256": "4d33c85718ca5accf44625652daf0ae6e8cc007ed8138280e4d95601717910c3"
+    },
+    "assets/yongchang/models/characters/YC-C01_Cloth-normal.png": {
+      "bytes": 1457788,
+      "sha256": "e931cde270d7963973e4cb8c4e151a54393417c47802301be4c3987863f05cd4"
+    },
+    "assets/yongchang/models/characters/YC-C01_Cloth-roughness.png": {
+      "bytes": 2895416,
+      "sha256": "f84b1c93e6dc0c2e3323bd827640ab7e387c4c903668cd7de791f5ad4236c764"
+    },
+    "assets/yongchang/models/characters/YC-C01_Court-cloth.jpg": {
+      "bytes": 1229287,
+      "sha256": "ea9668d77ca69d27a453276193a14f75372ac53bf01bbdfa4f1b9fa1944a75ac"
+    },
+    "assets/yongchang/models/characters/YC-C01_Face.png": {
+      "bytes": 4551452,
+      "sha256": "050434c265dde9c99b2cf1733bced695cb6016dbef0169177d03c3e2da1e51c4"
+    },
+    "assets/yongchang/models/characters/YC-C01_Iris.jpg": {
+      "bytes": 87993,
+      "sha256": "cb1c16f2ead31f9bd4af0e78ac93c6c106a26dc29005f72c22d3ee020b8d8c8c"
+    },
+    "assets/yongchang/models/characters/YC-C01_Skin-beard.jpg": {
+      "bytes": 1117665,
+      "sha256": "cceb30b003de8e45c9cbd98f5a5a0aca56d558bc8951faca729f4a960a455b8a"
+    },
+    "assets/yongchang/models/characters/YC-C02.glb": {
+      "bytes": 8354444,
+      "sha256": "8a1201ba6bd99bdcdbc27b45c550ef72efdbc828b506102fd2ad032d27b62384"
+    },
+    "assets/yongchang/models/characters/YC-C02_Cloth-normal.png": {
+      "bytes": 1457788,
+      "sha256": "e931cde270d7963973e4cb8c4e151a54393417c47802301be4c3987863f05cd4"
+    },
+    "assets/yongchang/models/characters/YC-C02_Cloth-roughness.png": {
+      "bytes": 2895416,
+      "sha256": "f84b1c93e6dc0c2e3323bd827640ab7e387c4c903668cd7de791f5ad4236c764"
+    },
+    "assets/yongchang/models/characters/YC-C02_Court-cloth.jpg": {
+      "bytes": 1229287,
+      "sha256": "ea9668d77ca69d27a453276193a14f75372ac53bf01bbdfa4f1b9fa1944a75ac"
+    },
+    "assets/yongchang/models/characters/YC-C02_Skin.jpg": {
+      "bytes": 854900,
+      "sha256": "25a3fab9f81c3a8a4f55a6086d181ce5b8444c79039794fd20336acd3f4e51c6"
+    },
+    "assets/yongchang/models/characters/YC-C03.glb": {
+      "bytes": 14340760,
+      "sha256": "cddf958b0d297d1ffdb4b4575a7cfaf7e60377c933c1f894ecc7fbaf5b0ebb61"
+    },
+    "assets/yongchang/models/characters/YC-C03_Brow.png": {
+      "bytes": 230800,
+      "sha256": "4d33c85718ca5accf44625652daf0ae6e8cc007ed8138280e4d95601717910c3"
+    },
+    "assets/yongchang/models/characters/YC-C03_Cloth-normal.png": {
+      "bytes": 1457788,
+      "sha256": "e931cde270d7963973e4cb8c4e151a54393417c47802301be4c3987863f05cd4"
+    },
+    "assets/yongchang/models/characters/YC-C03_Cloth-roughness.png": {
+      "bytes": 2895416,
+      "sha256": "f84b1c93e6dc0c2e3323bd827640ab7e387c4c903668cd7de791f5ad4236c764"
+    },
+    "assets/yongchang/models/characters/YC-C03_Court-cloth.jpg": {
+      "bytes": 1273392,
+      "sha256": "d4b261cb9f05b35370b2f27b5ebfff953fa0eab4546f6e3a16000559e6f6a2c1"
+    },
+    "assets/yongchang/models/characters/YC-C03_Face.png": {
+      "bytes": 4552258,
+      "sha256": "fe02f61bd7b1ed8dae7a2056889802c7cb6de4a753cf8bd99ce3f7612d2c52b3"
+    },
+    "assets/yongchang/models/characters/YC-C03_Iris.jpg": {
+      "bytes": 87993,
+      "sha256": "cb1c16f2ead31f9bd4af0e78ac93c6c106a26dc29005f72c22d3ee020b8d8c8c"
+    },
+    "assets/yongchang/models/characters/YC-C03_Skin-beard.jpg": {
+      "bytes": 1117665,
+      "sha256": "cceb30b003de8e45c9cbd98f5a5a0aca56d558bc8951faca729f4a960a455b8a"
+    },
+    "assets/yongchang/models/characters/YC-C04-veteran.glb": {
+      "bytes": 14035896,
+      "sha256": "d92da4168d31c20ae931ebc147312cceba5f581b1e746db9d0856ca41710465e"
+    },
+    "assets/yongchang/models/characters/YC-C04-veteran_Brow.png": {
+      "bytes": 230800,
+      "sha256": "4d33c85718ca5accf44625652daf0ae6e8cc007ed8138280e4d95601717910c3"
+    },
+    "assets/yongchang/models/characters/YC-C04-veteran_Cloth-normal.png": {
+      "bytes": 1457788,
+      "sha256": "e931cde270d7963973e4cb8c4e151a54393417c47802301be4c3987863f05cd4"
+    },
+    "assets/yongchang/models/characters/YC-C04-veteran_Cloth-roughness.png": {
+      "bytes": 2895416,
+      "sha256": "f84b1c93e6dc0c2e3323bd827640ab7e387c4c903668cd7de791f5ad4236c764"
+    },
+    "assets/yongchang/models/characters/YC-C04-veteran_Face.png": {
+      "bytes": 4579608,
+      "sha256": "7194bd202eeeaab80fe7652656ac5d881301ca36b4c94b5bba45d9c101801f02"
+    },
+    "assets/yongchang/models/characters/YC-C04-veteran_Iris.jpg": {
+      "bytes": 87993,
+      "sha256": "cb1c16f2ead31f9bd4af0e78ac93c6c106a26dc29005f72c22d3ee020b8d8c8c"
+    },
+    "assets/yongchang/models/characters/YC-C04-veteran_Skin-beard.jpg": {
+      "bytes": 1117665,
+      "sha256": "cceb30b003de8e45c9cbd98f5a5a0aca56d558bc8951faca729f4a960a455b8a"
+    },
+    "assets/yongchang/models/characters/YC-C04-veteran_Skin.jpg": {
+      "bytes": 854900,
+      "sha256": "25a3fab9f81c3a8a4f55a6086d181ce5b8444c79039794fd20336acd3f4e51c6"
+    },
+    "assets/yongchang/models/characters/YC-C04-veteran_Travel-cloth.jpg": {
+      "bytes": 1118032,
+      "sha256": "db7e27fdff8287463c276ae2fc5083b4dee3360b33c66073487aaa6f7b1f837b"
+    },
+    "assets/yongchang/models/characters/YC-C05.glb": {
+      "bytes": 13288068,
+      "sha256": "7bf25fb718e8ded651ef2dbb5a066bd4113f06cd609f1a3729aaa50fc7023f98"
+    },
+    "assets/yongchang/models/characters/YC-C05_Brow.png": {
+      "bytes": 230800,
+      "sha256": "4d33c85718ca5accf44625652daf0ae6e8cc007ed8138280e4d95601717910c3"
+    },
+    "assets/yongchang/models/characters/YC-C05_Cloth-normal.png": {
+      "bytes": 1457788,
+      "sha256": "e931cde270d7963973e4cb8c4e151a54393417c47802301be4c3987863f05cd4"
+    },
+    "assets/yongchang/models/characters/YC-C05_Cloth-roughness.png": {
+      "bytes": 2895416,
+      "sha256": "f84b1c93e6dc0c2e3323bd827640ab7e387c4c903668cd7de791f5ad4236c764"
+    },
+    "assets/yongchang/models/characters/YC-C05_Court-cloth.jpg": {
+      "bytes": 1153149,
+      "sha256": "b41dacf97d7796a07ca50d58ec955b170c957d3f8ece079228fa912b3675628f"
+    },
+    "assets/yongchang/models/characters/YC-C05_Face.png": {
+      "bytes": 4492671,
+      "sha256": "3418d03b5c807250c98cca0a9fd8450a612f82a5653448b3cb22733ac08c4745"
+    },
+    "assets/yongchang/models/characters/YC-C05_Iris.jpg": {
+      "bytes": 87993,
+      "sha256": "cb1c16f2ead31f9bd4af0e78ac93c6c106a26dc29005f72c22d3ee020b8d8c8c"
+    },
+    "assets/yongchang/models/characters/YC-C05_Skin.jpg": {
+      "bytes": 854900,
+      "sha256": "25a3fab9f81c3a8a4f55a6086d181ce5b8444c79039794fd20336acd3f4e51c6"
+    },
+    "assets/yongchang/models/characters/YC-C06-work.glb": {
+      "bytes": 9836936,
+      "sha256": "e22e240cdaa5b48672f122a45412ce067ac210baf4d172a19ae6191eeacbd4e7"
+    },
+    "assets/yongchang/models/characters/YC-C06-work_Brow.png": {
+      "bytes": 230800,
+      "sha256": "4d33c85718ca5accf44625652daf0ae6e8cc007ed8138280e4d95601717910c3"
+    },
+    "assets/yongchang/models/characters/YC-C06-work_Cloth-normal.png": {
+      "bytes": 1457788,
+      "sha256": "e931cde270d7963973e4cb8c4e151a54393417c47802301be4c3987863f05cd4"
+    },
+    "assets/yongchang/models/characters/YC-C06-work_Cloth-roughness.png": {
+      "bytes": 2895416,
+      "sha256": "f84b1c93e6dc0c2e3323bd827640ab7e387c4c903668cd7de791f5ad4236c764"
+    },
+    "assets/yongchang/models/characters/YC-C06-work_Court-cloth.jpg": {
+      "bytes": 1277500,
+      "sha256": "e6579b3906af36ffe1f355433d38e07307512e3d908c67fca8282d8b22c4d3f2"
+    },
+    "assets/yongchang/models/characters/YC-C06-work_Iris.jpg": {
+      "bytes": 87993,
+      "sha256": "cb1c16f2ead31f9bd4af0e78ac93c6c106a26dc29005f72c22d3ee020b8d8c8c"
+    },
+    "assets/yongchang/models/characters/YC-C06-work_Skin.jpg": {
+      "bytes": 854900,
+      "sha256": "25a3fab9f81c3a8a4f55a6086d181ce5b8444c79039794fd20336acd3f4e51c6"
+    },
+    "assets/yongchang/models/characters/YC-C06.glb": {
+      "bytes": 9957044,
+      "sha256": "c222a6762baac7eed6070bb9dc483702288ccf6ac50f41bbfdeffce9e514146f"
+    },
+    "assets/yongchang/models/characters/YC-C06_Brow.png": {
+      "bytes": 230800,
+      "sha256": "4d33c85718ca5accf44625652daf0ae6e8cc007ed8138280e4d95601717910c3"
+    },
+    "assets/yongchang/models/characters/YC-C06_Cloth-normal.png": {
+      "bytes": 1457788,
+      "sha256": "e931cde270d7963973e4cb8c4e151a54393417c47802301be4c3987863f05cd4"
+    },
+    "assets/yongchang/models/characters/YC-C06_Cloth-roughness.png": {
+      "bytes": 2895416,
+      "sha256": "f84b1c93e6dc0c2e3323bd827640ab7e387c4c903668cd7de791f5ad4236c764"
+    },
+    "assets/yongchang/models/characters/YC-C06_Court-cloth.jpg": {
+      "bytes": 1247606,
+      "sha256": "c063a752369e3e0fd1cecc817f22ac5053816a6764f5ffb9ed6e61df12f2d67d"
+    },
+    "assets/yongchang/models/characters/YC-C06_Iris.jpg": {
+      "bytes": 87993,
+      "sha256": "cb1c16f2ead31f9bd4af0e78ac93c6c106a26dc29005f72c22d3ee020b8d8c8c"
+    },
+    "assets/yongchang/models/characters/YC-C06_Skin.jpg": {
+      "bytes": 854900,
+      "sha256": "25a3fab9f81c3a8a4f55a6086d181ce5b8444c79039794fd20336acd3f4e51c6"
+    },
+    "assets/yongchang/models/characters/YC-C07-work.glb": {
+      "bytes": 9815932,
+      "sha256": "71044beb502eefeb85673c182d3763a778eb9b3342817b50c3f8a5285a642983"
+    },
+    "assets/yongchang/models/characters/YC-C07-work_Brow.png": {
+      "bytes": 230800,
+      "sha256": "4d33c85718ca5accf44625652daf0ae6e8cc007ed8138280e4d95601717910c3"
+    },
+    "assets/yongchang/models/characters/YC-C07-work_Cloth-normal.png": {
+      "bytes": 1457788,
+      "sha256": "e931cde270d7963973e4cb8c4e151a54393417c47802301be4c3987863f05cd4"
+    },
+    "assets/yongchang/models/characters/YC-C07-work_Cloth-roughness.png": {
+      "bytes": 2895416,
+      "sha256": "f84b1c93e6dc0c2e3323bd827640ab7e387c4c903668cd7de791f5ad4236c764"
+    },
+    "assets/yongchang/models/characters/YC-C07-work_Court-cloth.jpg": {
+      "bytes": 1258294,
+      "sha256": "65b2c3cb148c3ab97056806b2977e106e2d0b61186e6c99d846d848f3dc3ba1d"
+    },
+    "assets/yongchang/models/characters/YC-C07-work_Iris.jpg": {
+      "bytes": 87993,
+      "sha256": "cb1c16f2ead31f9bd4af0e78ac93c6c106a26dc29005f72c22d3ee020b8d8c8c"
+    },
+    "assets/yongchang/models/characters/YC-C07-work_Skin.jpg": {
+      "bytes": 854900,
+      "sha256": "25a3fab9f81c3a8a4f55a6086d181ce5b8444c79039794fd20336acd3f4e51c6"
+    },
+    "assets/yongchang/models/characters/YC-C07.glb": {
+      "bytes": 9907716,
+      "sha256": "4b95192ce7cffe4bbe52150fa8bc799ca975581d539602c1d94e73597e0b9478"
+    },
+    "assets/yongchang/models/characters/YC-C07_Brow.png": {
+      "bytes": 230800,
+      "sha256": "4d33c85718ca5accf44625652daf0ae6e8cc007ed8138280e4d95601717910c3"
+    },
+    "assets/yongchang/models/characters/YC-C07_Cloth-normal.png": {
+      "bytes": 1457788,
+      "sha256": "e931cde270d7963973e4cb8c4e151a54393417c47802301be4c3987863f05cd4"
+    },
+    "assets/yongchang/models/characters/YC-C07_Cloth-roughness.png": {
+      "bytes": 2895416,
+      "sha256": "f84b1c93e6dc0c2e3323bd827640ab7e387c4c903668cd7de791f5ad4236c764"
+    },
+    "assets/yongchang/models/characters/YC-C07_Court-cloth.jpg": {
+      "bytes": 1200047,
+      "sha256": "0b0a2a8123c079e413915996e8e023dbcbe64fa976a17088811358268fc6bd8e"
+    },
+    "assets/yongchang/models/characters/YC-C07_Iris.jpg": {
+      "bytes": 87993,
+      "sha256": "cb1c16f2ead31f9bd4af0e78ac93c6c106a26dc29005f72c22d3ee020b8d8c8c"
+    },
+    "assets/yongchang/models/characters/YC-C07_Skin.jpg": {
+      "bytes": 854900,
+      "sha256": "25a3fab9f81c3a8a4f55a6086d181ce5b8444c79039794fd20336acd3f4e51c6"
+    },
+    "assets/yongchang/models/characters/YC-C08.glb": {
+      "bytes": 10022364,
+      "sha256": "fb5d8dbba4a3dbf3f4bedf8f450f9791ab06f87353d29d3fc12a0f77a16bb9f8"
+    },
+    "assets/yongchang/models/characters/YC-C08_Brow.png": {
+      "bytes": 230800,
+      "sha256": "4d33c85718ca5accf44625652daf0ae6e8cc007ed8138280e4d95601717910c3"
+    },
+    "assets/yongchang/models/characters/YC-C08_Cloth-normal.png": {
+      "bytes": 1457788,
+      "sha256": "e931cde270d7963973e4cb8c4e151a54393417c47802301be4c3987863f05cd4"
+    },
+    "assets/yongchang/models/characters/YC-C08_Cloth-roughness.png": {
+      "bytes": 2895416,
+      "sha256": "f84b1c93e6dc0c2e3323bd827640ab7e387c4c903668cd7de791f5ad4236c764"
+    },
+    "assets/yongchang/models/characters/YC-C08_Court-cloth.jpg": {
+      "bytes": 1180307,
+      "sha256": "f55da4fc8ddcdd2a5ea551e06fe4ae2594185013c9a95e716543aee556a65528"
+    },
+    "assets/yongchang/models/characters/YC-C08_Iris.jpg": {
+      "bytes": 87993,
+      "sha256": "cb1c16f2ead31f9bd4af0e78ac93c6c106a26dc29005f72c22d3ee020b8d8c8c"
+    },
+    "assets/yongchang/models/characters/YC-C08_Skin.jpg": {
+      "bytes": 854900,
+      "sha256": "25a3fab9f81c3a8a4f55a6086d181ce5b8444c79039794fd20336acd3f4e51c6"
+    },
+    "assets/yongchang/models/characters/YC-C09.glb": {
+      "bytes": 9939864,
+      "sha256": "51cb7c00a7ebc276afef765d97496053698526955e7b7a082446efcc601d4307"
+    },
+    "assets/yongchang/models/characters/YC-C09_Brow.png": {
+      "bytes": 230800,
+      "sha256": "4d33c85718ca5accf44625652daf0ae6e8cc007ed8138280e4d95601717910c3"
+    },
+    "assets/yongchang/models/characters/YC-C09_Cloth-normal.png": {
+      "bytes": 1457788,
+      "sha256": "e931cde270d7963973e4cb8c4e151a54393417c47802301be4c3987863f05cd4"
+    },
+    "assets/yongchang/models/characters/YC-C09_Cloth-roughness.png": {
+      "bytes": 2895416,
+      "sha256": "f84b1c93e6dc0c2e3323bd827640ab7e387c4c903668cd7de791f5ad4236c764"
+    },
+    "assets/yongchang/models/characters/YC-C09_Court-cloth.jpg": {
+      "bytes": 1182814,
+      "sha256": "489738b8e4b8819fd5b8f2e29b4d866e23d635279862548984a547b0596e1185"
+    },
+    "assets/yongchang/models/characters/YC-C09_Iris.jpg": {
+      "bytes": 87993,
+      "sha256": "cb1c16f2ead31f9bd4af0e78ac93c6c106a26dc29005f72c22d3ee020b8d8c8c"
+    },
+    "assets/yongchang/models/characters/YC-C09_Skin.jpg": {
+      "bytes": 854900,
+      "sha256": "25a3fab9f81c3a8a4f55a6086d181ce5b8444c79039794fd20336acd3f4e51c6"
+    },
+    "assets/yongchang/models/characters/YC-C11.glb": {
+      "bytes": 10105652,
+      "sha256": "671a8ab9abe9287fd84485185ef5e0de17261989d02ab3aab61c6603609562f2"
+    },
+    "assets/yongchang/models/characters/YC-C11_Brow.png": {
+      "bytes": 230800,
+      "sha256": "4d33c85718ca5accf44625652daf0ae6e8cc007ed8138280e4d95601717910c3"
+    },
+    "assets/yongchang/models/characters/YC-C11_Cloth-normal.png": {
+      "bytes": 1457788,
+      "sha256": "e931cde270d7963973e4cb8c4e151a54393417c47802301be4c3987863f05cd4"
+    },
+    "assets/yongchang/models/characters/YC-C11_Cloth-roughness.png": {
+      "bytes": 2895416,
+      "sha256": "f84b1c93e6dc0c2e3323bd827640ab7e387c4c903668cd7de791f5ad4236c764"
+    },
+    "assets/yongchang/models/characters/YC-C11_Court-cloth.jpg": {
+      "bytes": 1291738,
+      "sha256": "29dc0f1528e229668ed3560e2c4bac62eec3d26342e80a253105765a831a00a1"
+    },
+    "assets/yongchang/models/characters/YC-C11_Iris.jpg": {
+      "bytes": 87993,
+      "sha256": "cb1c16f2ead31f9bd4af0e78ac93c6c106a26dc29005f72c22d3ee020b8d8c8c"
+    },
+    "assets/yongchang/models/characters/YC-C11_Skin-beard.jpg": {
+      "bytes": 1117665,
+      "sha256": "cceb30b003de8e45c9cbd98f5a5a0aca56d558bc8951faca729f4a960a455b8a"
+    },
+    "assets/yongchang/models/characters/YC-C12.glb": {
+      "bytes": 10653672,
+      "sha256": "0e65762618df00c79968b7baec3337ea6e70fd635998ccae0020e5ddbfe91054"
+    },
+    "assets/yongchang/models/characters/YC-C12_Brow.png": {
+      "bytes": 230800,
+      "sha256": "4d33c85718ca5accf44625652daf0ae6e8cc007ed8138280e4d95601717910c3"
+    },
+    "assets/yongchang/models/characters/YC-C12_Cloth-normal.png": {
+      "bytes": 1457788,
+      "sha256": "e931cde270d7963973e4cb8c4e151a54393417c47802301be4c3987863f05cd4"
+    },
+    "assets/yongchang/models/characters/YC-C12_Cloth-roughness.png": {
+      "bytes": 2895416,
+      "sha256": "f84b1c93e6dc0c2e3323bd827640ab7e387c4c903668cd7de791f5ad4236c764"
+    },
+    "assets/yongchang/models/characters/YC-C12_Court-cloth.jpg": {
+      "bytes": 1186827,
+      "sha256": "8d77a29e29158f864122cd0d97c21975eba7a8f7e705069927cab5e684f99024"
+    },
+    "assets/yongchang/models/characters/YC-C12_Iris.jpg": {
+      "bytes": 87993,
+      "sha256": "cb1c16f2ead31f9bd4af0e78ac93c6c106a26dc29005f72c22d3ee020b8d8c8c"
+    },
+    "assets/yongchang/models/characters/YC-C12_Skin-beard.jpg": {
+      "bytes": 1117665,
+      "sha256": "cceb30b003de8e45c9cbd98f5a5a0aca56d558bc8951faca729f4a960a455b8a"
+    },
+    "assets/yongchang/models/environment/YC-E01.bin": {
+      "bytes": 121608,
+      "sha256": "2551f622786b936f07e056b7ec5f9bdfc42787d2ee4b2a9a0622b70e484bdf46"
+    },
+    "assets/yongchang/models/environment/YC-E01.gltf": {
+      "bytes": 1669,
+      "sha256": "6b3238abf9b4d5b0689ef7c3f98b7febd4223f9a3adc9a269cefbfba6123be0c"
+    },
+    "assets/yongchang/models/environment/YC-E02.bin": {
+      "bytes": 2705376,
+      "sha256": "bdd2a0bbf79b623aec7d4d9653e0b4ff646c06e04498c8ae47d837fa98421add"
+    },
+    "assets/yongchang/models/environment/YC-E02.gltf": {
+      "bytes": 9051,
+      "sha256": "76c3f630e5d36be596a49ebc985f03226da2af74b14e0bd6b59f182d3ed6bf76"
+    },
+    "assets/yongchang/models/environment/YC-E03.bin": {
+      "bytes": 123628,
+      "sha256": "c46f0f4e370f65d59c661bc59ef23b49332bc8512e447692e95995c044b3fe44"
+    },
+    "assets/yongchang/models/environment/YC-E03.gltf": {
+      "bytes": 9650,
+      "sha256": "302eb8036b24e52337153b96f3b60d247cfd8b6ba170d005975f13116dfe00bd"
+    },
+    "assets/yongchang/models/environment/YC-E05.bin": {
+      "bytes": 571200,
+      "sha256": "28ab2493c758fbc2489942535ea50ee2bcc8c83c0568016a91f8d52dd28e0caa"
+    },
+    "assets/yongchang/models/environment/YC-E05.gltf": {
+      "bytes": 10713,
+      "sha256": "5298509ab6b4a7ee06ff332d303734f59f88265f298bc2b8b1446b373f45fe92"
+    },
+    "assets/yongchang/models/props/YC-P01.glb": {
+      "bytes": 117656,
+      "sha256": "d79230ad1cf79e06721ebaca24b0254f1d55566ae061a15b5604e113164c05a9"
+    },
+    "assets/yongchang/models/props/YC-P02.glb": {
+      "bytes": 41256,
+      "sha256": "b00278f8c1dcb7fba91a165fef7ec2f9108b6f0d67ea3231d9f50842cb212933"
+    },
+    "assets/yongchang/models/props/YC-P03.glb": {
+      "bytes": 974404,
+      "sha256": "0e16e57e6e5e610886ac42be7efa0c7ba7ae55a69c7c1044432b607d5a08096c"
+    },
+    "assets/yongchang/models/props/YC-P03_Chestnut heartwood.jpg": {
+      "bytes": 234903,
+      "sha256": "103aed0331cb8599d369176706b7664bde4160085944b58a4c21fc161ead3ebb"
+    },
+    "assets/yongchang/models/props/YC-P03_Dark lacquer.jpg": {
+      "bytes": 217707,
+      "sha256": "f16e026c9741680717c167b123d247d36def1bedd07c72a61eb9e4ce03a03561"
+    },
+    "assets/yongchang/models/props/YC-P03_wood_planks_grey_nor_gl.jpg": {
+      "bytes": 157419,
+      "sha256": "5e570e57d688b016b217b9e8e0592f9a8b3364406e22bf6cd775da990452bdb6"
+    },
+    "assets/yongchang/models/props/YC-P04.glb": {
+      "bytes": 949292,
+      "sha256": "28e2bd58fa8c77f79c614de3283ebfbc300429267ea549b65eb905667cf83fef"
+    },
+    "assets/yongchang/models/props/YC-P04_Chestnut heartwood.jpg": {
+      "bytes": 234903,
+      "sha256": "103aed0331cb8599d369176706b7664bde4160085944b58a4c21fc161ead3ebb"
+    },
+    "assets/yongchang/models/props/YC-P04_Dark lacquer.jpg": {
+      "bytes": 217707,
+      "sha256": "f16e026c9741680717c167b123d247d36def1bedd07c72a61eb9e4ce03a03561"
+    },
+    "assets/yongchang/models/props/YC-P04_wood_planks_grey_nor_gl.jpg": {
+      "bytes": 157419,
+      "sha256": "5e570e57d688b016b217b9e8e0592f9a8b3364406e22bf6cd775da990452bdb6"
+    },
+    "assets/yongchang/models/props/YC-P05.glb": {
+      "bytes": 1061300,
+      "sha256": "7a91d30a951aac8cad13e9056029a9c4090926918d811c1fa811e9259e33a9c8"
+    },
+    "assets/yongchang/models/props/YC-P05_Chestnut heartwood.jpg": {
+      "bytes": 234903,
+      "sha256": "103aed0331cb8599d369176706b7664bde4160085944b58a4c21fc161ead3ebb"
+    },
+    "assets/yongchang/models/props/YC-P05_Dark lacquer.jpg": {
+      "bytes": 217707,
+      "sha256": "f16e026c9741680717c167b123d247d36def1bedd07c72a61eb9e4ce03a03561"
+    },
+    "assets/yongchang/models/props/YC-P05_wood_planks_grey_nor_gl.jpg": {
+      "bytes": 157419,
+      "sha256": "5e570e57d688b016b217b9e8e0592f9a8b3364406e22bf6cd775da990452bdb6"
+    },
+    "assets/yongchang/models/props/YC-P06.bin": {
+      "bytes": 1476216,
+      "sha256": "c962483f4f6593787827f5cda49924e76b8f2721ec37a8db064050994cbf5906"
+    },
+    "assets/yongchang/models/props/YC-P06.gltf": {
+      "bytes": 10310,
+      "sha256": "06d493d7f71e5d0e1acbbe3b033c9c5cb19910d6c97b37bc4aa069d0ff73e10f"
+    },
+    "assets/yongchang/models/props/YC-P07.bin": {
+      "bytes": 77520,
+      "sha256": "3e3ab73dfdab0a923ad20256a7680a737e8f3cef6fa3696ed196a3c39b1b77db"
+    },
+    "assets/yongchang/models/props/YC-P07.gltf": {
+      "bytes": 2975,
+      "sha256": "6425dd3a7cd2bd68256635cabf3a269166cde0d48b9d2f579d4d86eecc7cb47c"
+    },
+    "assets/yongchang/models/props/YC-P09.bin": {
+      "bytes": 111112,
+      "sha256": "8df3390937561af7291390766892f2998d8ae73cff054916e7fd9230d2470421"
+    },
+    "assets/yongchang/models/props/YC-P09.gltf": {
+      "bytes": 5886,
+      "sha256": "076e0fec6875e46a402921e64483ebcff40b00eb51637b7bd25282967a632e7e"
+    },
+    "assets/yongchang/models/props/YC-P10.bin": {
+      "bytes": 281112,
+      "sha256": "5fcc4308f526fbb2832cd69528deea4b419ae924d082b827deffe0e23719de69"
+    },
+    "assets/yongchang/models/props/YC-P10.gltf": {
+      "bytes": 6290,
+      "sha256": "165752a0f91f8339d9548b51d61f8ef90f000e222d5f4fd1c9ad0a8f0f52abb2"
+    },
+    "assets/yongchang/models/props/YC-P11-cabinet.bin": {
+      "bytes": 341408,
+      "sha256": "daff4317294c3d984fa88349c9ccc5f452a9c343dc192258c02d7659a2827fa4"
+    },
+    "assets/yongchang/models/props/YC-P11-cabinet.gltf": {
+      "bytes": 4875,
+      "sha256": "15020e17c21eddb4fbdfe3405f7995575417288eeebb0faeb8999c4a3fa4a1b5"
+    },
+    "assets/yongchang/models/props/YC-P11-shelf.bin": {
+      "bytes": 170808,
+      "sha256": "9050515c2b896d7d1f66cf2813e48fe19237a63e0794e25ac7c19d81563b2570"
+    },
+    "assets/yongchang/models/props/YC-P11-shelf.gltf": {
+      "bytes": 3082,
+      "sha256": "7fb316f1e8a7af4ee6571488014d3b49d5055401b8700b8f016591e295b04a0f"
+    },
+    "assets/yongchang/models/props/YC-P11.glb": {
+      "bytes": 949296,
+      "sha256": "c7ae266e8f063766238d6a682f846ec50ad7012a8ebd11403d872b4ce7b7e569"
+    },
+    "assets/yongchang/models/props/YC-P11_Chestnut heartwood.jpg": {
+      "bytes": 234903,
+      "sha256": "103aed0331cb8599d369176706b7664bde4160085944b58a4c21fc161ead3ebb"
+    },
+    "assets/yongchang/models/props/YC-P11_Dark lacquer.jpg": {
+      "bytes": 217707,
+      "sha256": "f16e026c9741680717c167b123d247d36def1bedd07c72a61eb9e4ce03a03561"
+    },
+    "assets/yongchang/models/props/YC-P11_wood_planks_grey_nor_gl.jpg": {
+      "bytes": 157419,
+      "sha256": "5e570e57d688b016b217b9e8e0592f9a8b3364406e22bf6cd775da990452bdb6"
+    },
+    "assets/yongchang/models/props/YC-P12.bin": {
+      "bytes": 298368,
+      "sha256": "4ffe815c24914d1f9823b12aef236ffc290e2b6069f255207a06d7778e09803a"
+    },
+    "assets/yongchang/models/props/YC-P12.gltf": {
+      "bytes": 6483,
+      "sha256": "0ae2275d376026cc157a490f22f3b1f23f52e737c955a7aa6918723b089f6c5f"
+    },
+    "assets/yongchang/models/props/YC-P13.bin": {
+      "bytes": 385968,
+      "sha256": "2b4e4eeae8803681afea9c1f7c2db909bd39d00bb77cddb4e461d0ef74e1f8fc"
+    },
+    "assets/yongchang/models/props/YC-P13.gltf": {
+      "bytes": 4522,
+      "sha256": "a04a62e6fd1bb1f1e8ebd13eb22cd17b0f3429eb728bec3328d4231f049828f3"
+    },
+    "assets/yongchang/models/props/YC-P14.bin": {
+      "bytes": 501360,
+      "sha256": "79bcfc92473022fafd0d4294cfe0a48dc2cea72fec20b18e190db9eb1ca9ab51"
+    },
+    "assets/yongchang/models/props/YC-P14.gltf": {
+      "bytes": 8953,
+      "sha256": "14077b04f0cc3493dc008b283cc5041e74999697427ec260d6547cc8450039c1"
+    },
+    "assets/yongchang/models/props/YC-P15.bin": {
+      "bytes": 386160,
+      "sha256": "3da916b240896459e4f1b72211b7fb8243d75fc3870b8122b72473a90ca5221b"
+    },
+    "assets/yongchang/models/props/YC-P15.gltf": {
+      "bytes": 4836,
+      "sha256": "8421f0220e11227d56daaeb74bd000c6f88705f555cad45628d33c2af5660a3d"
+    },
+    "assets/yongchang/models/props/YC-P16.bin": {
+      "bytes": 169560,
+      "sha256": "5034cea1b3b98232f88083d3e6d1974bc3a53f16b4e7dec8fd41339653801459"
+    },
+    "assets/yongchang/models/props/YC-P16.gltf": {
+      "bytes": 4500,
+      "sha256": "8c03bfac38aa4b82321cbba37262a59f96b9e28cc83da12b2830e9486f6b10d0"
+    },
+    "assets/yongchang/models/props/YC-P17.bin": {
+      "bytes": 292952,
+      "sha256": "850c801356713f8e4ad44a871c730af4c16596ceeea2f98b054a068712665a49"
+    },
+    "assets/yongchang/models/props/YC-P17.gltf": {
+      "bytes": 4864,
+      "sha256": "6095839c4138bf7744ca681d31c93b34aa2fe7d36684c876acbefa177da2c7cb"
+    },
+    "assets/yongchang/models/props/YC-P18.bin": {
+      "bytes": 119976,
+      "sha256": "4d091ce9fce7a1512dcd7722e99a6fb15c8e26e9dab81e42d8f0bfd66e97a3ec"
+    },
+    "assets/yongchang/models/props/YC-P18.gltf": {
+      "bytes": 3072,
+      "sha256": "9e3bbb18fff61a533d45007a00da8aa46f588e60ef96fcc012a4bd5a213334a7"
+    },
+    "assets/yongchang/models/props/YC-P19.bin": {
+      "bytes": 131976,
+      "sha256": "51e64b08acab75b41067bf524d46d22adba8c4ec488b4dd2aaaf61b8773ab441"
+    },
+    "assets/yongchang/models/props/YC-P19.gltf": {
+      "bytes": 3017,
+      "sha256": "dc87d487139bbf5b9dad227af642f7dd4cd46a1402411b01f4395a8c1fe4066e"
+    },
+    "assets/yongchang/models/props/YC-P20.bin": {
+      "bytes": 30720,
+      "sha256": "b32885c307792cf1a4d817fe0764b25a0762877385b1560a4ea9453b4236322b"
+    },
+    "assets/yongchang/models/props/YC-P20.gltf": {
+      "bytes": 3000,
+      "sha256": "9c88c060fc3341423981d6d84ee77e7e362c9fd04e0d9213de0671cbe4ef3284"
+    },
+    "assets/yongchang/models/props/YC-P21.bin": {
+      "bytes": 102120,
+      "sha256": "09f212859dd6d65212d42ed3d3fb378bfa90c8bf550201eb32d21c1da0611f39"
+    },
+    "assets/yongchang/models/props/YC-P21.gltf": {
+      "bytes": 2997,
+      "sha256": "00edf7252d1a31678c5a8d0423c890af2c1493ea23f8fdd6ff2ed9b5b104f21e"
+    },
+    "assets/yongchang/materials/plastered_wall_02.source.json": {
+      "bytes": 189,
+      "sha256": "40f4b4d71451e4d3b183f73c3ffe23aa1c2218db2e37ec34f0f13369ac8773cd"
+    },
+    "assets/yongchang/materials/plastered_wall_02_Diffuse.jpg": {
+      "bytes": 436395,
+      "sha256": "0a316ffd3f953a902325c06afb5a5863bbf71d13a353f9d85378562adca79603"
+    },
+    "assets/yongchang/materials/plastered_wall_02_nor_gl.jpg": {
+      "bytes": 960241,
+      "sha256": "0f1b4ea0c4707ea133f133c020923bddd8610a43a153281dad15d49f39ad9624"
+    },
+    "assets/yongchang/materials/slate_floor_02.source.json": {
+      "bytes": 180,
+      "sha256": "a0a66cb39e9430c29e7da484b2d40fadd0eeb583bf224258727847ef98bf2179"
+    },
+    "assets/yongchang/materials/slate_floor_02_Diffuse.jpg": {
+      "bytes": 607643,
+      "sha256": "c531c542b7c312051e27e896ca5beb2623d0f15457d81b8fb32a521d4183a670"
+    },
+    "assets/yongchang/materials/slate_floor_02_nor_gl.jpg": {
+      "bytes": 341130,
+      "sha256": "8b04e186bd0e5bcf935929ad98afbd399190a5b21cf53413ebca641d86bc521e"
+    },
+    "assets/yongchang/materials/wood_planks_grey.source.json": {
+      "bytes": 186,
+      "sha256": "26256a92eafd8332bb524f71a9a9a9265b4be12c66d7b8465fa0b5c6a8b7ad12"
+    },
+    "assets/yongchang/materials/wood_planks_grey_Diffuse.jpg": {
+      "bytes": 228279,
+      "sha256": "d758be23e8fe7bfbd73bc4ab257cfd59406e1835f6557c12a67cd4fdb15de0d8"
+    },
+    "assets/yongchang/materials/wood_planks_grey_nor_gl.jpg": {
+      "bytes": 157419,
+      "sha256": "5e570e57d688b016b217b9e8e0592f9a8b3364406e22bf6cd775da990452bdb6"
+    },
+    "assets/yongchang/materials/workshop/T01-bronze-color.jpg": {
+      "bytes": 641732,
+      "sha256": "d001401a239b8eae8339de01c6cbe8938b1fbe5340bf1b40f573e21e9ca4b135"
+    },
+    "assets/yongchang/materials/workshop/T01-bronze-mr.jpg": {
+      "bytes": 434510,
+      "sha256": "9ad5b75aa03b20ac8ede01065253477b4b2163885c87b82f5015f88cdc83e671"
+    },
+    "assets/yongchang/materials/workshop/T01-bronze-normal.jpg": {
+      "bytes": 1687234,
+      "sha256": "5ab415d51d847da2dc85cc8b653cdf20892d407bd37df23e367fec5b328600ff"
+    },
+    "assets/yongchang/materials/workshop/T01-bronze-rough.jpg": {
+      "bytes": 357245,
+      "sha256": "0499562aa32ffbc5313ecec0d62d87c9f646c454879a8d6814862ca66c759590"
+    },
+    "assets/yongchang/materials/workshop/T01-cypress-color.jpg": {
+      "bytes": 578680,
+      "sha256": "a1d5df394bf96f6b8f04e3a604674ca24acb63f2cecd1bd24dba799712d52390"
+    },
+    "assets/yongchang/materials/workshop/T01-cypress-normal.jpg": {
+      "bytes": 1769880,
+      "sha256": "5352f2a8e04c2bb671f0b44f54ec02f9629b79f3b6231c1becbc55420c297c4c"
+    },
+    "assets/yongchang/materials/workshop/T01-cypress-rough.jpg": {
+      "bytes": 411358,
+      "sha256": "426207d4e6e6eeb02a73c4be60a51d8ca40310f5f8aca8d9aac4201eed58ec10"
+    },
+    "assets/yongchang/materials/workshop/T01-lacquer-color.jpg": {
+      "bytes": 452107,
+      "sha256": "c1aeebda594bc42e192f7bbb672e4bef2f1c0f54ffdc8ce89a7f5d381cee9c69"
+    },
+    "assets/yongchang/materials/workshop/T01-lacquer-normal.jpg": {
+      "bytes": 1771792,
+      "sha256": "1ba1277a252e4597498799a47a3bd03b47133fa15080873e457ac827b61bc7a6"
+    },
+    "assets/yongchang/materials/workshop/T01-lacquer-rough.jpg": {
+      "bytes": 412209,
+      "sha256": "50b2a012730889dd10c1fe8c42436035fa9faa77b9feb74c3666eb36783e753c"
+    },
+    "assets/yongchang/materials/workshop/T01-paving-color.jpg": {
+      "bytes": 664435,
+      "sha256": "130011e2660b2032517b4be29c41b547b0999014a03c1092b9e36bbe48de6e29"
+    },
+    "assets/yongchang/materials/workshop/T01-paving-normal.jpg": {
+      "bytes": 1742540,
+      "sha256": "c9b4cd8676c89cb21e9e09908828e446a7e8ba7468acb5b56fa76cae70ff3948"
+    },
+    "assets/yongchang/materials/workshop/T01-paving-rough.jpg": {
+      "bytes": 377327,
+      "sha256": "18f62ab38724c7c1eed798b436d82e0cece7d1fe45db8e5e0db3e558659056c4"
+    },
+    "assets/yongchang/materials/workshop/T01-plaster-color.jpg": {
+      "bytes": 877029,
+      "sha256": "75b0dc295ca53a7c2936297ae42c7c917101f9d5bc0b8b46c0660331ed604c15"
+    },
+    "assets/yongchang/materials/workshop/T01-plaster-normal.jpg": {
+      "bytes": 1687766,
+      "sha256": "ccef26b3b8ca681f068e3958e0b50461425a7eacd462b3907caec3e9be07826b"
+    },
+    "assets/yongchang/materials/workshop/T01-plaster-rough.jpg": {
+      "bytes": 357394,
+      "sha256": "4740df3afb601c558e1a1944ab70cba3645acacbb50567a36002ffb109472037"
+    },
+    "assets/yongchang/materials/workshop/T01-tile-color.jpg": {
+      "bytes": 452905,
+      "sha256": "bd2d8cea4a905baf434d84a5441fb779cc252a7c431febe3f805ec74e421cbe3"
+    },
+    "assets/yongchang/materials/workshop/T01-tile-normal.jpg": {
+      "bytes": 1742352,
+      "sha256": "9c66d06113cc1e5714a925838f261f2fa931e667263d449c80c896e7b48f6705"
+    },
+    "assets/yongchang/materials/workshop/T01-tile-rough.jpg": {
+      "bytes": 378109,
+      "sha256": "a8e7c4691b7fc5620e13209bf335594c71c217c2924a445abd994b817167d3b9"
+    },
+    "assets/yongchang/materials/workshop/T02-beam-color.jpg": {
+      "bytes": 520241,
+      "sha256": "fa26d25be42a7d235f5c1f4ad79c3f0ea13079d269b4e54333fa29ef5e198276"
+    },
+    "assets/yongchang/materials/workshop/T02-beam-normal.jpg": {
+      "bytes": 1767745,
+      "sha256": "e0cf65971b37bc7639b4d831419c2bca89b67c7e344f8a258abf63ae78d3acb6"
+    },
+    "assets/yongchang/materials/workshop/T02-beam-rough.jpg": {
+      "bytes": 409860,
+      "sha256": "79b5c7cf7240548808022c7bdbf06b022b3f65584f6796f3e2d0d5e4355b3d2f"
+    },
+    "assets/yongchang/materials/workshop/T02-granite-color.jpg": {
+      "bytes": 799072,
+      "sha256": "847b5eb0701de19e60d86993cbd1910ae281e63f790afbf0f835bcf39df4afa6"
+    },
+    "assets/yongchang/materials/workshop/T02-granite-normal.jpg": {
+      "bytes": 1741858,
+      "sha256": "e3e9d9554bdb0da39870b5354a096d39f676b6a2ae0d9781658d429d8052238a"
+    },
+    "assets/yongchang/materials/workshop/T02-granite-rough.jpg": {
+      "bytes": 377884,
+      "sha256": "c3c9cf8aa76383f8c39973be94a03542a7f2561c2a216021071b473ba16b7c98"
+    },
+    "assets/yongchang/materials/workshop/T02-lime-color.jpg": {
+      "bytes": 929420,
+      "sha256": "c28c0ed58f5df747fab82390c34f0024c656136378946f0433b86491de45fe7d"
+    },
+    "assets/yongchang/materials/workshop/T02-lime-normal.jpg": {
+      "bytes": 1685593,
+      "sha256": "58b2b3d3f956f4767a31afc8578291754709c496484cf2860c50b3ddfeaefa10"
+    },
+    "assets/yongchang/materials/workshop/T02-lime-rough.jpg": {
+      "bytes": 356790,
+      "sha256": "fedf5cb49383a28b53ea8f92cbeacee8f10702c4a5acd565f9d9e26b29fa6556"
+    },
+    "assets/yongchang/materials/workshop/T02-rubble-color.jpg": {
+      "bytes": 636052,
+      "sha256": "d4cb06e2de673976eda91fe291dabaa13bbbdabb89eaf5ae91d990eb631eeab8"
+    },
+    "assets/yongchang/materials/workshop/T02-rubble-normal.jpg": {
+      "bytes": 1742669,
+      "sha256": "c7e7d3e0363b0ed9f396d9e1e5739558d75dd1a7fd55bcee2a7248da7e99b9fb"
+    },
+    "assets/yongchang/materials/workshop/T02-rubble-rough.jpg": {
+      "bytes": 377811,
+      "sha256": "1ca3cf953a26519791b4740751d7ff66e2a82527eb29154325c33e81c951efc4"
+    },
+    "assets/yongchang/materials/workshop/T02-slate-color.jpg": {
+      "bytes": 504181,
+      "sha256": "a899a7377a2929848a0babea4ea0f112b6cd4c7c5f747450d5d651ad18e03cf0"
+    },
+    "assets/yongchang/materials/workshop/T02-slate-normal.jpg": {
+      "bytes": 1742376,
+      "sha256": "8fbdedf7fa17cf1f2d4ddd70aa008cf7716f0d0fcd8841ac397f18371bf87cb4"
+    },
+    "assets/yongchang/materials/workshop/T02-slate-rough.jpg": {
+      "bytes": 378339,
+      "sha256": "690e7c68a4b2f83d8a70b5fef48e3ca425724a23948f96dc8b387c8d5b69fabc"
+    },
+    "assets/yongchang/materials/workshop/T03-earth-color.jpg": {
+      "bytes": 163199,
+      "sha256": "a9d90a93e4097e4a0bcf0ef35b370a66a994e5c366d7d28cc243b937c599e602"
+    },
+    "assets/yongchang/materials/workshop/T03-earth-normal.jpg": {
+      "bytes": 455571,
+      "sha256": "19e14c8b45e4ddacdc7fe012bec5b8f5bb12817ef072b41b7cb46df196ae8094"
+    },
+    "assets/yongchang/materials/workshop/T03-earth-rough.jpg": {
+      "bytes": 102456,
+      "sha256": "105b865e5d7c9c970bd5723245f17434e14780a4be94783c1864340b61f73f09"
+    },
+    "assets/yongchang/materials/workshop/T03-gravel-color.jpg": {
+      "bytes": 198832,
+      "sha256": "de59df1013fad9a7991ada7658372d19c014e51282a156406307c232fbafb4d2"
+    },
+    "assets/yongchang/materials/workshop/T03-gravel-normal.jpg": {
+      "bytes": 455136,
+      "sha256": "2d28fc085d041889b89660cf40262ad3a516ea0f0027196c2793d139d13591e5"
+    },
+    "assets/yongchang/materials/workshop/T03-gravel-rough.jpg": {
+      "bytes": 102594,
+      "sha256": "5908ebfd132a7cb4fd6bbf7da2f23a971e98e7c66de2902f5354825a10e78984"
+    },
+    "assets/yongchang/materials/workshop/T03-leaf-color.jpg": {
+      "bytes": 134139,
+      "sha256": "d20a26847434309b0fb77352629abad48be5d2176561ff2150eac18bb0bbdf25"
+    },
+    "assets/yongchang/materials/workshop/T03-leaf-normal.jpg": {
+      "bytes": 441788,
+      "sha256": "5c39b69eae044f4f62b9761e3acc63849da81ed3c2ed908a37bbae60aa0a9a53"
+    },
+    "assets/yongchang/materials/workshop/T03-leaf-rough.jpg": {
+      "bytes": 98261,
+      "sha256": "e8ea49123a7e19c4823e8eaf31fd71fa06041534955c67b9d0031d954cd02bf6"
+    },
+    "assets/yongchang/materials/workshop/T04-cord-color.jpg": {
+      "bytes": 231917,
+      "sha256": "908d8bb98683d0a9f023948bdedb16a2adde542f8f12f1db6d37fe9e1e4be445"
+    },
+    "assets/yongchang/materials/workshop/T04-cord-normal.jpg": {
+      "bytes": 532924,
+      "sha256": "46630ef1e02facf96dc79db55d7561a24631d79f25b0dd7bcdb7d184840f3475"
+    },
+    "assets/yongchang/materials/workshop/T04-cord-rough.jpg": {
+      "bytes": 136036,
+      "sha256": "6b1476c2046a6e8b32400eb55b8788342aac3112156c80df58ebc2f3397a1c33"
+    },
+    "assets/yongchang/materials/workshop/T04-hemp-color.jpg": {
+      "bytes": 263895,
+      "sha256": "76f39448070510b598d93150f42e823264ff17342fb1fcfff0f2cd1027c84a53"
+    },
+    "assets/yongchang/materials/workshop/T04-hemp-normal.jpg": {
+      "bytes": 553785,
+      "sha256": "f6fd44749311083c79deeaaba1ff1d82dc7bc453290bbed9a5b27a42c0ae251d"
+    },
+    "assets/yongchang/materials/workshop/T04-hemp-rough.jpg": {
+      "bytes": 147372,
+      "sha256": "ad6f002bf929a58395162b5b462ffa4d1bcd0d5eb69013ff47322b1af0f26a00"
+    },
+    "assets/yongchang/materials/workshop/T04-hide-color.jpg": {
+      "bytes": 136454,
+      "sha256": "fc524095224ca0996945e71564fce92e4527401f895b809944f27a69f28c3fbc"
+    },
+    "assets/yongchang/materials/workshop/T04-hide-normal.jpg": {
+      "bytes": 455139,
+      "sha256": "890ae4de237c2231eb49339d91121b0e553a7093bd34ac2f4c0fd61b3c26f9bf"
+    },
+    "assets/yongchang/materials/workshop/T04-hide-rough.jpg": {
+      "bytes": 102497,
+      "sha256": "d8058c9172c4097dbb126da9931768876593ad752daf2495e32762ce84608f47"
+    },
+    "assets/yongchang/materials/workshop/T04-indigo-color.jpg": {
+      "bytes": 186549,
+      "sha256": "cb828777a70145ddd6fa3dc75d8483c1ff2cad1ea5aed38084a75beb06a49e84"
+    },
+    "assets/yongchang/materials/workshop/T04-indigo-normal.jpg": {
+      "bytes": 553878,
+      "sha256": "5aeac61b26fc3bd3653d1496cc96aa9be1e153853175e0949d31b010cba95ed5"
+    },
+    "assets/yongchang/materials/workshop/T04-indigo-rough.jpg": {
+      "bytes": 147261,
+      "sha256": "5a5a753bfba85e495d81b4118ad86145e0fd56109b9940a22392f545a96d34f8"
+    },
+    "art-source/yongchang/G0-act01-space.jpg": {
+      "bytes": 206808,
+      "sha256": "084a0d70076c82681472483b2e5a0195fd7f83964954486f37fad086c14e1822"
+    },
+    "art-source/yongchang/G0-act01-structure.png": {
+      "bytes": 126945,
+      "sha256": "0984a49fd60b79b21d2a1d87e66010d363f5f82f42180cb12dd102cb73f51c15"
+    },
+    "art-source/yongchang/YC-A01/YC-A01.blend": {
+      "bytes": 106553,
+      "sha256": "596df4c65e4a89d8695fae85ecdc692194db81d00a3180763f972aa88fb23efc"
+    },
+    "art-source/yongchang/YC-A02/YC-A02.blend": {
+      "bytes": 99342,
+      "sha256": "f1494f9b3f9b60cf84b4b7f342dead0b287dfd5f6e8074e9eed36ee415e579fe"
+    },
+    "art-source/yongchang/YC-A03/YC-A03.blend": {
+      "bytes": 130853,
+      "sha256": "0dd5dfa086e531e1ee356696daac59463099cf31e182cd910aa21428d8d01f1b"
+    },
+    "art-source/yongchang/YC-A04/YC-A04.blend": {
+      "bytes": 97824,
+      "sha256": "0d28fd48476f900b2ff59eb076529a7e4dd91ad98fcbed27f30a9a4e13502d76"
+    },
+    "art-source/yongchang/YC-A05/YC-A05.blend": {
+      "bytes": 93551,
+      "sha256": "050eda9c496ba2ac08a8ae952f381860a376e465a694e209b8c55d2c9ef5749a"
+    },
+    "art-source/yongchang/YC-A06/YC-A06.blend": {
+      "bytes": 104105,
+      "sha256": "df84f4cd59d2a1e6d883e79176267409feb5fb28d5e83529f2ecf0fc098a9019"
+    },
+    "art-source/yongchang/YC-A07/YC-A07.blend": {
+      "bytes": 88094,
+      "sha256": "459c73ebe05c8ddd3a6dc2633d387ef519028929edee6f3889420213dc04a40a"
+    },
+    "art-source/yongchang/YC-A08/YC-A08.blend": {
+      "bytes": 126506,
+      "sha256": "497f8dbca3c5a582c1a69a3c197d107c185e5728a3713e41d8f9a1a7087ec626"
+    },
+    "art-source/yongchang/YC-A09/YC-A09.blend": {
+      "bytes": 120760,
+      "sha256": "2ca840b506e0f4286942b64ef79191bfffc06297e7ac30e5d071219346c6396d"
+    },
+    "art-source/yongchang/YC-A10/YC-A10.blend": {
+      "bytes": 112273,
+      "sha256": "aec29e2ff071084140278c991226be3d0752e8084ceb1dd71b5021f5449954c9"
+    },
+    "art-source/yongchang/YC-A11/YC-A11.blend": {
+      "bytes": 103794,
+      "sha256": "23f676f1d008cf0088c9eedc59a64f44f0b6ed4af3a8379c44d3d6672849a116"
+    },
+    "art-source/yongchang/YC-A12/YC-A12.blend": {
+      "bytes": 106978,
+      "sha256": "c9704d300a3f687c50c4d59474e0710babbbf5d2ee76626ac051349e4208282d"
+    },
+    "art-source/yongchang/YC-A13/YC-A13.blend": {
+      "bytes": 156609,
+      "sha256": "c5c5a7835b789ed5d656b98d35380f1a8e7136ac64dfde48713316874ba3251a"
+    },
+    "art-source/yongchang/YC-A13-shutter/YC-A13-shutter.blend": {
+      "bytes": 161370,
+      "sha256": "05ed02f28017b1fe980e648990a1135396d8e432882e4f0a384fed857ba9f7fc"
+    },
+    "art-source/yongchang/YC-A14/YC-A14.blend": {
+      "bytes": 89824,
+      "sha256": "1d13ced07a1ec6c533954e33be18be0e1655bae467ac30fe91171cf4edb5a00c"
+    },
+    "art-source/yongchang/YC-A15/YC-A15.blend": {
+      "bytes": 101435,
+      "sha256": "285657b560ff9a3e976d9d95fc15255c346f89ce7c57806f22cf03be74903961"
+    },
+    "art-source/yongchang/YC-A16/YC-A16.blend": {
+      "bytes": 165787,
+      "sha256": "77dd6409eceab3178d35b1b7c4473428cf71302e630bd03680b40e5a686276aa"
+    },
+    "art-source/yongchang/YC-A17/YC-A17.blend": {
+      "bytes": 162777,
+      "sha256": "d4154d05e8ba75f4d5c8ffeba1b2323df2b9b4d13b7bc92aa0ada2c9034fe6b4"
+    },
+    "art-source/yongchang/YC-A18/YC-A18.blend": {
+      "bytes": 107389,
+      "sha256": "25fe04382f87d01623931cabd87d31fa76d39bd3edcbcd56a82c407dd8a3970e"
+    },
+    "art-source/yongchang/YC-A19/YC-A19.blend": {
+      "bytes": 89449,
+      "sha256": "4f824a047299ad8956685876a59266e2649b133610eb688debd4ad571d9c9a25"
+    },
+    "art-source/yongchang/YC-A20/YC-A20.blend": {
+      "bytes": 137834,
+      "sha256": "da62cf997b131a1e2dd32b6f189ddebad2434cfb7204e0ecf2f539d766fd4f9d"
+    },
+    "art-source/yongchang/YC-C01/Court-cloth.jpg": {
+      "bytes": 1229287,
+      "sha256": "ea9668d77ca69d27a453276193a14f75372ac53bf01bbdfa4f1b9fa1944a75ac"
+    },
+    "art-source/yongchang/YC-C01/YC-C01.blend": {
+      "bytes": 9726793,
+      "sha256": "23365702bda11ad7700f653ca89bb4eb81669b1222feb38b72e8c6a8009ba956"
+    },
+    "art-source/yongchang/YC-C01/textures/Face.png": {
+      "bytes": 4551452,
+      "sha256": "050434c265dde9c99b2cf1733bced695cb6016dbef0169177d03c3e2da1e51c4"
+    },
+    "art-source/yongchang/YC-C02/Court-cloth.jpg": {
+      "bytes": 1229287,
+      "sha256": "ea9668d77ca69d27a453276193a14f75372ac53bf01bbdfa4f1b9fa1944a75ac"
+    },
+    "art-source/yongchang/YC-C02/YC-C02.blend": {
+      "bytes": 5264719,
+      "sha256": "7ef513f7c6b84d334ade3957af3a18e4d17cb2f21423cc239ab7bde767e44564"
+    },
+    "art-source/yongchang/YC-C03/Court-cloth.jpg": {
+      "bytes": 1273392,
+      "sha256": "d4b261cb9f05b35370b2f27b5ebfff953fa0eab4546f6e3a16000559e6f6a2c1"
+    },
+    "art-source/yongchang/YC-C03/YC-C03.blend": {
+      "bytes": 9828088,
+      "sha256": "4f315a3cdbac4c375351320517e0de43d1dd7487854a1312a3b06ab1f26e119b"
+    },
+    "art-source/yongchang/YC-C03/textures/Face.png": {
+      "bytes": 4552258,
+      "sha256": "fe02f61bd7b1ed8dae7a2056889802c7cb6de4a753cf8bd99ce3f7612d2c52b3"
+    },
+    "art-source/yongchang/YC-C04/YC-C04-veteran.blend": {
+      "bytes": 9920719,
+      "sha256": "24972ae0a00769c8962801433c52cbf7eb901948dbf2e18f020fc03a64245469"
+    },
+    "art-source/yongchang/YC-C04/export_glb.py": {
+      "bytes": 1381,
+      "sha256": "6782e89b5b625fe5f2a667533d3b699d1769171f8fb5b1424c2001d22a57acdb"
+    },
+    "art-source/yongchang/YC-C04/textures/Boot.jpg": {
+      "bytes": 197269,
+      "sha256": "d124baa93763124fcc5738bb95096bec932074af74b96c07a041d74d70b390b7"
+    },
+    "art-source/yongchang/YC-C04/textures/Brow.png": {
+      "bytes": 230800,
+      "sha256": "4d33c85718ca5accf44625652daf0ae6e8cc007ed8138280e4d95601717910c3"
+    },
+    "art-source/yongchang/YC-C04/textures/Cloth-normal.png": {
+      "bytes": 1457788,
+      "sha256": "e931cde270d7963973e4cb8c4e151a54393417c47802301be4c3987863f05cd4"
+    },
+    "art-source/yongchang/YC-C04/textures/Cloth-roughness.jpg": {
+      "bytes": 982715,
+      "sha256": "32141de69cba115587e20f7b9c479f7513da31b735ed53a207022aeb3f06e707"
+    },
+    "art-source/yongchang/YC-C04/textures/Face.png": {
+      "bytes": 4579608,
+      "sha256": "7194bd202eeeaab80fe7652656ac5d881301ca36b4c94b5bba45d9c101801f02"
+    },
+    "art-source/yongchang/YC-C04/textures/Iris.jpg": {
+      "bytes": 87993,
+      "sha256": "cb1c16f2ead31f9bd4af0e78ac93c6c106a26dc29005f72c22d3ee020b8d8c8c"
+    },
+    "art-source/yongchang/YC-C04/textures/Linen.jpg": {
+      "bytes": 346365,
+      "sha256": "8db9c1a2dff57c68a14853589c1b59bb2c1a3146ae34174d7ac48daa933ae584"
+    },
+    "art-source/yongchang/YC-C04/textures/Pack.jpg": {
+      "bytes": 297896,
+      "sha256": "d97b41d5c5ae1de174b4f22a7df7e43a9d6f02bc27de53b0f451c1d55b26e0bc"
+    },
+    "art-source/yongchang/YC-C04/textures/Robe.jpg": {
+      "bytes": 260199,
+      "sha256": "d0a179ec4ef2c41c82e6ba205aff17890ed2e357b40b9410c532e2f1ec6bc13c"
+    },
+    "art-source/yongchang/YC-C04/textures/Skin-beard.jpg": {
+      "bytes": 1117665,
+      "sha256": "cceb30b003de8e45c9cbd98f5a5a0aca56d558bc8951faca729f4a960a455b8a"
+    },
+    "art-source/yongchang/YC-C04/textures/Skin.jpg": {
+      "bytes": 854900,
+      "sha256": "25a3fab9f81c3a8a4f55a6086d181ce5b8444c79039794fd20336acd3f4e51c6"
+    },
+    "art-source/yongchang/YC-C04/textures/Travel-cloth.jpg": {
+      "bytes": 1118032,
+      "sha256": "db7e27fdff8287463c276ae2fc5083b4dee3360b33c66073487aaa6f7b1f837b"
+    },
+    "art-source/yongchang/YC-C04/textures/Trim.jpg": {
+      "bytes": 223252,
+      "sha256": "1f7df3b50895a519b84d4e5115b9394d9b4b73146baa8f346dbc4afe3205b188"
+    },
+    "art-source/yongchang/YC-C04/textures/Weave-normal.png": {
+      "bytes": 625767,
+      "sha256": "063284b96762cfb7ccb8876db4965ca058b97ebacdedd989b9deb305738d2f98"
+    },
+    "art-source/yongchang/YC-C04/textures/Weave-roughness.jpg": {
+      "bytes": 173246,
+      "sha256": "8220220902348f93db5bf7a40fcd8b39b00b1d4ada17158b29d5fc6c19faa971"
+    },
+    "art-source/yongchang/YC-C04/textures/Wrap.jpg": {
+      "bytes": 220579,
+      "sha256": "a64f535917b394f0a47134e65a07ff24b5a4a9c9fee8c4fcb7e1b44133f112c5"
+    },
+    "art-source/yongchang/YC-C05/Court-cloth.jpg": {
+      "bytes": 1153149,
+      "sha256": "b41dacf97d7796a07ca50d58ec955b170c957d3f8ece079228fa912b3675628f"
+    },
+    "art-source/yongchang/YC-C05/YC-C05.blend": {
+      "bytes": 9461315,
+      "sha256": "3e612a2ff10b9bb8ed4d7802cf765991cb306d73972be86d573239faa637cdcc"
+    },
+    "art-source/yongchang/YC-C05/textures/Face.png": {
+      "bytes": 4492671,
+      "sha256": "3418d03b5c807250c98cca0a9fd8450a612f82a5653448b3cb22733ac08c4745"
+    },
+    "art-source/yongchang/YC-C06/Court-cloth.jpg": {
+      "bytes": 1247606,
+      "sha256": "c063a752369e3e0fd1cecc817f22ac5053816a6764f5ffb9ed6e61df12f2d67d"
+    },
+    "art-source/yongchang/YC-C06/YC-C06.blend": {
+      "bytes": 5877545,
+      "sha256": "6d20dcdc6e39c64afb14406d7860b9b7b8883ba39c24769459efcc231e4aaf4d"
+    },
+    "art-source/yongchang/YC-C06-work/Court-cloth.jpg": {
+      "bytes": 1277500,
+      "sha256": "e6579b3906af36ffe1f355433d38e07307512e3d908c67fca8282d8b22c4d3f2"
+    },
+    "art-source/yongchang/YC-C06-work/YC-C06-work.blend": {
+      "bytes": 5895997,
+      "sha256": "6435970bf2a9042c4d2372702e115e4a1cd245d5371236fd9682fb4d3683e60c"
+    },
+    "art-source/yongchang/YC-C07/Court-cloth.jpg": {
+      "bytes": 1200047,
+      "sha256": "0b0a2a8123c079e413915996e8e023dbcbe64fa976a17088811358268fc6bd8e"
+    },
+    "art-source/yongchang/YC-C07/YC-C07.blend": {
+      "bytes": 5880807,
+      "sha256": "6f0be7b1452c98c3aa79bfb0c45261aa4e297148c5da52529e1d5b17d7c86bbc"
+    },
+    "art-source/yongchang/YC-C07-work/Court-cloth.jpg": {
+      "bytes": 1258294,
+      "sha256": "65b2c3cb148c3ab97056806b2977e106e2d0b61186e6c99d846d848f3dc3ba1d"
+    },
+    "art-source/yongchang/YC-C07-work/YC-C07-work.blend": {
+      "bytes": 5918271,
+      "sha256": "fa5b9ec7c9781243a2932bcf14bd791280a3a92e26d2031e0786ad5349de960b"
+    },
+    "art-source/yongchang/YC-C08/Court-cloth.jpg": {
+      "bytes": 1180307,
+      "sha256": "f55da4fc8ddcdd2a5ea551e06fe4ae2594185013c9a95e716543aee556a65528"
+    },
+    "art-source/yongchang/YC-C08/YC-C08.blend": {
+      "bytes": 5878382,
+      "sha256": "62a6d3db7e228ae3eaf0424aa85d41178b92b951dce6347ff6272260304c7723"
+    },
+    "art-source/yongchang/YC-C09/Court-cloth.jpg": {
+      "bytes": 1182814,
+      "sha256": "489738b8e4b8819fd5b8f2e29b4d866e23d635279862548984a547b0596e1185"
+    },
+    "art-source/yongchang/YC-C09/YC-C09.blend": {
+      "bytes": 5844190,
+      "sha256": "2568a611159f2cc50a8ce24afe1d2c0d410ff13996ad1a088e9971d076602979"
+    },
+    "art-source/yongchang/YC-C11/Court-cloth.jpg": {
+      "bytes": 1291738,
+      "sha256": "29dc0f1528e229668ed3560e2c4bac62eec3d26342e80a253105765a831a00a1"
+    },
+    "art-source/yongchang/YC-C11/YC-C11.blend": {
+      "bytes": 6161279,
+      "sha256": "a127a96f2b5a284238a990c0515bc11e9f8ff23addb0d99d383e31fc5e2d1b15"
+    },
+    "art-source/yongchang/YC-C12/Court-cloth.jpg": {
+      "bytes": 1186827,
+      "sha256": "8d77a29e29158f864122cd0d97c21975eba7a8f7e705069927cab5e684f99024"
+    },
+    "art-source/yongchang/YC-C12/YC-C12.blend": {
+      "bytes": 6384743,
+      "sha256": "637ab5002403cbe66bbb4734871b90ae315349ddfcd9c437106326c377d3c178"
+    },
+    "art-source/yongchang/YC-E01/YC-E01.blend": {
+      "bytes": 111782,
+      "sha256": "834ab5ee7e0891b5dd22c5e9112e894767d6ecfdea0362ec02c3dc085fd2b2f2"
+    },
+    "art-source/yongchang/YC-E02/YC-E02.blend": {
+      "bytes": 382282,
+      "sha256": "0708c4fcf2bbf3843ea9463a3955f55cd412fb70dc6e2a946004ee165f69927f"
+    },
+    "art-source/yongchang/YC-E03/YC-E03.blend": {
+      "bytes": 89327,
+      "sha256": "116831d69f9902e3562c8a68c64dd0024b078c42810f77c099bc478455ca10ab"
+    },
+    "art-source/yongchang/YC-E05/YC-E05.blend": {
+      "bytes": 96851,
+      "sha256": "4d74c68dce78db1981aa53f1c813e60667736dc9752840f56c6fd8fcadb94d3f"
+    },
+    "art-source/yongchang/YC-P01/YC-P01.blend": {
+      "bytes": 707515,
+      "sha256": "2aac48911d08a44750ecacf36376743b8982d6d4d206bd8e089c82fbe06b7f3e"
+    },
+    "art-source/yongchang/YC-P02/YC-P02.blend": {
+      "bytes": 716397,
+      "sha256": "06fc662be3c51526b0a5743b0dcd27cbbbc06fb85fc1e9dd0efdfe4b2a2151c1"
+    },
+    "art-source/yongchang/YC-P03/YC-P03.blend": {
+      "bytes": 707001,
+      "sha256": "eb72d3a4a76b2b61e7c8b7d5d831a0a3f1a7ed67807ef0251480d87e54cff4d8"
+    },
+    "art-source/yongchang/YC-P04/YC-P04.blend": {
+      "bytes": 707561,
+      "sha256": "b59112e023fc4d9f4c8b2534efc17dab07550fac00ef19c441838d09817c434b"
+    },
+    "art-source/yongchang/YC-P05/YC-P05.blend": {
+      "bytes": 733182,
+      "sha256": "b8b9f29bcc79b7e7036d680810b36b6f1833e09785329a42e7736d5f4ccd1254"
+    },
+    "art-source/yongchang/YC-P06/YC-P06.blend": {
+      "bytes": 104917,
+      "sha256": "399431bd818b6cd35d9f02e03de7771b7edb6534d758e2f8c1b769c335b1e64c"
+    },
+    "art-source/yongchang/YC-P07/YC-P07.blend": {
+      "bytes": 103389,
+      "sha256": "d58106a0a5dc048c46d94fde3050b3ca518e9dcab070de58b1e59d2718421886"
+    },
+    "art-source/yongchang/YC-P09/YC-P09.blend": {
+      "bytes": 108787,
+      "sha256": "c39e109d47c1b078ec07bcf573fc0a6e9241017aae3135e1011fe0aec90bb1b3"
+    },
+    "art-source/yongchang/YC-P10/YC-P10.blend": {
+      "bytes": 136721,
+      "sha256": "e332a60ce494657b87f6ecb13a1deceb1418f4f2b5de521ba8422b02d7f2debb"
+    },
+    "art-source/yongchang/YC-P11/YC-P11.blend": {
+      "bytes": 708469,
+      "sha256": "04a2859c1bc24633363aabf55adecede1abc7b6c17fac53b68a38be6d05fc5ff"
+    },
+    "art-source/yongchang/YC-P11-cabinet/YC-P11-cabinet.blend": {
+      "bytes": 93950,
+      "sha256": "b389e35b9180c3ba76a8abb91b9a593fb0d6205ae05e37138be8a8838e273f9f"
+    },
+    "art-source/yongchang/YC-P11-shelf/YC-P11-shelf.blend": {
+      "bytes": 88678,
+      "sha256": "bbbff45a18bd6b3ed3df6f6d33884a93ff43cdaec333114045d71e6ca71cbe36"
+    },
+    "art-source/yongchang/YC-P12/YC-P12.blend": {
+      "bytes": 148565,
+      "sha256": "9732e8f7c37dca32ade0ef7fe443548dd31e937ac2f2f7cff728df68145275a8"
+    },
+    "art-source/yongchang/YC-P13/YC-P13.blend": {
+      "bytes": 93459,
+      "sha256": "f50c9714d20ce9c2872340298ffc568b8a79af969320cf86ba5525ee03b52db8"
+    },
+    "art-source/yongchang/YC-P14/YC-P14.blend": {
+      "bytes": 173646,
+      "sha256": "5965db357d1c35e3d53f085fc66102cb9fae785301458020e50bbde3567bfc7b"
+    },
+    "art-source/yongchang/YC-P15/YC-P15.blend": {
+      "bytes": 112355,
+      "sha256": "a631c6b179737c19c566557401a752a1116f8a2556efe109f17a4973f97a74c9"
+    },
+    "art-source/yongchang/YC-P16/YC-P16.blend": {
+      "bytes": 90940,
+      "sha256": "fac54f1580c84bb1498cf9bc5d0957a17bfd17a67d654d83951dfbfa3f341b94"
+    },
+    "art-source/yongchang/YC-P17/YC-P17.blend": {
+      "bytes": 116229,
+      "sha256": "1a2da269165d23201117d7d3751fb3c03380c7bca8c78bf7eae8c98df3b3bb42"
+    },
+    "art-source/yongchang/YC-P18/YC-P18.blend": {
+      "bytes": 88101,
+      "sha256": "0e190fafb5cc13f69c623e57355cc0b50ec1d2e61c8cbdf2bd2dfd1c78a5b796"
+    },
+    "art-source/yongchang/YC-P19/YC-P19.blend": {
+      "bytes": 100276,
+      "sha256": "6bc7915979ab35d74026f54b00194d0f322b4f3ca083391506e81b3eff8a939f"
+    },
+    "art-source/yongchang/YC-P20/YC-P20.blend": {
+      "bytes": 88388,
+      "sha256": "aa51850a7877be0b8f0b441634cc621262c8eeeb82d14dc42a38e93420b901a4"
+    },
+    "art-source/yongchang/YC-P21/YC-P21.blend": {
+      "bytes": 89415,
+      "sha256": "4a09d943547b78d74e8c4e85fc7c18b3b5a19c4abb5144ef92dd12db040380ed"
+    },
+    "art-source/yongchang/joinery-textures/Chestnut heartwood.jpg": {
+      "bytes": 234903,
+      "sha256": "103aed0331cb8599d369176706b7664bde4160085944b58a4c21fc161ead3ebb"
+    },
+    "art-source/yongchang/joinery-textures/Dark lacquer.jpg": {
+      "bytes": 217707,
+      "sha256": "f16e026c9741680717c167b123d247d36def1bedd07c72a61eb9e4ce03a03561"
+    },
+    "art-source/yongchang/references/Met-2005.494.3.jpg": {
+      "bytes": 126898,
+      "sha256": "b306c2d011c845a94ed0e74c9120b6b31aa290ed63603ffc336f24942ab15cad"
+    },
+    "art-source/yongchang/references/Met-65.57.jpg": {
+      "bytes": 118181,
+      "sha256": "367c22243386ec6a669a2379b9957c8a7f34a3af83709d4fa8ef78f36343b4ed"
+    },
+    "tools/yongchang/audit_models.py": {
+      "bytes": 5892,
+      "sha256": "392d772a32f9d7fe4bb35d570f1f04269edf34f2020501f57677b5303fb3c6e9"
+    },
+    "tools/yongchang/build_ambience.py": {
+      "bytes": 2347,
+      "sha256": "4ccff5278993fa7c3ecb1042836dd1f6a212901d4db2bcde60da06fc1a3ee549"
+    },
+    "tools/yongchang/build_desktop.py": {
+      "bytes": 6050,
+      "sha256": "49027a601a492b0c323ed6229d65bff0a6fd0fd515560f5da2bdb1497b558dd6"
+    },
+    "tools/yongchang/build_tally_audio.py": {
+      "bytes": 1253,
+      "sha256": "5b95e87bec41baeaa8a085233d9aff5bd0c07b6806cd519b1eaf4e230865f622"
+    },
+    "tools/yongchang/build_ui_audio.py": {
+      "bytes": 1403,
+      "sha256": "c2b652bb5749f02c3fb84691ba9ad0a01c62c78338201ad86ea41634e9b93c85"
+    },
+    "tools/yongchang/minimax_assets.py": {
+      "bytes": 14849,
+      "sha256": "326059e0ceb66e50c4d883bdc86408a5689b3d783f09d85166c03acb20cde06d"
+    },
+    "tools/yongchang/model_cast.py": {
+      "bytes": 14616,
+      "sha256": "c100401f63ac21a883144481a10d86dedbb007c42dff6de01b29b4c1592530a8"
+    },
+    "tools/yongchang/model_scenery.py": {
+      "bytes": 28790,
+      "sha256": "d564941870e3aeaf4a6a188cc970e9b3718051cbeee572f748434ab92fabc400"
+    },
+    "tools/yongchang/model_surfaces.py": {
+      "bytes": 3102,
+      "sha256": "c49172883cc980f92be4ef1cf5d3b724bee39078119b82b25d9510ac5a65636e"
+    },
+    "tools/yongchang/model_workshop.py": {
+      "bytes": 11672,
+      "sha256": "8173f432e59ed002398329a59ad733b189674502e120b11f4c94ed8af1098c4c"
+    },
+    "tools/yongchang/prepare_stage_portraits.py": {
+      "bytes": 1810,
+      "sha256": "682e5cbe9f46c62ea27c44128065b9a5354941f5c70fa45d72ff128393b05272"
+    },
+    "tools/yongchang/refine_act01_faces.py": {
+      "bytes": 10595,
+      "sha256": "61d25f8be61c62b5e9807e1ac58d50ac5569cf353c9ceee79844c28ad5b5edd5"
+    },
+    "tools/yongchang/suno_music.py": {
+      "bytes": 13949,
+      "sha256": "de1b5d0e4c9aa572d2533287588f5965591285ced8c04b839f02776f6f26f9ce"
+    },
+    "tools/yongchang/test_suno_music.py": {
+      "bytes": 12211,
+      "sha256": "721430357cea1646a356ddcc03fbfe8307852edc81e1367684d802843357d73f"
+    }
+  }
+}

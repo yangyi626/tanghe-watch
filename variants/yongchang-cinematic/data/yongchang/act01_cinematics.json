@@ -1,0 +1,26 @@
+{
+  "arrival": {
+    "duration": 8.0,
+    "movie": "res://assets/yongchang/cinematics/v01-arrival.ogv",
+    "cues": [
+      {"at": 0.4, "until": 3.7, "text": "南京 · 雨暮"},
+      {"at": 4.0, "until": 7.2, "audio": "res://assets/yongchang/sound/step.ogg", "effect": true}
+    ]
+  },
+  "surrender": {
+    "duration": 12.0,
+    "movie": "res://assets/yongchang/cinematics/v02-surrender.ogv",
+    "cues": [
+      {"at": 1.3, "until": 2.3, "audio": "res://assets/yongchang/sound/tally.wav", "effect": true},
+      {"at": 5.0, "until": 10.2, "text": "朱元璋：回去吧。路上，慢些走。", "audio": "res://assets/yongchang/voice/emperor_surrender.mp3"}
+    ]
+  },
+  "petition_before_surrender": {
+    "duration": 12.0,
+    "movie": "res://assets/yongchang/cinematics/v03-petition.ogv",
+    "cues": [
+      {"at": 2.4, "until": 3.5, "audio": "res://assets/yongchang/sound/step.ogg", "effect": true},
+      {"at": 6.0, "until": 11.2, "text": "朱元璋：先回去。等朕的旨意。", "audio": "res://assets/yongchang/voice/emperor_petition.mp3"}
+    ]
+  }
+}

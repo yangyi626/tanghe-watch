@@ -3,6 +3,7 @@ extends Node
 const Story = preload("res://scripts/yongchang/story_state.gd")
 const Palace = preload("res://scripts/yongchang/palace.gd")
 const LaterActs = preload("res://scripts/yongchang/later_acts.gd")
+const Cinematic = preload("res://scripts/yongchang/cinematic_player.gd")
 const FONT = preload("res://assets/fonts/NotoSansCJKsc-Regular.otf")
 const UI_CLICK = preload("res://assets/yongchang/sound/ui_click.wav")
 const INK := Color("0c171b")
@@ -45,6 +46,11 @@ var test_mode := false
 var story_started := false
 var fullscreen := false
 var quitting := false
+var cinematic: Control
+var cinematic_mix_active := false
+var cinematic_world_mode := Node.PROCESS_MODE_INHERIT
+var cinematic_music_db := 0.0
+var cinematic_rain_db := 0.0
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
@@ -59,10 +65,12 @@ func _ready() -> void:
 	add_child(layer)
 	ui = Control.new()
 	ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.theme = theme
 	layer.add_child(ui)
 	music = _audio("res://assets/yongchang/music/theme.ogg", -15)
 	voice = _audio("", -1)
+	voice.finished.connect(_voice_finished)
 	rain = _audio("res://assets/yongchang/sound/rain.ogg", -19)
 	footsteps = _audio("res://assets/yongchang/sound/step.ogg", -15)
 	ui_click = _audio("", -8)
@@ -148,6 +156,8 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
+	if screen == "cinematic" and event.physical_keycode != KEY_F11:
+		return
 	if event.physical_keycode == KEY_F11:
 		_toggle_fullscreen()
 		get_viewport().set_input_as_handled()
@@ -171,6 +181,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _clear(next_screen: String) -> void:
+	if is_instance_valid(cinematic):
+		cinematic.cancel()
+		cinematic = null
+	_restore_cinematic_mix()
 	screen = next_screen
 	first_button = true
 	subtitle = null
@@ -236,11 +250,12 @@ func _button(text: String, rect: Rect2, callback: Callable, primary := false) ->
 	_at(button, rect)
 	if first_button:
 		first_button = false
-		_focus_button.call_deferred(button)
+		_focus_button.call_deferred(button.get_instance_id())
 	return button
 
-func _focus_button(button: Button) -> void:
-	if is_instance_valid(button) and button.is_inside_tree():
+func _focus_button(instance_id: int) -> void:
+	var button = instance_from_id(instance_id)
+	if is_instance_valid(button) and button is Button and button.is_inside_tree():
 		button.grab_focus()
 
 func _image(path: String, rect: Rect2, faded := false) -> TextureRect:
@@ -340,10 +355,41 @@ func _intro() -> void:
 	_clear("intro")
 	_backdrop()
 	_chapter("第一幕 · 雨入宫门")
-	_label("南京。一个下雨的傍晚。", Rect2(90,240,730,65), 32)
-	_label(state.content.opening, Rect2(90,330,670,110), 25)
-	_label("先四处走走。候在檐下的人、御案旁的空椅，\n也许会让你知道，该怎样开口。", Rect2(90,460,690,100), 21, MUTED)
-	_button("进入雨中  →", Rect2(90,620,390,60), _show_explore, true)
+	_label("你来交还兵权。\n也来问一问，跟了你三十年的人，往后去哪里。", Rect2(90,260,760,150), 30)
+	_label("WASD 走动 · 鼠标或方向键观察 · E 交谈与查看", Rect2(90,470,880,70), 20, MUTED)
+	_button("进入雨中  →", Rect2(90,620,390,60), func(): _play_cinematic("arrival", _show_explore), true)
+
+func _play_cinematic(id: String, after: Callable) -> void:
+	_clear("cinematic")
+	world.visible = true
+	world.begin_cinematic(id)
+	cinematic_world_mode = world.process_mode
+	cinematic_music_db = music.volume_db
+	cinematic_rain_db = rain.volume_db
+	cinematic_mix_active = true
+	music.volume_db -= 5.0
+	rain.volume_db -= 3.0
+	cinematic = Cinematic.new()
+	ui.add_child(cinematic)
+	cinematic.frame_requested.connect(func(time: float): world.cinematic_frame(id, time))
+	cinematic.feedback_requested.connect(_play_ui_click)
+	cinematic.pause_changed.connect(_pause_cinematic)
+	cinematic.finished.connect(func(_skipped: bool): after.call())
+	var scores: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/yongchang/act01_cinematics.json"))
+	cinematic.start(scores[id])
+
+func _pause_cinematic(value: bool) -> void:
+	world.process_mode = Node.PROCESS_MODE_DISABLED if value else cinematic_world_mode
+	music.stream_paused = value
+	rain.stream_paused = value
+
+func _restore_cinematic_mix() -> void:
+	if not cinematic_mix_active:
+		return
+	_pause_cinematic(false)
+	music.volume_db = cinematic_music_db
+	rain.volume_db = cinematic_rain_db
+	cinematic_mix_active = false
 
 func _continue_game() -> void:
 	var restored = _new_state()
@@ -420,6 +466,9 @@ func _interact(id: String) -> void:
 func _inspect() -> void:
 	_clear("inspect")
 	var data: Dictionary = state.content.objects[current_object]
+	if state.act == 0 and current_object == "veteran":
+		_inspect_veteran(data)
+		return
 	_in_scene(current_object)
 	if current_object == "veteran":
 		world.play_veteran_dialogue()
@@ -435,6 +484,26 @@ func _inspect() -> void:
 	elif not inspect_collected:
 		_button("再看一眼", Rect2(90,575,560,55), func(): inspect_collected = true; _inspect())
 	_button("继续走走  →", Rect2(90,674,560,55), _show_explore)
+
+func _inspect_veteran(data: Dictionary) -> void:
+	world.visible = true
+	world.present("veteran")
+	# Keep the portrait clear; speech belongs below the actor, never across his face.
+	_solid(Rect2(0,0,1440,19),INK)
+	_solid(Rect2(0,790,1440,20),INK)
+	_solid(Rect2(0,492,1440,298),Color(0.015,0.025,0.03,0.88))
+	_label(data.title,Rect2(72,38,1000,34),24,GOLD)
+	_label(data.speaker,Rect2(80,532,1000,34),19,GOLD)
+	_label(data.after if inspect_collected else data.text,Rect2(80,575,1270,112),26)
+	if not inspect_collected:
+		_play_voice("veteran_01")
+	world.play_veteran_dialogue("",voice.playing)
+	_button("再看一眼",Rect2(80,718,250,48),func(): inspect_collected=true; _inspect())
+	_button("继续走走  →",Rect2(1030,718,330,48),_show_explore)
+
+func _voice_finished() -> void:
+	if state.act == 0 and is_instance_valid(world):
+		world.finish_veteran_speech()
 
 func _collect() -> void:
 	var picked := state.collect(current_object)
@@ -554,16 +623,24 @@ func _commit_choice() -> void:
 	if state.choose(pending_choice):
 		world.set_consequence(state.decision)
 		_checkpoint()
-		_show_response()
+		if state.act == 0:
+			_play_cinematic(state.decision, func(): _show_response(false))
+		else:
+			_show_response()
 
-func _show_response() -> void:
+func _show_response(play_audio := true) -> void:
 	_clear("response")
-	_in_scene(state.decision)
+	_in_scene("response" if state.act == 0 else state.decision)
 	_chapter("御案前" if state.act == 0 else state.content.place)
-	_label(state.chosen().response, Rect2(90,265,670,290), 29)
 	if state.act == 0:
+		var surrendered: bool = state.decision == "surrender"
+		_label("回去吧。路上，慢些走。" if surrendered else "先回去。等朕的旨意。", Rect2(90,265,670,160), 32)
+		_label("兵符留在御案。" if surrendered else "兵符仍在你手中。", Rect2(90,470,650,70), 22, MUTED)
+		if play_audio:
+			_play_voice("emperor_surrender" if surrendered else "emperor_petition")
 		_button("起身告退  →", Rect2(90,650,650,60), _leave_hall, true)
 	else:
+		_label(state.chosen().response, Rect2(90,265,670,290), 29)
 		_button("继续  →", Rect2(90,650,650,60), _finish, true)
 
 func _leave_hall() -> void:
@@ -761,6 +838,8 @@ func _save_settings() -> void:
 	config.save(SETTINGS)
 
 func _notification(what: int) -> void:
+	if not test_mode and what == NOTIFICATION_APPLICATION_FOCUS_OUT and screen == "cinematic" and is_instance_valid(cinematic):
+		cinematic.set_paused(true)
 	if not test_mode and what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(world) and screen in ["explore", "dialogue", "inquiry", "reply_choice", "reply_response", "decision", "choice_confirm", "response", "departure", "inspect"]:
 		_pause()
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -770,6 +849,9 @@ func _quit_story() -> void:
 	if quitting:
 		return
 	quitting = true
+	if is_instance_valid(cinematic):
+		cinematic.cancel()
+	_restore_cinematic_mix()
 	if story_started:
 		_checkpoint()
 	world.set_active(false)

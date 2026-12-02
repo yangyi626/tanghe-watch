@@ -41,10 +41,12 @@ def ledger(job, status):
         return
     result = subprocess.run([
         sys.executable, str(MEMORY_CLI), '--workspace-root', '/root', 'append-job', 'qin-exe',
-        '--job-id', job.get('task_id') or job['reference'], '--platform', 'minimax',
+        # Keep one identity from pre-submit checkpoint through terminal status.
+        # Switching to the provider ID left the pre-submit entry pending forever.
+        '--job-id', job['reference'], '--platform', 'minimax',
         '--purpose', job['purpose'], '--cost-risk', job['cost_risk'], '--status', status,
         '--status-query', 'Read ' + str(JOBS / (job['name'] + '.json')) +
-        ('; GET /v2/video_generation/' + job['task_id'] if job.get('task_id') else '; never repeat POST')
+        ('; GET /v2/query/video_generation/' + job['task_id'] if job.get('task_id') else '; never repeat POST')
     ], capture_output=True, text=True)
     if result.returncode:
         raise RuntimeError('Asset was checkpointed locally, but ledger append failed; reconcile before continuing.')
@@ -94,17 +96,34 @@ def download(url, destination):
 
 def reserve_video(job, payload):
     baseline = json.loads((ROOT / 'data/yongchang/video_budget.json').read_text())
-    if payload.get('duration') != 15 or payload.get('resolution') != '768P':
-        raise ValueError('Authorized video format is exactly 15 seconds, 768P.')
+    approval = baseline['rounds'][job.get('approval_round', '')]
+    shot = approval['shots'][job.get('shot', '')]
+    if (payload.get('duration') != shot['duration_seconds'] or
+            payload.get('resolution') != '768P' or payload.get('model') != 'MiniMax-H3' or
+            payload.get('aspect_ratio') != '16:9' or payload.get('generate_audio') is not False):
+        raise ValueError('Video payload differs from the approved shot specifications.')
     JOBS.mkdir(parents=True, exist_ok=True)
     with (JOBS / 'video-budget.lock').open('w') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         budget_path = JOBS / 'video-budget.json'
         budget = json.loads(budget_path.read_text()) if budget_path.exists() else {'reservations': []}
-        if len(budget['reservations']) >= baseline['maximum_submissions']:
-            raise ValueError('Video submission limit reached (8).')
+        def exposure(reservation):
+            # Keep rejected attempts in history. Only a reconciled input rejection
+            # with explicitly empty provider usage releases its billing reserve.
+            path = JOBS / (reservation['name'] + '.json')
+            previous = json.loads(path.read_text()) if path.exists() else {}
+            rejected = (previous.get('status') == 'failed' and
+                        str(previous.get('provider_error', {}).get('code')) == '1026' and
+                        'usage' in previous and previous['usage'] == {})
+            return 0 if rejected else 1
+        if sum(exposure(r) for r in budget['reservations']) >= baseline['maximum_billable_videos']:
+            raise ValueError('All 8 video billing reserves are used; reconcile pending charges first.')
+        used = [r for r in budget['reservations'] if r.get('approval_round') == job['approval_round']]
+        if sum(exposure(r) for r in used) >= approval['maximum_billable_videos']:
+            raise ValueError('This approval round has reached its video billing limit.')
         budget['reservations'].append({'reference': job['reference'], 'name': job['name'],
-                                       'duration': 15, 'resolution': '768P', 'status': 'reserved',
+                                       'approval_round': job['approval_round'], 'shot': job['shot'],
+                                       'duration': payload['duration'], 'resolution': '768P', 'status': 'reserved',
                                        'reserved_at': job['created_at']})
         write_json(budget_path, budget)
         return len(budget['reservations'])
@@ -112,6 +131,15 @@ def reserve_video(job, payload):
 
 def publish(job):
     destination = ROOT / job['output']
+    # The provider can return JPEG bytes even when the requested output is PNG.
+    # Keep the committed file's encoding consistent with its extension.
+    if job['kind'] == 'image' and destination.suffix.lower() == '.png' and not destination.read_bytes().startswith(b'\x89PNG\r\n\x1a\n'):
+        from PIL import Image
+        job['source_sha256'] = hashlib.sha256(destination.read_bytes()).hexdigest()
+        with Image.open(destination) as source:
+            source.load()
+            source.save(destination, format='PNG')
+        job['normalization'] = 'Decoded provider image and encoded losslessly as PNG; no new generation.'
     job['sha256'] = hashlib.sha256(destination.read_bytes()).hexdigest()
     job['bytes'] = destination.stat().st_size
     job['status'] = 'succeeded'
@@ -124,16 +152,20 @@ def publish(job):
 
 
 def resume(key, job):
-    if job['status'] == 'succeeded':
-        print('Already complete: ' + job['name'], flush=True)
+    if job['status'] in ('succeeded', 'failed', 'cancelled'):
+        print('Already terminal (' + job['status'] + '): ' + job['name'], flush=True)
         return
     if job['kind'] == 'video':
         if not job.get('task_id'):
             raise RuntimeError('Unknown submission outcome. Reconcile in provider console; no new POST allowed.')
         while True:
-            response = request(key, 'GET', '/v2/video_generation/' + job['task_id'])
+            response = request(key, 'GET', '/v2/query/video_generation/' + job['task_id'])
             task = response.get('task', response)
             status = task.get('status', 'unknown').lower()
+            if 'usage' in task:
+                job['usage'] = task['usage']
+            if task.get('error'):
+                job['provider_error'] = task['error']
             if job['status'] != status:
                 job['status'] = status
                 write_json(JOBS / (job['name'] + '.json'), job)
@@ -143,6 +175,10 @@ def resume(key, job):
                 job['media_url'] = task['content']['url']
                 break
             if status in ('failed', 'cancelled'):
+                write_json(JOBS / (job['name'] + '.json'), job)
+                error = task.get('error', {})
+                print(json.dumps({'name': job['name'], 'provider_error_code': error.get('code'),
+                                  'provider_error': str(error.get('message', ''))[:300]}), flush=True)
                 raise RuntimeError('Video ended with status ' + status + '. Slot remains consumed.')
             time.sleep(10)
     if job.get('media_url'):
@@ -175,16 +211,21 @@ def generate(key, manifest_path):
     if job_path.exists():
         return resume(key, json.loads(job_path.read_text()))
     payload = dict(manifest['payload'])
+    def local_image(reference):
+        source = (ROOT / reference).resolve()
+        if ROOT / 'assets/yongchang' not in source.parents:
+            raise ValueError('Image references must be under assets/yongchang.')
+        mime = 'image/png' if source.suffix == '.png' else 'image/jpeg'
+        return 'data:' + mime + ';base64,' + base64.b64encode(source.read_bytes()).decode('ascii')
     if manifest['kind'] == 'image_edit':
         # Keep local references reproducible without persisting large data URIs.
         payload['images'] = []
         for reference in manifest['references']:
-            source = (ROOT / reference).resolve()
-            if ROOT / 'assets/yongchang' not in source.parents:
-                raise ValueError('Image references must be under assets/yongchang.')
-            mime = 'image/png' if source.suffix == '.png' else 'image/jpeg'
-            encoded = base64.b64encode(source.read_bytes()).decode('ascii')
-            payload['images'].append({'image_url': 'data:' + mime + ';base64,' + encoded})
+            payload['images'].append({'image_url': local_image(reference)})
+    if manifest['kind'] == 'video':
+        for item in payload.get('content', []):
+            if item.get('type') == 'image_url' and 'local_path' in item['image_url']:
+                item['image_url'] = {'url': local_image(item['image_url']['local_path'])}
     output = (ROOT / manifest['output']).resolve()
     if ROOT / 'assets/yongchang' not in output.parents:
         raise ValueError('Output must be under assets/yongchang.')
@@ -192,8 +233,9 @@ def generate(key, manifest_path):
     job = {k: manifest[k] for k in ['name', 'kind', 'purpose', 'output']}
     job.update(reference='mm-' + uuid.uuid4().hex, created_at=dt.datetime.now(dt.timezone.utc).isoformat(),
                status='unknown', model=manifest['payload']['model'],
-               cost_risk='Counts toward 8x15s 768P video cap' if job['kind'] == 'video' else 'Authorized image/voice generation')
+               cost_risk='Reserves one of at most 8 billable videos globally, 768P, <=15s; uncertain charges stay reserved' if job['kind'] == 'video' else 'Authorized image/voice generation')
     if job['kind'] == 'video':
+        job.update(approval_round=manifest['approval_round'], shot=manifest['shot'])
         job['video_slot'] = reserve_video(job, manifest['payload'])
     write_json(job_path, job)  # Before network I/O, so uncertainty cannot trigger another POST.
     ledger(job, 'unknown')
@@ -201,7 +243,8 @@ def generate(key, manifest_path):
              'voice': '/v1/t2a_v2', 'video': '/v2/video_generation'}[job['kind']]
     response = request(key, 'POST', route, payload)
     if job['kind'] == 'video':
-        job['task_id'] = response.get('task_id') or response.get('task', {}).get('task_id')
+        task = response.get('task', {})
+        job['task_id'] = response.get('task_id') or task.get('task_id') or task.get('id') or response.get('id')
         if not job['task_id']:
             write_json(job_path, job)
             raise RuntimeError('Video submitted but task ID missing. Reconcile before continuing.')
