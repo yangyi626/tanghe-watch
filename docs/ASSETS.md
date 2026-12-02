@@ -21,6 +21,7 @@
 | Noto Sans CJK SC 字体 | [Noto CJK](https://github.com/notofonts/noto-cjk)，原文件未修改 | 随包中文；[SIL OFL 1.1](../assets/fonts/NotoSansCJK-OFL.txt) |
 | 网格、材质、碰撞等基础辅助函数的模式 | [QIN.EXE](https://github.com/yangyi626/QIN.EXE)，`palace_world.gd`；分支组织参考 `rain_audience_core.gd` | 保留[原 MIT 声明](licenses/QIN-EXE-MIT.txt)，叙事核心独立实现 |
 | 攻防时序、命中反馈与有界碎屑池的参考 | [Small Magic](https://git.patch.gg/blendi/small-magic) v2.2.1，© 2026 Patch | 原码保存在 `feat/small-magic-combat` 分支；Godot 粒子实现进入主线，保留[MIT 声明](licenses/Small-Magic-MIT.txt) |
+| 拼字龙灯（龙头、龙身、龙尾）与宁村所城门楼 | 本项目 `dragon_lantern.gd`、`gate_tower.gd` 原创程序化几何，按 `docs/MODELING-BRIEF.md` 第 1、2 项的尺寸搭建；是美术 `.glb` 交付前的替身 | 第四幕尾声龙灯与城门楼；美术交付后可替换 |
 | 守城刀、挡板、木箱、刀的余迹与战斗姿态 | 本项目 `gate_stage.gd`、`pose_driver.gd`、`character.gd` | 基于已交付汤和骨骼做本地叠加姿态和手部锚定；来敌复用同一骨骼，外加独立头盔、面巾与护具轮廓。未重新提交生成任务 |
 
 ## 生成提示与处理

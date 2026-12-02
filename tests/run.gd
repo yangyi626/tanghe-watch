@@ -267,8 +267,34 @@ func test_dragon_lantern()->void:
 		lantern.set_lit(false);check("%s lantern dims again"%kind,not lantern.lit and lantern.shells[0].material_override==lantern.dim_material)
 		lantern.queue_free()
 
+func test_gate_tower()->void:
+	var tower:=TangheGateTower.new();root.add_child(tower);tower.build()
+	check("gate tower has geometry and two torch lights",tower.get_child_count()>40 and tower.get_children().filter(func(n):return n is OmniLight3D).size()==2)
+	var top:=0.0
+	var wall_top:=0.0
+	var solids:=0
+	for child in tower.get_children():
+		if child is MeshInstance3D:
+			var box:=child.mesh as BoxMesh
+			if box!=null:top=maxf(top,child.position.y+box.size.y*0.5)
+		if child is StaticBody3D:solids+=1
+	check("gate passage is 3 m wide and the wall about 4 m",is_equal_approx(TangheGateTower.GATE_WIDTH,3.0) and is_equal_approx(TangheGateTower.WALL_HEIGHT,4.0))
+	check("tower is a single storey pavilion on the wall",top>6.0 and top<9.0)
+	check("wall piers and lintel are solid",solids==3)
+	# A walker must be able to pass the gate opening: no solid box overlaps x in [-1.4, 1.4] below the lintel.
+	var blocked:=false
+	for child in tower.get_children():
+		if child is StaticBody3D:
+			for shape in child.get_children():
+				if shape is CollisionShape3D:
+					var size:Vector3=shape.shape.size
+					var low:float=child.position.y-size.y*0.5
+					if low<TangheGateTower.GATE_HEIGHT-0.05 and absf(child.position.x)-size.x*0.5<1.4:blocked=true
+	check("gate opening is not blocked by collision",not blocked)
+	tower.queue_free()
+
 func run()->void:
-	test_spec();test_routes();test_reading();test_persistence();test_dragon_stage();test_dragon_lantern()
+	test_spec();test_routes();test_reading();test_persistence();test_dragon_stage();test_dragon_lantern();test_gate_tower()
 	await test_scene()
 	check("production scene checks finished",scene_checks_finished)
 	print("TangHe verification: %d passed, %d failed, %d complete choice routes" % [passed,failed,tested_routes])

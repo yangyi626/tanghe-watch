@@ -495,6 +495,8 @@ func ending(id: String) -> void:
 var dragon_group: Node3D
 var dragon_sections: Array[TangheCharacter] = []   # carriers; index 0 is the player's own actor (null)
 var dragon_lanterns: Array[TangheDragonLantern] = []
+var dragon_tower: TangheGateTower
+const TOWER_POSITION := Vector3(0, 0, -10.8)       # inside the sea wall, behind the formation centre at z=-6
 var dragon_overhead_active := false
 const LANTERN_OFFSET := Vector3(0.5, 0, 0)         # the pole stands beside its carrier
 
@@ -518,6 +520,11 @@ func show_dragon(stage_ref: TangheDragonStage) -> void:
 		dynamic.remove_child(combat_stage);combat_stage.queue_free();combat_stage = null
 	actor.rotation = Vector3.ZERO;actor.visible = true
 	focused = false
+	# The gate tower belongs to the dance only: in battle it would stand where the raiders arrive.
+	dragon_tower = TangheGateTower.new()
+	dragon_group.add_child(dragon_tower)
+	dragon_tower.position = TOWER_POSITION
+	dragon_tower.build()
 	for i in range(stage_ref.node_count):
 		var p: Vector2 = stage_ref.sections[i]
 		if i == 0:
