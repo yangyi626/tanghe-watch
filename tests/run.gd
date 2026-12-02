@@ -41,7 +41,16 @@ func route(first:String,second:String,third:String,gate:String,clues:bool=true,s
 		check("route enters actual encounter",c.begin_watch())
 		check("route wins through combat operations",CombatDriver.finish(battle))
 		check("route settles earned victory",c.finish_watch(battle))
+		check("victory hands over to the dragon dance",c.state["phase"]=="dragon_dance" and c.state["dragon_char"]==0)
+		finish_dragon(c)
 	return c
+
+func finish_dragon(c:TangheCampaign)->void:
+	# One confirmation per revealed character, as main.gd sends them after each overhead shot.
+	var chars:int=mini(TangheCampaign.DRAGON_CHARS.size(),c.dragon_node_count())
+	for index in range(chars):
+		check("dragon character %d confirms"%index,c.advance_dragon(index))
+	check("dragon dance ends in the act result",c.state["phase"]=="result" and c.state["result_beat"]==0)
 
 func test_spec()->void:
 	var cases:Array=[
@@ -140,6 +149,19 @@ func test_persistence()->void:
 	for suffix in ["",".bak",".tmp"]:DirAccess.remove_absolute(path+suffix)
 	DirAccess.remove_absolute(path.get_base_dir());service.save_path=original_path
 
+## Walks the production dragon dance to completion: stand on each target, wait out the overhead shot, repeat.
+func drive_dragon(scene)->void:
+	var guard:=0
+	while scene.campaign.state["phase"]=="dragon_dance" and guard<60000:
+		guard+=1
+		var stage:TangheDragonStage=scene.dragon_stage
+		if stage!=null and stage.status=="walking":
+			var target:Vector2=stage.player_target()
+			scene.world.player.position=Vector3(target.x,0.05,target.y)
+		await physics_frame
+	await create_timer(2.5).timeout
+	await process_frame
+
 func test_scene()->void:
 	var service=root.get_node("CampaignState");var old:String=service.save_path
 	service.save_path="user://test_scene_%s/save.json" % Time.get_ticks_usec()
@@ -188,7 +210,9 @@ func test_scene()->void:
 	while scene.campaign.state["phase"]=="combat" and scene.encounter.status=="active" and combat_frames<9000:
 		CombatDriver.apply_actions(CombatDriver.controls(scene.encounter));await physics_frame;combat_frames+=1
 	CombatDriver.apply_actions({})
-	check("real inputs win the production encounter",scene.campaign.state["phase"]=="result" and scene.campaign.state["combat_report"].get("rescues",0)==1)
+	check("real inputs win the production encounter",scene.campaign.state["phase"]=="dragon_dance" and scene.campaign.state["combat_report"].get("rescues",0)==1)
+	await drive_dragon(scene)
+	check("dragon dance settles into the act result",scene.campaign.state["phase"]=="result")
 	check("result visible",scene.ui.dialogue.visible and "天亮" in scene.ui.speaker.text)
 	check("watch camera frames the actual aftermath",scene.world.combat_stage!=null and scene.world.combat_stage.dawn_time>=0)
 	var aftermath:Dictionary=scene.campaign.state.duplicate(true)

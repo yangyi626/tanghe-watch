@@ -504,9 +504,12 @@ func show_dragon(stage_ref: TangheDragonStage) -> void:
 	dragon_sections = []
 	dragon_nodes = []
 	dragon_overhead_active = false
-	# Reuse the open-wall set: clear combat leftovers, keep the player actor.
+	# The finished battle stage would keep resetting the player position and block walking.
+	# _render() rebuilds the aftermath from combat_report once the dance is over.
 	if combat_stage != null:
 		combat_stage.set_paused(false)
+		dynamic.remove_child(combat_stage);combat_stage.queue_free();combat_stage = null
+	actor.rotation = Vector3.ZERO;actor.visible = true
 	focused = false
 	# Formation markers: one lantern-pole per section, red glow at the target.
 	var helper := TangheGeometry.new(dragon_group)
