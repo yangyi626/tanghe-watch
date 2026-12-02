@@ -10,6 +10,9 @@ var encounter_events: Array[Dictionary] = []
 var community_work: TangheCommunityWork
 var work_events: Array[Dictionary] = []
 var work_voice_step := -1
+var dragon_stage: TangheDragonStage
+var dragon_overhead := false
+var dragon_overhead_clock := 0.0
 var voice: TangheVoice
 var story_director: TangheStoryDirector
 var note_open := false
@@ -153,6 +156,11 @@ func _render(play_voice: bool = true) -> void:
 			if encounter != null and encounter.status == "failed": ui.show_combat_failure(encounter.failure_reason)
 			elif encounter != null: ui.show_combat(encounter)
 		"reading":world.focus(campaign.state["read_id"])
+		"dragon_dance":
+			if dragon_stage == null or dragon_stage.status == "complete":
+				_enter_dragon()
+			else:
+				_update_dragon(0.0)
 		"dialogue","decision","result":
 			var id:=""
 			for point in campaign.current_act()["interactions"]:
@@ -196,6 +204,47 @@ func _choose(id:String) -> void:
 	_save();_render(false)
 	if campaign.state["phase"]=="result" and int(campaign.state["act_index"])<3:story_director.choice(id)
 	else:story_director.line()
+
+func _enter_dragon() -> void:
+	dragon_stage = TangheDragonStage.new()
+	dragon_overhead = false
+	dragon_overhead_clock = 0.0
+	var node_count := campaign.dragon_node_count()
+	var hero := Vector2(world.player.position.x, world.player.position.z)
+	dragon_stage.configure(node_count, hero)
+	world.input_enabled = true
+	world.release_focus()
+	sound.music.stop()
+	ui.show_dragon(dragon_stage)
+
+func _update_dragon(delta: float) -> void:
+	if dragon_stage == null: return
+	var player_pos := Vector2(world.player.position.x, world.player.position.z)
+	if delta > 0:
+		dragon_stage.advance(delta, Vector2.ZERO, player_pos)
+	if dragon_stage.status == "arrived" and not dragon_overhead:
+		dragon_overhead = true
+		dragon_overhead_clock = 0.0
+		world.input_enabled = false
+		world.show_dragon_overhead(dragon_stage)
+	if dragon_overhead:
+		dragon_overhead_clock += delta
+		if dragon_overhead_clock > 2.4:
+			dragon_overhead = false
+			var confirmed := dragon_stage.char_index
+			dragon_stage.confirm()
+			campaign.advance_dragon(confirmed)
+			if campaign.state["phase"] == "dragon_dance":
+				world.input_enabled = true
+				world.release_dragon_overhead()
+				ui.show_dragon(dragon_stage)
+			else:
+				world.release_dragon_overhead()
+				_save()
+				_render()
+	if dragon_stage.drum_signal:
+		sound.cue("bell", -12)
+	ui.update_dragon(dragon_stage)
 
 func _begin_encounter() -> void:
 	if encounter == null or not campaign.begin_watch(): return
@@ -309,6 +358,9 @@ func _process(delta:float) -> void:
 			var parser=JavaScriptBridge.get_interface("JSON")
 			browser.__tanghe_observation=parser.parse(JSON.stringify(snapshot))
 	if ui==null or ui.is_menu or ui.journal_open or not session_started:return
+	if campaign.state["phase"]=="dragon_dance" and dragon_stage!=null:
+		_update_dragon(delta)
+		return
 	campaign.state["play_seconds"]+=delta
 	save_clock+=delta;step_clock+=delta
 	if world.actor.moving and step_clock>0.42:sound.cue("step_soft" if world.stage in ["road","village"] else "step",-10);step_clock=0

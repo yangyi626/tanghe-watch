@@ -492,6 +492,81 @@ func ending(id: String) -> void:
 		window_lights[i].visible=false
 	ending_clock=0
 
+var dragon_group: Node3D
+var dragon_sections: Array[TangheCharacter] = []
+var dragon_nodes: Array[MeshInstance3D] = []
+var dragon_overhead_active := false
+
+func show_dragon(stage_ref: TangheDragonStage) -> void:
+	if dragon_group != null:
+		dragon_group.queue_free()
+	dragon_group = Node3D.new(); dynamic.add_child(dragon_group)
+	dragon_sections = []
+	dragon_nodes = []
+	dragon_overhead_active = false
+	# Reuse the open-wall set: clear combat leftovers, keep the player actor.
+	if combat_stage != null:
+		combat_stage.set_paused(false)
+	focused = false
+	# Formation markers: one lantern-pole per section, red glow at the target.
+	for i in range(stage_ref.node_count):
+		var person_actor := TangheCharacter.new()
+		dragon_group.add_child(person_actor)
+		var role := "hero" if i == 0 else "villager"
+		person_actor.build(role)
+		var p: Vector2 = stage_ref.sections[i]
+		person_actor.position = Vector3(p.x, 0, p.y)
+		person_actor.rotation.y = PI
+		dragon_sections.append(person_actor)
+		# Section pole: bamboo with a lantern
+		var helper := TangheGeometry.new(dragon_group)
+		var pole := helper.cyl(Vector3(p.x, 1.1, p.y), 0.04, 0.04, 2.2, "8a6d4a", 6)
+		dragon_nodes.append(pole)
+		var lamp := helper.sphere(Vector3(p.x, 2.35, p.y), Vector3(0.28, 0.34, 0.28), "d8b46a")
+		dragon_nodes.append(lamp)
+
+func update_dragon_actors(stage_ref: TangheDragonStage) -> void:
+	if dragon_group == null: return
+	for i in range(dragon_sections.size()):
+		if i < stage_ref.sections.size():
+			var p: Vector2 = stage_ref.sections[i]
+			dragon_sections[i].position = Vector3(p.x, 0, p.y)
+		if i < stage_ref.targets.size():
+			var t: Vector2 = stage_ref.targets[i]
+			if i < dragon_sections.size():
+				dragon_sections[i].rotation.y = atan2(t.x - dragon_sections[i].position.x, t.y - dragon_sections[i].position.z) + PI
+
+func show_dragon_overhead(stage_ref: TangheDragonStage) -> void:
+	dragon_overhead_active = true
+	focused = true
+	# High overhead look at the formation centre (0, -6)
+	target_camera = Vector3(0.0, 14.0, -1.5)
+	target_look = Vector3(0.0, 1.5, -6.0)
+	camera.fov = 60
+	# Light every section lantern: the character reads from the sky.
+	if dragon_group == null: return
+	var helper := TangheGeometry.new(dragon_group)
+	for i in range(stage_ref.node_count):
+		var t: Vector2 = stage_ref.targets[i]
+		helper.sphere(Vector3(t.x, 2.45, t.y), Vector3(0.40, 0.46, 0.40), "ffcf7a")
+
+func release_dragon_overhead() -> void:
+	dragon_overhead_active = false
+	focused = false
+	camera.fov = 52
+	# Remove the brightened overhead lamps
+	if dragon_group == null: return
+	for child in dragon_group.get_children():
+		if child is MeshInstance3D and child.position.y > 2.4:
+			child.queue_free()
+
+func show_dragon_complete() -> void:
+	# Final wide view: all four characters in the sky, dawn light
+	focused = true
+	target_camera = Vector3(0.0, 16.0, 0.0)
+	target_look = Vector3(0.0, 1.0, -6.0)
+	camera.fov = 62
+
 func show_choice(id:String)->void:
 	if stage=="palace":
 		var prop:=Node3D.new();dynamic.add_child(prop)

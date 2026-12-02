@@ -5,6 +5,7 @@ extends RefCounted
 const SCHEMA := 4
 const ACT_PATHS: Array[String] = ["res://data/acts/01_palace.json", "res://data/acts/02_road.json", "res://data/acts/03_ningcun.json", "res://data/acts/04_watch.json", "res://data/acts/05_memories.json"]
 const MEMORY_IDS := ["edict", "sandals", "stone_fragment", "folded_arrow"]
+const DRAGON_CHARS := ["天", "下", "太", "平"]
 const ENDINGS := {
 	"lights": {"title": "守望万家灯火", "text": "一盏灯亮了。然后是一条街，是整座城。\n城里的人，终于能睡一个安稳觉。"},
 	"retire": {"title": "功成身退", "text": "史书里留下了汤和的名字。\n他记得的，却是那些没有被写进史书的人。"},
@@ -27,7 +28,7 @@ func reset() -> void:
 	state = _initial_state()
 
 func _initial_state() -> Dictionary:
-	return {"schema": SCHEMA, "act_index": 0, "phase": "explore", "line": 0, "clues": [], "memories": [], "asked": [], "choices": {}, "flags": {}, "selected_gate": "", "gate_outcomes": {}, "ending": "", "final_answer": "", "visited": [], "read_id": "", "read_line": 0, "read_return": "explore", "result_beat": 0, "hold_progress": 0.0, "position": [0.0, 7.0], "yaw": 0.0, "play_seconds": 0.0, "assist_mode": false, "encounter": {}, "combat_report": {}, "work_task": {}}
+	return {"schema": SCHEMA, "act_index": 0, "phase": "explore", "line": 0, "clues": [], "memories": [], "asked": [], "choices": {}, "flags": {}, "selected_gate": "", "gate_outcomes": {}, "ending": "", "final_answer": "", "visited": [], "read_id": "", "read_line": 0, "read_return": "explore", "result_beat": 0, "hold_progress": 0.0, "position": [0.0, 7.0], "yaw": 0.0, "play_seconds": 0.0, "assist_mode": false, "encounter": {}, "combat_report": {}, "work_task": {}, "dragon_char": 0}
 
 func current_act() -> Dictionary:
 	return narrative.act(acts[int(state["act_index"])], state)
@@ -182,8 +183,27 @@ func finish_watch(battle: TangheGuardEncounter = null) -> bool:
 	for gate in ["east", "south", "north"]:
 		state["gate_outcomes"][gate] = "held" if gate == state["selected_gate"] else "supported" if gate_supported(gate) else "overrun"
 	if "wall_name" in state["clues"] and "folded_arrow" not in state["memories"]: state["memories"].append("folded_arrow")
-	state["phase"] = "result"
+	state["phase"] = "dragon_dance"
+	state["dragon_char"] = 0
 	return true
+
+func advance_dragon(char_confirmed: int) -> bool:
+	## Called when the overhead camera has shown the char at index char_confirmed.
+	if state["phase"] != "dragon_dance": return false
+	state["dragon_char"] = char_confirmed + 1
+	var node_count := dragon_node_count()
+	if state["dragon_char"] >= mini(DRAGON_CHARS.size(), node_count):
+		state["phase"] = "result"
+		state["result_beat"] = 0
+		state["choices"]["watch"] = state["selected_gate"]
+	return true
+
+func dragon_node_count() -> int:
+	## One node per supported gate plus the player's own. Minimum 1, maximum 4.
+	var count := 1
+	for gate in ["east", "south", "north"]:
+		if gate_supported(gate): count += 1
+	return mini(count, 4)
 
 func has_loss() -> bool:
 	return "overrun" in state["gate_outcomes"].values()
@@ -294,7 +314,7 @@ func restore(value: Variant) -> bool:
 		if not copy[key] is Dictionary: return false
 	for key in ["phase", "selected_gate", "ending", "final_answer", "read_id", "read_return"]:
 		if not copy[key] is String: return false
-	if copy["phase"] not in ["explore", "reading", "dialogue", "decision", "work", "combat_ready", "combat", "result", "ending"]: return false
+	if copy["phase"] not in ["explore", "reading", "dialogue", "decision", "work", "combat_ready", "combat", "result", "ending", "dragon_dance"]: return false
 	if not copy["assist_mode"] is bool: return false
 	for flag in copy["flags"]:
 		if not copy["flags"][flag] is bool: return false
@@ -318,6 +338,7 @@ func restore(value: Variant) -> bool:
 	if not _valid_work(copy):return false
 	if copy["phase"] == "result" and not copy["choices"].has(act["id"]): return false
 	if copy["phase"] == "ending" and (int(copy["act_index"]) != 4 or not ENDINGS.has(copy["ending"])): return false
+	if copy["phase"] == "dragon_dance" and int(copy["act_index"]) != 3: return false
 	for gate in copy["gate_outcomes"]:
 		if gate not in ["east", "south", "north"] or copy["gate_outcomes"][gate] not in ["held", "supported", "overrun"]: return false
 	if not copy["position"] is Array or copy["position"].size() != 2: return false
@@ -330,6 +351,7 @@ func restore(value: Variant) -> bool:
 	copy["flags"].erase("all_neighbors")
 	state = copy
 	for key in ["schema", "act_index", "line", "read_line", "result_beat"]: state[key] = int(state[key])
+	if state.has("dragon_char"): state["dragon_char"] = int(state.get("dragon_char", 0))
 	if state["phase"] == "combat":
 		# Reload the whole guarded-gate encounter, preserving story and attempts.
 		state["phase"] = "combat_ready"
