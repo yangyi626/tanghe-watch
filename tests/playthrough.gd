@@ -222,7 +222,23 @@ func fight()->void:
 	if game.encounter.status!="victory":failures.append("Combat failed under normal inputs: "+game.encounter.failure_reason)
 	if game.campaign.state["combat_report"].get("rescues",0)!=1:failures.append("Combat did not preserve the rescue")
 	combat_observations.append({"proof":"earned-victory","snapshot":game.encounter.snapshot(),"report":game.campaign.state["combat_report"]})
+	await dragon_dance()
 	await screenshot("watch-result")
+
+## Victory hands over to the dragon-lantern epilogue; stand on each target until the act result opens.
+func dragon_dance()->void:
+	if game.campaign.state["phase"]!="dragon_dance":failures.append("Victory did not open the dragon dance");return
+	var guard:=0
+	while game.campaign.state["phase"]=="dragon_dance" and guard<60000:
+		guard+=1
+		var stage:TangheDragonStage=game.dragon_stage
+		if stage!=null and stage.status=="walking":
+			var target:Vector2=stage.player_target()
+			game.world.player.position=Vector3(target.x,0.05,target.y)
+		await physics_frame
+	await create_timer(2.5).timeout
+	await process_frame
+	if game.campaign.state["phase"]!="result":failures.append("Dragon dance did not settle into the act result")
 
 func run()->void:
 	if route.is_empty():route="hidden"
